@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Successful | DreamStay Hotel{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/place_order.css' %}">
+
+<section class="food-order-page">
+
+    <!-- Decorative circles -->
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
+
+
+    <div class="food-success-card">
+
+        <!-- Success Icon -->
+        <div class="success-icon-wrapper">
+            <div class="success-icon">
+                ✓
+            </div>
+        </div>
+
+
+        <!-- Label -->
+        <div class="success-label">
+            DREAMSTAY RESTAURANT
+        </div>
+
+
+        <!-- Title -->
+        <h1>
+            Order Placed
+            <span>Successfully!</span>
+        </h1>
+
+
+        <!-- Customer Message -->
+        <p class="customer-message">
+            Thank you,
+            <strong>{{ full_name }}</strong>.
+        </p>
+
+        <p class="success-description">
+            Your food order has been received successfully.
+            Our restaurant team is preparing your delicious meal.
+        </p>
+
+
+        <!-- Order Status -->
+        <div class="order-status">
+
+            <div class="status-step active">
+
+                <div class="status-circle">
+                    ✓
+                </div>
+
+                <span>
+                    ORDERED
+                </span>
+
+            </div>
+
+
+            <div class="status-line"></div>
+
+
+            <div class="status-step active">
+
+                <div class="status-circle">
+                    ✓
+                </div>
+
+                <span>
+                    CONFIRMED
+                </span>
+
+            </div>
+
+
+            <div class="status-line"></div>
+
+
+            <div class="status-step active">
+
+                <div class="status-circle">
+                    ✓
+                </div>
+
+                <span>
+                    PREPARING
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Order Information -->
+        <div class="order-information">
+
+            <div class="information-title">
+                ORDER INFORMATION
+            </div>
+
+
+            <!-- Customer -->
+            <div class="information-row">
+
+                <div class="information-left">
+
+                    <div class="information-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <small>
+                            CUSTOMER
+                        </small>
+
+                        <p>
+                            {{ full_name }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact -->
+            {% if phone %}
+
+            <div class="information-row">
+
+                <div class="information-left">
+
+                    <div class="information-icon">
+                        📞
+                    </div>
+
+                    <div>
+
+                        <small>
+                            CONTACT NUMBER
+                        </small>
+
+                        <p>
+                            {{ phone }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- Room -->
+            <div class="information-row">
+
+                <div class="information-left">
+
+                    <div class="information-icon">
+                        🏨
+                    </div>
+
+                    <div>
+
+                        <small>
+                            DELIVERY ROOM
+                        </small>
+
+                        <p>
+                            Room {{ room_number }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Special Instructions -->
+            {% if instructions %}
+
+            <div class="information-row">
+
+                <div class="information-left">
+
+                    <div class="information-icon">
+                        📝
+                    </div>
+
+                    <div>
+
+                        <small>
+                            SPECIAL INSTRUCTIONS
+                        </small>
+
+                        <p>
+                            {{ instructions }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Delivery Information -->
+        <div class="delivery-box">
+
+            <div class="delivery-icon">
+                🍽️
+            </div>
+
+            <div>
+
+                <strong>
+                    Your meal is on its way!
+                </strong>
+
+                <p>
+                    Your delicious order will be delivered
+                    directly to Room {{ room_number }}.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <div class="success-buttons">
+
+            <a href="{% url 'restaurant' %}"
+               class="primary-button">
+
+                Order More Food
+
+                <span>
+                    →
+                </span>
+
+            </a>
+            <a href="{% url 'my_orders' %}"
+                class="success-home-btn">
+
+                 View My Orders
+
+            </a>
+
+
+            <a href="{% url 'home' %}"
+               class="secondary-button">
+
+                Back to Home
+
+            </a>
+
+        </div>
+
+
+        <!-- Thank You -->
+        <div class="thank-you">
+
+            Thank you for choosing
+            <strong>DreamStay Hotel</strong>
+
+            <span>•</span>
+
+            Enjoy your meal!
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

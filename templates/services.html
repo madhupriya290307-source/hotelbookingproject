@@ -1,0 +1,368 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="luxury-services-page">
+
+    <!-- ================= HERO ================= -->
+    <section class="luxury-services-hero"
+         style="background-image:url('{% static 'css/images/services-banner .jpg'%}');">
+        <div class="hero-overlay"></div>
+
+        <div class="luxury-hero-content">
+
+            <span>WELCOME TO DREAMSTAY</span>
+
+            <h1>Exceptional Services</h1>
+
+            <p>
+                Thoughtful hospitality, refined comfort and
+                unforgettable experiences.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= INTRO ================= -->
+    <section class="services-introduction">
+
+        <div class="intro-heading">
+
+            <span class="gold-title">
+                OUR SERVICES
+            </span>
+
+            <h2>
+                Designed Around<br>
+                <em>Your Comfort</em>
+            </h2>
+
+            <p>
+                At DreamStay Hotel, every detail is carefully
+                considered to make your stay relaxing, effortless
+                and memorable.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICE 1 ================= -->
+    <section class="experience-section">
+
+        <div class="experience-image">
+
+            <img
+                src="{% static 'css/images/luxury1.jpg' %}"
+                alt="Luxury Accommodation"
+            >
+
+        </div>
+
+        <div class="experience-content">
+
+            <span class="gold-title">
+                01 — ACCOMMODATION
+            </span>
+
+            <h2>
+                Stay In<br>
+                Complete Comfort
+            </h2>
+
+            <p>
+                Step into beautifully designed rooms where
+                elegant interiors meet modern comfort.
+                Every space is created to give you a peaceful
+                and luxurious experience.
+            </p>
+
+            <div class="service-points">
+
+                <div>
+                    <strong>01</strong>
+                    Premium bedding & interiors
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    Modern in-room facilities
+                </div>
+
+                <div>
+                    <strong>03</strong>
+                    Daily professional housekeeping
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICE 2 ================= -->
+    <section class="experience-section reverse">
+
+        <div class="experience-image">
+
+            <img
+                src="{% static 'css/images/luxury2.jpg' %}"
+                alt="Fine Dining"
+            >
+
+        </div>
+
+        <div class="experience-content">
+
+            <span class="gold-title">
+                02 — DINING
+            </span>
+
+            <h2>
+                A Taste Of<br>
+                <em>Excellence</em>
+            </h2>
+
+            <p>
+                Enjoy an exceptional dining experience with
+                delicious cuisine, elegant surroundings and
+                warm hospitality.
+            </p>
+
+            <div class="service-points">
+
+                <div>
+                    <strong>01</strong>
+                    Freshly prepared cuisine
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    Elegant dining atmosphere
+                </div>
+
+                <div>
+                    <strong>03</strong>
+                    In-room dining available
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICES SHOWCASE ================= -->
+    <section class="showcase-section">
+
+        <div class="showcase-heading">
+
+            <span class="gold-title">
+                MORE TO EXPERIENCE
+            </span>
+
+            <h2>
+                Everything You Need
+            </h2>
+
+            <p>
+                Enjoy thoughtful facilities and services
+                throughout your stay.
+            </p>
+
+        </div>
+
+
+        <div class="showcase-grid">
+
+            <!-- CARD -->
+            <div class="showcase-card">
+
+                <div class="showcase-icon">
+                    ✦
+                </div>
+
+                <h3>Wellness & Spa</h3>
+
+                <p>
+                    Relax, refresh and recharge with
+                    peaceful wellness experiences.
+                </p>
+
+                <span>01</span>
+
+            </div>
+
+
+            <!-- CARD -->
+            <div class="showcase-card">
+
+                <div class="showcase-icon">
+                    ◇
+                </div>
+
+                <h3>Swimming Pool</h3>
+
+                <p>
+                    Enjoy a refreshing escape in our
+                    beautiful pool surroundings.
+                </p>
+
+                <span>02</span>
+
+            </div>
+
+
+            <!-- CARD -->
+            <div class="showcase-card">
+
+                <div class="showcase-icon">
+                    ♢
+                </div>
+
+                <h3>Airport Transfer</h3>
+
+                <p>
+                    Travel comfortably with our convenient
+                    airport transportation service.
+                </p>
+
+                <span>03</span>
+
+            </div>
+
+
+            <!-- CARD -->
+            <div class="showcase-card">
+
+                <div class="showcase-icon">
+                    ◎
+                </div>
+
+                <h3>24/7 Assistance</h3>
+
+                <p>
+                    Our dedicated team is always available
+                    whenever you need assistance.
+                </p>
+
+                <span>04</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PREMIUM EXPERIENCE ================= -->
+    <section class="premium-experience">
+
+        <div class="premium-image">
+
+            <img
+                src="{% static 'css/images/luxury3.jpg' %}"
+                alt="Premium Hotel Experience"
+            >
+
+        </div>
+
+        <div class="premium-content">
+
+            <span class="gold-title">
+                THE DREAMSTAY EXPERIENCE
+            </span>
+
+            <h2>
+                More Than<br>
+                <em>Just A Stay</em>
+            </h2>
+
+            <p>
+                From the moment you arrive until the moment
+                you leave, our team is committed to providing
+                genuine hospitality and exceptional service.
+            </p>
+
+            <a href="{% url 'rooms' %}" class="luxury-button">
+                RESERVE YOUR STAY
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= STATS ================= -->
+    <section class="luxury-stats">
+
+        <div class="stat-item">
+
+            <h2>5000+</h2>
+
+            <p>Happy Guests</p>
+
+        </div>
+
+        <div class="stat-item">
+
+            <h2>50+</h2>
+
+            <p>Luxury Rooms</p>
+
+        </div>
+
+        <div class="stat-item">
+
+            <h2>4.9</h2>
+
+            <p>Guest Rating</p>
+
+        </div>
+
+        <div class="stat-item">
+
+            <h2>10+</h2>
+
+            <p>Years Experience</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final-services-cta">
+
+        <div>
+
+            <span>
+                YOUR PERFECT ESCAPE AWAITS
+            </span>
+
+            <h2>
+                Experience DreamStay
+            </h2>
+
+            <p>
+                Luxury, comfort and exceptional hospitality
+                come together in one unforgettable stay.
+            </p>
+
+            <a href="{% url 'rooms' %}">
+                BOOK YOUR STAY
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

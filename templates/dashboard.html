@@ -1,0 +1,704 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Dashboard | DreamStay Hotel{% endblock %}
+
+{% block extra_css %}
+<style>
+  .cd-profile-card {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 24px 28px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid #eeeeee;
+    border-left: 4px solid #c28b00;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .cd-profile-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .cd-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #172b4d;
+    color: #f0d08d;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .cd-profile-info h2 {
+    font-family: Georgia, serif;
+    color: #172b4d;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .cd-profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: #68758a;
+    font-size: 13px;
+  }
+  .cd-profile-meta i {
+    color: #c28b00;
+    margin-right: 5px;
+  }
+  .cd-table-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid #eeeeee;
+  }
+  .cd-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cd-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+  }
+  .cd-table th {
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: #536174;
+    background: #f6f8fb;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e8ee;
+    white-space: nowrap;
+  }
+  .cd-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #eef0f4;
+    font-size: 13px;
+    color: #2f4256;
+    vertical-align: middle;
+  }
+  .cd-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .cd-table strong {
+    color: #172b4d;
+  }
+  .cd-room-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #fff4d6;
+    color: #8c6200;
+    border: 1px solid #f0d592;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cd-pay-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cd-pay-paid { background: #e8f7ee; color: #198754; }
+  .cd-pay-pending { background: #fff4d6; color: #8c6200; }
+  .cd-pay-failed { background: #fdecec; color: #c0392b; }
+  .status-completed { background: #eef1f4; color: #4b5563; }
+  .cd-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: #172b4d;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cd-mini-btn:hover { background: #c28b00; color: #fff; }
+  .cd-mini-btn.gold { background: #c28b00; }
+  .cd-mini-btn.gold:hover { background: #9e7000; }
+  .cd-section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .cd-view-link {
+    color: #c28b00;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .cd-view-link:hover { text-decoration: underline; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+
+    <!-- =====================================
+         HEADER
+         ===================================== -->
+    <div class="dashboard-header">
+        <div>
+            <p class="small-title">DREAMSTAY HOTEL · CUSTOMER PORTAL</p>
+            <h1>My Dashboard</h1>
+            <p class="welcome-text">
+                Welcome back,
+                <strong>{{ request.user.first_name|default:request.user.username }}</strong>.
+                View your bookings, payments, airport transport, and food orders in one place.
+            </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="{% url 'rooms' %}" class="home-button" style="background:#c28b00;">Book a Room</a>
+            <a href="{% url 'home' %}" class="home-button">← Back to Home</a>
+        </div>
+    </div>
+
+    <!-- =====================================
+         CUSTOMER PROFILE SUMMARY
+         ===================================== -->
+    <div class="cd-profile-card">
+        <div class="cd-profile-left">
+            <div class="cd-avatar">
+                {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+            </div>
+            <div class="cd-profile-info">
+                <h2>{{ request.user.first_name }} {{ request.user.last_name }}{% if not request.user.first_name %}{{ request.user.username }}{% endif %}</h2>
+                <div class="cd-profile-meta">
+                    <span><i class="fa-solid fa-at"></i>{{ request.user.username }}</span>
+                    <span><i class="fa-solid fa-envelope"></i>{{ request.user.email|default:"Not provided" }}</span>
+                    <span><i class="fa-solid fa-phone"></i>{{ profile.phone|default:"Not provided" }}</span>
+                    {% if profile.address %}
+                    <span><i class="fa-solid fa-location-dot"></i>{{ profile.address }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <a href="{% url 'profile' %}" class="cd-mini-btn">
+            <i class="fa-solid fa-user-pen"></i> Edit Profile
+        </a>
+    </div>
+
+    <!-- =====================================
+         STATISTICS
+         ===================================== -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-hotel"></i></div>
+            <div>
+                <span>Total Bookings</span>
+                <strong>{{ total_bookings }}</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="color:#a87400;"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div>
+                <span>Pending Bookings</span>
+                <strong>{{ pending_bookings }}</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="color:#198754;background:#e8f7ee;"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+                <span>Confirmed Bookings</span>
+                <strong>{{ confirmed_bookings }}</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="color:#c0392b;background:#fdecec;"><i class="fa-solid fa-circle-xmark"></i></div>
+            <div>
+                <span>Cancelled Bookings</span>
+                <strong>{{ cancelled_bookings }}</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="color:#1b5e9b;background:#e8f1ff;"><i class="fa-solid fa-flag-checkered"></i></div>
+            <div>
+                <span>Completed Bookings</span>
+                <strong>{{ completed_bookings }}</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-utensils"></i></div>
+            <div>
+                <span>Food Orders</span>
+                <strong>{{ total_orders }}</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-van-shuttle"></i></div>
+            <div>
+                <span>Transport Bookings</span>
+                <strong>{{ total_transport }}</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-bell"></i></div>
+            <div>
+                <span>Unread Alerts</span>
+                <strong>{{ unread_count }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================
+         QUICK ACTIONS
+         ===================================== -->
+    <div class="section">
+        <div class="section-heading">
+            <h2>Quick Actions</h2>
+            <p>Manage your DreamStay stays, dining, and airport transportation</p>
+        </div>
+        <div class="quick-actions">
+            <a href="{% url 'profile' %}" class="action-card">
+                <span class="action-icon">👤</span>
+                <div><h3>My Profile</h3><p>View &amp; update account</p></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="{% url 'my_bookings' %}" class="action-card">
+                <span class="action-icon">📅</span>
+                <div><h3>My Bookings</h3><p>Room status &amp; check-in</p></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="{% url 'restaurant' %}" class="action-card">
+                <span class="action-icon">🍽</span>
+                <div><h3>Restaurant</h3><p>Order delicious food</p></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="{% url 'my_orders' %}" class="action-card">
+                <span class="action-icon">🧾</span>
+                <div><h3>My Orders</h3><p>Track food delivery</p></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="{% url 'airport_van_booking' %}" class="action-card">
+                <span class="action-icon">🚐</span>
+                <div><h3>Airport &amp; Van</h3><p>Pickup, drop &amp; travel</p></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="{% url 'notifications' %}" class="action-card">
+                <span class="action-icon">🔔</span>
+                <div>
+                    <h3>Notifications</h3>
+                    <p>{% if unread_count %}{{ unread_count }} unread update(s){% else %}Booking &amp; order alerts{% endif %}</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- =====================================
+         RECENT ACTIVITY CARDS
+         ===================================== -->
+    <div class="recent-grid">
+        <!-- RECENT ROOM BOOKING -->
+        <div class="recent-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Recent Room Booking</h2>
+                    <p>Your latest hotel reservation</p>
+                </div>
+                <span class="card-icon">🏨</span>
+            </div>
+
+            {% if recent_booking %}
+            <div class="booking-details">
+                <div class="detail-row">
+                    <span>Booking ID</span>
+                    <strong>#{{ recent_booking.id }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Room Type</span>
+                    <strong>{{ recent_booking.room_type }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Room Number</span>
+                    <strong>
+                        {% if recent_booking.assigned_room %}
+                            Room {{ recent_booking.assigned_room.room_number }}
+                        {% else %}
+                            Not Assigned Yet
+                        {% endif %}
+                    </strong>
+                </div>
+                <div class="detail-row">
+                    <span>Check-in</span>
+                    <strong>{{ recent_booking.check_in|date:"d M Y" }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Check-out</span>
+                    <strong>{{ recent_booking.check_out|date:"d M Y" }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Guests</span>
+                    <strong>{{ recent_booking.guests }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Location</span>
+                    <strong>{{ recent_booking.location|default:"Not Provided" }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Payment Status</span>
+                    <span class="cd-pay-badge cd-pay-{{ recent_booking.payment_status }}">
+                        {{ recent_booking.payment_status_label }}
+                    </span>
+                </div>
+                <div class="detail-row">
+                    <span>Booking Status</span>
+                    <span class="status status-{{ recent_booking.booking_status }}">
+                        {{ recent_booking.get_booking_status_display }}
+                    </span>
+                </div>
+                <div class="detail-row">
+                    <span>Total Amount</span>
+                    <strong class="amount">₹{{ recent_booking.total_amount|floatformat:2 }}</strong>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="{% url 'booking_confirmation_detail' recent_booking.id %}" class="card-button" style="background:#c28b00;">View Details →</a>
+                <a href="{% url 'my_bookings' %}" class="card-button">All My Bookings</a>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>You have not made any room bookings yet.</p>
+                <a href="{% url 'rooms' %}" class="card-button">Book a Room →</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- RECENT FOOD ORDER -->
+        <div class="recent-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Recent Food Order</h2>
+                    <p>Your latest restaurant order</p>
+                </div>
+                <span class="card-icon">🍽</span>
+            </div>
+
+            {% if recent_order %}
+            <div class="booking-details">
+                <div class="detail-row">
+                    <span>Order Number</span>
+                    <strong>#{{ recent_order.id }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Order Date</span>
+                    <strong>{{ recent_order.order_date|date:"d M Y, h:i A" }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Room Number</span>
+                    <strong>{{ recent_order.room_number|default:"Not Provided" }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Order Status</span>
+                    <span class="status status-{{ recent_order.status|lower|slugify }}">
+                        {{ recent_order.status }}
+                    </span>
+                </div>
+                <div class="detail-row">
+                    <span>Payment</span>
+                    <strong>{{ recent_order.payment_status|default:"Pending" }} ({{ recent_order.payment_method }})</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Total Amount</span>
+                    <strong class="amount">₹{{ recent_order.total_amount|floatformat:2 }}</strong>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="{% url 'order_detail' recent_order.id %}" class="card-button" style="background:#c28b00;">Track Order →</a>
+                <a href="{% url 'my_orders' %}" class="card-button">View My Orders</a>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>You have not placed any food orders yet.</p>
+                <a href="{% url 'restaurant' %}" class="card-button">Visit Restaurant →</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- =====================================
+         COMPLETE ROOM BOOKING HISTORY
+         ===================================== -->
+    <div class="section" style="margin-top:42px;">
+        <div class="cd-section-top">
+            <div class="section-heading" style="margin-bottom:0;">
+                <h2>Room Booking History</h2>
+                <p>All your reservations with room assignment and payment details</p>
+            </div>
+            <a href="{% url 'my_bookings' %}" class="cd-view-link">Open My Bookings →</a>
+        </div>
+        <div class="cd-table-card">
+            <div class="cd-table-wrap">
+                <table class="cd-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Room Type</th>
+                            <th>Room #</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Guests</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in bookings %}
+                        <tr>
+                            <td><strong>#{{ b.id }}</strong></td>
+                            <td>{{ b.room_type }}<br><small style="color:#7a8494;">₹{{ b.total_amount|floatformat:0 }}</small></td>
+                            <td>
+                                {% if b.assigned_room %}
+                                    <span class="cd-room-badge">Room {{ b.assigned_room.room_number }}</span>
+                                {% else %}
+                                    <span style="color:#7a8494;font-size:12px;">Not Assigned</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ b.check_in|date:"d M Y" }}</td>
+                            <td>{{ b.check_out|date:"d M Y" }}</td>
+                            <td>{{ b.guests }}</td>
+                            <td>
+                                <span class="cd-pay-badge cd-pay-{{ b.payment_status }}">{{ b.payment_status_label }}</span><br>
+                                <small style="color:#7a8494;">{{ b.get_payment_method_display }}</small>
+                            </td>
+                            <td>
+                                <span class="status status-{{ b.booking_status }}">{{ b.get_booking_status_display }}</span>
+                            </td>
+                            <td>
+                                <a href="{% url 'booking_confirmation_detail' b.id %}" class="cd-mini-btn gold">View Details</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" style="text-align:center;padding:28px;color:#68758a;">
+                                No room bookings yet. <a href="{% url 'rooms' %}" style="color:#c28b00;font-weight:700;">Explore Rooms →</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================
+         AIRPORT & VAN TRANSPORTATION BOOKINGS
+         ===================================== -->
+    <div class="section" style="margin-top:40px;">
+        <div class="cd-section-top">
+            <div class="section-heading" style="margin-bottom:0;">
+                <h2>Airport &amp; Van Transportation Bookings</h2>
+                <p>Track your Airport Pickup, Airport Drop, Hotel Pickup/Drop, and Van Service requests</p>
+            </div>
+            <a href="{% url 'airport_van_booking' %}" class="cd-view-link">+ Book Transport →</a>
+        </div>
+        <div class="cd-table-card">
+            <div class="cd-table-wrap">
+                <table class="cd-table">
+                    <thead>
+                        <tr>
+                            <th>Ride ID</th>
+                            <th>Service Type</th>
+                            <th>Route</th>
+                            <th>Date &amp; Time</th>
+                            <th>Vehicle</th>
+                            <th>Passengers</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tb in transport_bookings %}
+                        <tr>
+                            <td><strong>#{{ tb.id }}</strong></td>
+                            <td><strong>{{ tb.service_type }}</strong></td>
+                            <td>
+                                <small style="color:#7a8494;">From:</small> {{ tb.pickup_location }}<br>
+                                <small style="color:#7a8494;">To:</small> {{ tb.drop_location }}
+                            </td>
+                            <td>{{ tb.travel_date|date:"d M Y" }}<br><small style="color:#7a8494;">{{ tb.travel_time|time:"h:i A" }}</small></td>
+                            <td>{{ tb.vehicle }}</td>
+                            <td>{{ tb.passengers }}</td>
+                            <td>
+                                <span class="status status-{{ tb.status|lower }}">{{ tb.status }}</span>
+                                {% if tb.admin_note %}
+                                    <br><small style="color:#68758a;">{{ tb.admin_note }}</small>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" style="text-align:center;padding:28px;color:#68758a;">
+                                No transportation bookings yet. <a href="{% url 'airport_van_booking' %}" style="color:#c28b00;font-weight:700;">Book Airport / Van Service →</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================
+         FOOD ORDERS HISTORY
+         ===================================== -->
+    <div class="section" style="margin-top:40px;">
+        <div class="cd-section-top">
+            <div class="section-heading" style="margin-bottom:0;">
+                <h2>Food Orders</h2>
+                <p>All your in-room dining and restaurant orders</p>
+            </div>
+            <a href="{% url 'restaurant' %}" class="cd-view-link">+ Order Food →</a>
+        </div>
+        <div class="cd-table-card">
+            <div class="cd-table-wrap">
+                <table class="cd-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Room #</th>
+                            <th>Items</th>
+                            <th>Payment</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o in orders %}
+                        <tr>
+                            <td><strong>#{{ o.id }}</strong></td>
+                            <td>{{ o.order_date|date:"d M Y, h:i A" }}</td>
+                            <td><span class="cd-room-badge">Room {{ o.room_number|default:"N/A" }}</span></td>
+                            <td>
+                                {% for item in o.items.all %}
+                                    {{ item.food.name }} × {{ item.quantity }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}—{% endfor %}
+                            </td>
+                            <td>{{ o.payment_status }}<br><small style="color:#7a8494;">{{ o.payment_method }}</small></td>
+                            <td><strong>₹{{ o.total_amount|floatformat:2 }}</strong></td>
+                            <td><span class="status status-{{ o.status|lower|slugify }}">{{ o.status }}</span></td>
+                            <td><a href="{% url 'order_detail' o.id %}" class="cd-mini-btn">Details</a></td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" style="text-align:center;padding:28px;color:#68758a;">
+                                No food orders yet. <a href="{% url 'restaurant' %}" style="color:#c28b00;font-weight:700;">Browse Restaurant Menu →</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================
+         UNIFIED SERVICE HISTORY
+         ===================================== -->
+    <div class="section" style="margin-top:40px;">
+        <div class="section-heading">
+            <h2>Complete Service History</h2>
+            <p>Chronological timeline of all your DreamStay room bookings, dining orders, and transport services</p>
+        </div>
+        <div class="cd-table-card">
+            <div class="cd-table-wrap">
+                <table class="cd-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Reference</th>
+                            <th>Details</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in service_history %}
+                        <tr>
+                            <td><i class="fa-solid {{ item.icon }}" style="color:#c28b00;margin-right:6px;"></i><strong>{{ item.type }}</strong></td>
+                            <td><a href="{{ item.url }}" style="color:#172b4d;font-weight:700;text-decoration:none;">{{ item.ref }}</a></td>
+                            <td><strong>{{ item.title }}</strong><br><small style="color:#7a8494;">{{ item.details }}</small></td>
+                            <td>{{ item.date|date:"d M Y, h:i A" }}</td>
+                            <td>{% if item.amount %}<strong>₹{{ item.amount|floatformat:0 }}</strong>{% else %}<span style="color:#7a8494;">—</span>{% endif %}</td>
+                            <td><span class="status status-{{ item.status_key }}">{{ item.status }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" style="text-align:center;padding:28px;color:#68758a;">
+                                Your service history will appear here once you book a room, order food, or request transportation.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================
+         RECENT NOTIFICATIONS
+         ===================================== -->
+    {% if notifications %}
+    <div class="section" style="margin-top:35px;">
+        <div class="section-heading" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+                <h2>Recent Notifications</h2>
+                <p>Latest updates on your bookings, assigned rooms, transport, and food orders</p>
+            </div>
+            <a href="{% url 'notifications' %}" class="cd-view-link">View All →</a>
+        </div>
+        {% for notif in notifications %}
+        <div class="recent-card" style="padding:18px 22px;margin-bottom:12px;{% if not notif.is_read %}border-left:4px solid #c49a52;{% endif %}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px;">
+                <strong style="color:#172b4d;font-size:14px;">{{ notif.title }}</strong>
+                <span style="color:#7a8494;font-size:11px;">{{ notif.created_at|date:"d M Y, h:i A" }}</span>
+            </div>
+            <p style="color:#556275;font-size:13px;line-height:1.5;white-space:pre-line;">{{ notif.message }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- =====================================
+         FOOTER ACTIONS
+         ===================================== -->
+    <div class="dashboard-footer">
+        <a href="{% url 'airport_van_booking' %}">Airport &amp; Van Service</a>
+        <a href="{% url 'bangalore_guide' %}">Explore Bengaluru</a>
+        <a href="{% url 'contact' %}">Contact DreamStay</a>
+    </div>
+
+</div>
+{% endblock %}

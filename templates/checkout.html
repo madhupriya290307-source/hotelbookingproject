@@ -1,0 +1,207 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- =====================================================
+     CHECKOUT HERO
+===================================================== -->
+
+<section class="checkout-hero"
+        style="background-image:url('{% static 'css/images/checkout.jpg'%}');">
+
+
+    <div class="checkout-hero-content">
+
+        <p>YOUR FOOD ORDER</p>
+
+        <h1>Checkout</h1>
+
+        <div class="checkout-line"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CHECKOUT SECTION
+===================================================== -->
+
+<section class="checkout-section">
+
+    <div class="checkout-container">
+
+
+        <!-- =================================================
+             CUSTOMER DETAILS
+        ================================================= -->
+
+        <div class="checkout-details">
+
+            <h2>Room Delivery Details</h2>
+
+            {% if has_active_room %}
+            <p class="checkout-subtitle">
+                Your order will be delivered directly to your assigned hotel room.
+            </p>
+
+            <form method="POST" action="{% url 'place_order' %}">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Active Hotel Booking &amp; Assigned Room</label>
+                    {% if active_bookings|length == 1 %}
+                        {% with b=active_bookings.0 %}
+                        <input type="hidden" name="booking_id" value="{{ b.id }}">
+                        <input type="text"
+                               value="Room {{ b.assigned_room.room_number }} — {{ b.room_type }} (Booking #{{ b.id }})"
+                               readonly
+                               style="background:#fff9ec;border-color:#d8b36a;color:#8c6322;font-weight:700;">
+                        {% endwith %}
+                    {% else %}
+                        <select name="booking_id" required
+                                style="width:100%;padding:12px;border:1px solid #d8b36a;border-radius:6px;background:#fff9ec;color:#8c6322;font-weight:700;">
+                            {% for b in active_bookings %}
+                            <option value="{{ b.id }}">
+                                Room {{ b.assigned_room.room_number }} — {{ b.room_type }} (Booking #{{ b.id }} · {{ b.get_booking_status_display }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text"
+                           name="full_name"
+                           value="{{ default_name }}"
+                           placeholder="Enter your full name"
+                           required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel"
+                               name="phone"
+                               value="{{ default_phone }}"
+                               placeholder="Enter phone number"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Delivery Room Number</label>
+                        <input type="text"
+                               name="room_number"
+                               value="{{ active_bookings.0.assigned_room.room_number }}"
+                               readonly
+                               style="background:#f4f6f8;font-weight:700;color:#172b4d;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Special Instructions</label>
+                    <textarea name="instructions"
+                              rows="4"
+                              placeholder="Any special request for your food?"></textarea>
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    Place Order
+                    <span>→</span>
+                </button>
+
+            </form>
+            {% else %}
+            <div style="padding:26px;background:#fff4d6;border:1px solid #f3d689;border-radius:10px;color:#7a5300;line-height:1.7;">
+                <h3 style="margin-bottom:8px;color:#172b4d;">No Assigned Room Found</h3>
+                <p style="margin-bottom:16px;font-size:14px;">
+                    Room-delivery food orders can only be placed when you have a <strong>Confirmed</strong>
+                    or <strong>Checked-In</strong> hotel booking with an <strong>assigned room number</strong>.
+                </p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="{% url 'my_bookings' %}" class="place-order-btn" style="text-decoration:none;width:auto;padding:11px 18px;font-size:13px;">
+                        Check My Bookings →
+                    </a>
+                    <a href="{% url 'rooms' %}" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid #172b4d;border-radius:6px;color:#172b4d;text-decoration:none;font-size:13px;font-weight:700;">
+                        Book a Room
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- =================================================
+             ORDER SUMMARY
+        ================================================= -->
+
+        <div class="checkout-summary">
+
+            <h2>Your Order</h2>
+
+
+            {% for item in cart_items %}
+
+            <div class="checkout-item">
+
+
+                {% if item.food.image %}
+
+                <div class="checkout-item-image">
+
+                    <img src="{{ item.food.image.url }}"
+                         alt="{{ item.food.name }}">
+
+                </div>
+
+                {% endif %}
+
+
+                <div class="checkout-item-info">
+
+                    <h3>
+                        {{ item.food.name }}
+                    </h3>
+
+                    <p>
+                        ₹{{ item.food.price }} × {{ item.quantity }}
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    ₹{{ item.item_total }}
+                </strong>
+
+            </div>
+
+            {% endfor %}
+
+
+            <div class="checkout-total">
+
+                <span>
+                    Total Amount
+                </span>
+
+                <strong>
+                    ₹{{ total }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

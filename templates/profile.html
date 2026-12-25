@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="dashboard-page">
+    <div class="dashboard-header">
+        <div>
+            <p class="small-title">DREAMSTAY HOTEL</p>
+            <h1>My Profile</h1>
+            <p class="welcome-text">Manage your personal details and account security.</p>
+        </div>
+        <a href="{% url 'dashboard' %}" class="home-button">← Back to Dashboard</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-regular fa-user"></i></div>
+            <div>
+                <span>Username</span>
+                <strong style="font-size:20px;">{{ request.user.username }}</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏨</div>
+            <div>
+                <span>Total Bookings</span>
+                <strong>{{ booking_count }}</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🍽</div>
+            <div>
+                <span>Food Orders</span>
+                <strong>{{ order_count }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="recent-grid">
+        <div class="recent-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Update your name, contact details, and address.</p>
+                </div>
+                <span class="card-icon">👤</span>
+            </div>
+
+            <form method="POST" style="margin-top:20px;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_profile">
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">First Name *</label>
+                    <input type="text" name="first_name" value="{{ request.user.first_name }}" required
+                           style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">Last Name</label>
+                    <input type="text" name="last_name" value="{{ request.user.last_name }}"
+                           style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">Email Address *</label>
+                    <input type="email" name="email" value="{{ request.user.email }}" required
+                           style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">Phone Number</label>
+                    <input type="tel" name="phone" value="{{ profile.phone }}"
+                           style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:18px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">Address</label>
+                    <textarea name="address" rows="3"
+                              style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">{{ profile.address }}</textarea>
+                </div>
+
+                <button type="submit" class="card-button" style="border:0;cursor:pointer;margin-top:0;">
+                    Save Profile Changes
+                </button>
+            </form>
+        </div>
+
+        <div class="recent-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Change Password</h2>
+                    <p>Keep your DreamStay account secure.</p>
+                </div>
+                <span class="card-icon">🔒</span>
+            </div>
+
+            <form method="POST" style="margin-top:20px;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="change_password">
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">Current Password *</label>
+                    <input type="password" name="current_password" required
+                           style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">New Password *</label>
+                    <input type="password" name="new_password" minlength="6" required
+                           style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:18px;">
+                    <label style="display:block;font-size:12px;font-weight:600;color:#172b4d;margin-bottom:6px;">Confirm New Password *</label>
+                    <input type="password" name="confirm_password" minlength="6" required
+                           style="width:100%;padding:11px 13px;border:1px solid #d5dce5;border-radius:6px;font-size:13px;">
+                </div>
+
+                <button type="submit" class="card-button" style="border:0;cursor:pointer;margin-top:0;background:#c49a52;">
+                    Update Password
+                </button>
+            </form>
+
+            <div style="margin-top:28px;padding-top:18px;border-top:1px solid #e8ebef;font-size:12px;color:#68758a;">
+                Member since: <strong>{{ request.user.date_joined|date:"d M Y" }}</strong>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

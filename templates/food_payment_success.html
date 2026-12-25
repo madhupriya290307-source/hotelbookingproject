@@ -1,0 +1,91 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Successful | DreamStay Hotel</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/food_payment.css' %}">
+</head>
+
+<body>
+
+<div class="success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Payment Successful!</h1>
+
+        <p class="success-message">
+            Your food order has been placed successfully.
+        </p>
+
+        <div class="order-info">
+
+            <div class="info-row">
+                <span>Order Number</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Amount Paid</span>
+                <strong>
+                    ₹{{ order.total_amount|floatformat:2 }}
+                </strong>
+            </div>
+
+            <div class="info-row">
+                <span>Payment Method</span>
+                <strong>{{ payment_method }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Delivery Room</span>
+                <strong>Room {{ order.room_number|default:"N/A" }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Payment Status</span>
+                <strong>{{ order.payment_status }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Order Status</span>
+                <strong class="pending">
+                    {{ order.status }}
+                </strong>
+            </div>
+
+        </div>
+
+        <p class="thank-you">
+            Thank you for ordering from DreamStay Hotel.
+        </p>
+
+        <div class="success-buttons">
+
+            <a href="{% url 'order_detail' order.id %}" class="primary-btn">
+                View Order Details
+            </a>
+
+            <a href="{% url 'my_orders' %}" class="secondary-btn">
+                My Orders
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/ai_assistant.html' %}
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.avail-wrap{max-width:1100px;margin:45px auto;padding:0 20px;color:#172033}.avail-hero{background:linear-gradient(135deg,#102b46,#1b5366);color:white;border-radius:20px;padding:30px;margin-bottom:24px}.avail-hero .eyebrow{letter-spacing:2px;font-size:12px;font-weight:700;color:#d8c18b}.avail-hero h1{margin:8px 0;font-size:clamp(22px,2.8vw,30px)}.avail-search{background:#fff;border:1px solid #e4e8ee;border-radius:16px;padding:20px;display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:14px;box-shadow:0 8px 24px #1720330d}.avail-search label{display:block;font-size:12px;font-weight:700;letter-spacing:.7px;margin-bottom:7px}.avail-search input,.avail-search select{width:100%;padding:12px;border:1px solid #d5dce5;border-radius:9px;background:white}.avail-search button,.avail-btn{border:0;border-radius:9px;background:#b38b4c;color:#fff;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;cursor:pointer;align-self:end;text-align:center}.avail-summary{margin:25px 0 15px}.avail-alert{padding:16px 18px;border-radius:12px;margin:15px 0;background:#fff3f1;color:#9b3025;border:1px solid #f2cbc5}.avail-card{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:23px;margin:14px 0;border:1px solid #e4e8ee;border-radius:16px;background:#fff;box-shadow:0 5px 18px #17203308}.avail-card h2{margin:4px 0 8px}.avail-card p{margin:5px 0;color:#566173}.avail-price{font-size:24px;font-weight:800;color:#173d50}.avail-muted{color:#657084;font-size:13px}.avail-back{margin:22px 0}.avail-back a{color:#234c67}@media(max-width:760px){.avail-search{grid-template-columns:1fr 1fr}.avail-card{grid-template-columns:1fr}.avail-card .avail-btn{width:100%}}@media(max-width:460px){.avail-search{grid-template-columns:1fr}}
+</style>
+<div class="avail-wrap">
+  <header class="avail-hero">
+    <div class="eyebrow">DREAMSTAY HOTEL</div>
+    <h1>Rooms for your stay</h1>
+    <p>Choose your dates, guest count and room quantity. We check availability before you continue.</p>
+  </header>
+  <form class="avail-search" method="get" action="{% url 'availability_search' %}">
+    <div><label for="check_in">CHECK-IN</label><input id="check_in" type="date" name="check_in" value="{{ search.check_in }}" required></div>
+    <div><label for="check_out">CHECK-OUT</label><input id="check_out" type="date" name="check_out" value="{{ search.check_out }}" required></div>
+    <div><label for="guests">GUESTS</label><select id="guests" name="guests">{% for n in "123456789" %}<option value="{{ forloop.counter }}" {% if search.guests == forloop.counter|stringformat:'s' %}selected{% endif %}>{{ forloop.counter }} guest{% if forloop.counter != 1 %}s{% endif %}</option>{% endfor %}<option value="10" {% if search.guests == '10' %}selected{% endif %}>10 guests</option><option value="12" {% if search.guests == '12' %}selected{% endif %}>12 guests</option><option value="16" {% if search.guests == '16' %}selected{% endif %}>16 guests</option><option value="20" {% if search.guests == '20' %}selected{% endif %}>20 guests</option><option value="24" {% if search.guests == '24' %}selected{% endif %}>24 guests</option><option value="32" {% if search.guests == '32' %}selected{% endif %}>32 guests</option></select></div>
+    <div><label for="rooms">ROOMS</label><select id="rooms" name="rooms">{% for n in "12345678" %}<option value="{{ forloop.counter }}" {% if search.rooms == forloop.counter|stringformat:'s' %}selected{% endif %}>{{ forloop.counter }} room{% if forloop.counter != 1 %}s{% endif %}</option>{% endfor %}</select></div>
+    <button type="submit">CHECK AVAILABILITY →</button>
+  </form>
+  {% if errors %}{% for error in errors %}<div class="avail-alert" role="alert">{{ error }}</div>{% endfor %}{% endif %}
+  {% if results %}
+    <div class="avail-summary"><h2>Available room types</h2><p>We found options for {{ search.guests }} guest(s), {{ search.rooms }} room(s), from {{ search.check_in }} to {{ search.check_out }}.</p></div>
+    {% for item in results %}
+      <article class="avail-card">
+        <div><div class="avail-muted">AVAILABLE ROOM TYPE</div><h2>{{ item.room_type }}</h2><p>{{ item.available_count }} room(s) available for your selected dates</p><p class="avail-muted">Price per room, per night · taxes calculated at booking</p></div>
+        <div><div class="avail-price">₹{{ item.price }}</div><p class="avail-muted">per night</p><a class="avail-btn" href="{% url 'booking' %}?room={{ item.room_type|urlencode }}&check_in={{ search.check_in }}&check_out={{ search.check_out }}&guests={{ search.guests }}&rooms={{ search.rooms }}">Select room →</a></div>
+      </article>
+    {% endfor %}
+  {% elif searched and not errors %}
+    <div class="avail-alert">No rooms matched your search. Please try different dates or reduce the number of rooms.</div>
+  {% endif %}
+  <div class="avail-back"><a href="{% url 'home' %}">← Back to home</a> &nbsp; · &nbsp; <a href="{% url 'rooms' %}">Browse all rooms</a></div>
+</div>
+<script>
+(function(){const a=document.getElementById('check_in'),b=document.getElementById('check_out');const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);a.min=localToday;b.min=localToday;a.addEventListener('change',()=>{b.min=a.value;if(b.value&&b.value<=a.value)b.value='';});})();
+</script>
+{% endblock %}

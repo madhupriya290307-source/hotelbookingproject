@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="dashboard-page">
+    <div class="dashboard-header">
+        <div>
+            <p class="small-title">DREAMSTAY HOTEL</p>
+            <h1>Notifications</h1>
+            <p class="welcome-text">
+                Booking confirmations, room assignments, check-ins, and food order updates.
+                {% if unread_count %}
+                    <strong>({{ unread_count }} unread)</strong>
+                {% endif %}
+            </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            {% if unread_count %}
+            <form method="POST" action="{% url 'mark_all_notifications_read' %}">
+                {% csrf_token %}
+                <button type="submit" class="home-button" style="background:#c49a52;border:0;cursor:pointer;">
+                    Mark All Read
+                </button>
+            </form>
+            {% endif %}
+            <a href="{% url 'dashboard' %}" class="home-button">← Dashboard</a>
+        </div>
+    </div>
+
+    <div style="max-width:1200px;margin:0 auto;">
+        {% if notifications %}
+            {% for notif in notifications %}
+            <div class="recent-card" style="margin-bottom:16px;{% if not notif.is_read %}border-left:4px solid #c49a52;background:#fffdf8;{% endif %}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:240px;">
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                            {% if not notif.is_read %}
+                                <span style="background:#c49a52;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:0.6px;">NEW</span>
+                            {% else %}
+                                <span style="background:#edf0f3;color:#68758a;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;">READ</span>
+                            {% endif %}
+                            <span style="font-size:12px;color:#7a8494;">{{ notif.created_at|date:"d M Y, h:i A" }}</span>
+                        </div>
+                        <h2 style="font-family:Georgia,serif;color:#172b4d;font-size:20px;margin-bottom:8px;">{{ notif.title }}</h2>
+                        <p style="color:#42526e;font-size:14px;line-height:1.7;white-space:pre-line;">{{ notif.message }}</p>
+
+                        {% if notif.booking and notif.booking.assigned_room %}
+                        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
+                            <span style="background:#f5ead8;color:#8c6322;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;">
+                                Room {{ notif.booking.assigned_room.room_number }}
+                            </span>
+                            <span style="background:#f0f4f8;color:#172b4d;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;">
+                                {{ notif.booking.room_type }}
+                            </span>
+                            <span style="background:#f0f4f8;color:#172b4d;padding:6px 12px;border-radius:6px;font-size:12px;">
+                                {{ notif.booking.check_in|date:"d M Y" }} → {{ notif.booking.check_out|date:"d M Y" }}
+                            </span>
+                        </div>
+                        {% endif %}
+
+                        <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+                            {% if notif.booking %}
+                                <a href="{% url 'my_bookings' %}" style="color:#172b4d;font-size:12px;font-weight:700;text-decoration:none;">View My Bookings →</a>
+                            {% endif %}
+                            {% if notif.food_order %}
+                                <a href="{% url 'order_detail' notif.food_order.id %}" style="color:#b58a42;font-size:12px;font-weight:700;text-decoration:none;">Track Order #{{ notif.food_order.id }} →</a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if not notif.is_read %}
+                    <form method="POST" action="{% url 'mark_notification_read' notif.id %}">
+                        {% csrf_token %}
+                        <button type="submit" style="padding:8px 14px;border:1px solid #d5dce5;background:#fff;color:#172b4d;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">
+                            Mark as Read
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="recent-card" style="text-align:center;padding:55px 24px;">
+                <div style="font-size:44px;margin-bottom:12px;">🔔</div>
+                <h2 style="font-family:Georgia,serif;color:#172b4d;margin-bottom:8px;">No Notifications Yet</h2>
+                <p style="color:#68758a;font-size:14px;margin-bottom:22px;">
+                    Updates about your room bookings, assigned room numbers, and food deliveries will appear here.
+                </p>
+                <a href="{% url 'rooms' %}" class="card-button" style="margin-top:0;">Explore Rooms →</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

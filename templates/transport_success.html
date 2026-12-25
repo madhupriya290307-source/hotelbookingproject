@@ -1,0 +1,87 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Request Submitted | DreamStay Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/transport_success.css' %}">
+    <style>
+      .success-container { max-width: 580px !important; }
+      .tb-summary {
+        margin: 22px 0;
+        text-align: left;
+        background: #f8f9fc;
+        border: 1px solid #e3e8ee;
+        border-radius: 10px;
+        padding: 16px 20px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        color: #26384b;
+      }
+      .tb-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 8px 0;
+        border-bottom: 1px solid #e8ecf1;
+      }
+      .tb-row:last-child { border-bottom: 0; }
+      .tb-row span { color: #68758a; }
+      .tb-row strong { color: #172b4d; text-align: right; }
+      .tb-pending {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #fff4d6;
+        color: #8c6200;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .success-buttons { flex-wrap: wrap; gap: 10px; }
+      .tb-dash-btn { background: #172b4d !important; color: #fff !important; }
+    </style>
+</head>
+
+<body>
+
+<div class="success-container">
+    <div class="success-icon">✓</div>
+
+    <h1>Request Submitted!</h1>
+
+    <p class="main-text">
+        Your transportation request <strong>#{{ booking.id }}</strong> has been received and saved.
+    </p>
+
+    <div class="tb-summary">
+        <div class="tb-row"><span>Service Type</span><strong>{{ booking.service_type }}</strong></div>
+        <div class="tb-row"><span>Vehicle</span><strong>{{ booking.vehicle }} ({{ booking.passengers }} passenger{{ booking.passengers|pluralize }})</strong></div>
+        <div class="tb-row"><span>Pickup</span><strong>{{ booking.pickup_location }}</strong></div>
+        <div class="tb-row"><span>Drop</span><strong>{{ booking.drop_location }}</strong></div>
+        <div class="tb-row"><span>Date &amp; Time</span><strong>{{ booking.travel_date|date:"d M Y" }} · {{ booking.travel_time|time:"h:i A" }}</strong></div>
+        <div class="tb-row"><span>Contact</span><strong>{{ booking.phone }}</strong></div>
+        {% if booking.notes %}
+        <div class="tb-row"><span>Notes</span><strong>{{ booking.notes }}</strong></div>
+        {% endif %}
+        <div class="tb-row"><span>Status</span><span class="tb-pending">{{ booking.status }}</span></div>
+    </div>
+
+    <p class="sub-text">
+        Our hotel admin will confirm your ride shortly. Thank you for traveling with DreamStay!
+    </p>
+
+    <div class="success-buttons">
+        {% if user.is_authenticated and not user.is_staff %}
+        <a href="{% url 'dashboard' %}" class="tb-dash-btn">GO TO DASHBOARD</a>
+        {% endif %}
+        <a href="{% url 'airport_van_booking' %}">NEW BOOKING</a>
+        <a href="{% url 'home' %}">BACK TO HOME</a>
+    </div>
+</div>
+
+{% include 'includes/ai_assistant.html' %}
+</body>
+</html>

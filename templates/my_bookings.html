@@ -1,0 +1,423 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Bookings | DreamStay Hotel{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/my_booking.css' %}">
+<style>
+.status-checked_in { background: #e8f1ff; color: #1b5e9b; }
+.status-checked_out { background: #eef1f4; color: #4b5563; }
+.status-rejected { background: #fde8e8; color: #c62828; }
+.assigned-room-box {
+    background: #fff9ec !important;
+    border: 1px solid #e7d2a2;
+}
+.assigned-room-box strong { color: #8c6322 !important; }
+.checkin-btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: #172b4d;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.checkin-btn:hover { background: #c49a52; }
+.booking-action-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.booking-status-note {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    background: #f5f7fa;
+    color: #42526e;
+    border-left: 3px solid #c49a52;
+}
+</style>
+
+
+
+<section class="my-bookings-section">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+
+        <h1>My Bookings</h1>
+
+        <p>
+            View and manage all your DreamStay hotel bookings
+        </p>
+
+    </div>
+
+
+    <!-- BOOKINGS -->
+    <div class="booking-container">
+
+        {% if bookings %}
+
+            {% for booking in bookings %}
+
+                <!-- =========================
+                     BOOKING CARD
+                ========================== -->
+
+                <div class="booking-card">
+
+
+                    <!-- TOP SECTION -->
+
+                    <div class="booking-top">
+
+                        <div>
+
+                            <h2>
+                                {{ booking.room_type }}
+                            </h2>
+
+                            <div class="booking-id">
+
+                                Booking ID:
+                                #{{ booking.id }}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOOKING STATUS -->
+
+                        <span class="status status-{{ booking.booking_status }}">
+                            {{ booking.get_booking_status_display }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- =========================
+                         BOOKING DETAILS
+                    ========================== -->
+
+                    <div class="booking-details">
+
+
+                        <!-- GUEST NAME -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Guest Name
+                            </span>
+
+                            <strong>
+                                {{ booking.first_name }}
+                                {{ booking.last_name }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Email
+                            </span>
+
+                            <strong>
+                                {{ booking.email }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- LOCATION -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Location
+                            </span>
+
+                            <strong>
+                                {{ booking.location|default:"Not Provided" }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- CHECK IN -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Check-in
+                            </span>
+
+                            <strong>
+                                {{ booking.check_in|date:"d M Y" }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- CHECK OUT -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Check-out
+                            </span>
+
+                            <strong>
+                                {{ booking.check_out|date:"d M Y" }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- GUESTS -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Guests
+                            </span>
+
+                            <strong>
+                                {{ booking.guests }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- NUMBER OF ROOMS -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Number of Rooms
+                            </span>
+
+                            <strong>
+                                {{ booking.rooms }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- PAYMENT STATUS -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Payment Status
+                            </span>
+
+                            <strong>
+                                {{ booking.payment_status_label }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- ASSIGNED ROOM NUMBER -->
+
+                        <div class="detail-box {% if booking.assigned_room %}assigned-room-box{% endif %}">
+
+                            <span>
+                                Assigned Room Number
+                            </span>
+
+                            <strong>
+                                {% if booking.assigned_room %}
+                                    Room {{ booking.assigned_room.room_number }}
+                                {% else %}
+                                    Awaiting Assignment
+                                {% endif %}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- PAYMENT METHOD -->
+
+                        <div class="detail-box">
+
+                            <span>
+                                Payment Method
+                            </span>
+
+                            <strong>
+                                {{ booking.get_payment_method_display }}
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                    {% if booking.booking_status == "pending" %}
+                        <div class="booking-status-note">
+                            ⏳ Your booking is <strong>Pending</strong> admin confirmation and room assignment. Check-in will unlock after a room number is assigned.
+                        </div>
+                    {% elif booking.booking_status == "confirmed" and not booking.assigned_room %}
+                        <div class="booking-status-note">
+                            ✓ Your booking is <strong>Confirmed</strong>. The hotel admin will assign your room number shortly.
+                        </div>
+                    {% elif booking.can_check_in %}
+                        <div class="booking-status-note" style="background:#e8f7ee;color:#1b6b3a;border-left-color:#198754;">
+                            🎉 Room <strong>{{ booking.assigned_room.room_number }}</strong> ({{ booking.room_type }}) has been assigned! Click <strong>Check In</strong> below to complete your check-in.
+                        </div>
+                    {% elif booking.booking_status == "checked_in" %}
+                        <div class="booking-status-note" style="background:#e8f1ff;color:#1b5e9b;border-left-color:#1b5e9b;">
+                            🏨 Checked in{% if booking.checked_in_at %} on {{ booking.checked_in_at|date:"d M Y, h:i A" }}{% endif %}. Enjoy your stay in Room <strong>{{ booking.assigned_room.room_number }}</strong>!
+                            <a href="{% url 'restaurant' %}" style="margin-left:10px;color:#172b4d;font-weight:700;">Order Food to Room →</a>
+                        </div>
+                    {% elif booking.booking_status == "rejected" %}
+                        <div class="booking-status-note" style="background:#fde8e8;color:#a52c2c;border-left-color:#c62828;">
+                            This booking was rejected by the hotel admin.{% if booking.admin_note %} Reason: {{ booking.admin_note }}{% endif %}
+                        </div>
+                    {% endif %}
+
+
+                    <!-- =========================
+                         FOOTER
+                    ========================== -->
+
+                    <div class="booking-footer">
+
+
+                        <!-- TOTAL AMOUNT -->
+
+                        <div>
+
+                            <span class="total-label">
+                                Total Amount
+                            </span>
+
+                            <span class="total-price">
+                                ₹{{ booking.total_amount|floatformat:0 }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- =========================
+                             ACTION BUTTONS
+                        ========================== -->
+
+                        <div class="booking-action-group">
+                            <a href="{% url 'booking_confirmation_detail' booking.id %}" class="checkin-btn" style="text-decoration:none;background:#c49a52;">
+                                View Details
+                            </a>
+
+                            {% if booking.payment_status == "failed" and booking.booking_status != "cancelled" and booking.booking_status != "rejected" %}
+                                <a href="{% url 'payment_for_booking' booking.id %}" class="checkin-btn" style="text-decoration:none;background:#a52c2c;">
+                                    Retry Payment
+                                </a>
+                            {% endif %}
+
+                            {% if booking.can_check_in %}
+                                <form method="POST" action="{% url 'check_in_booking' booking.id %}" style="margin:0;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="checkin-btn">
+                                        Check In →
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            {% if booking.booking_status == "checked_in" and booking.assigned_room %}
+                                <a href="{% url 'restaurant' %}" class="checkin-btn" style="text-decoration:none;background:#c49a52;">
+                                    Order Room Food
+                                </a>
+                            {% endif %}
+
+                            {% if booking.booking_status == "pending" or booking.booking_status == "confirmed" %}
+                                <a
+                                    href="{% url 'cancel_booking' booking.id %}"
+                                    class="cancel-booking-btn"
+                                >
+                                    Cancel Booking
+                                </a>
+                            {% elif booking.booking_status == "cancelled" %}
+                                <span class="cancelled-text">
+                                    Booking Cancelled
+                                </span>
+                                {% if booking.refund %}
+                                    <a href="{% url 'refund_status' booking.id %}" class="checkin-btn" style="text-decoration:none;background:#173553;padding:9px 16px;font-size:12px;">
+                                        Track Refund ({{ booking.refund.get_status_display }})
+                                    </a>
+                                {% endif %}
+                            {% elif booking.booking_status == "rejected" %}
+                                <span class="cancelled-text">
+                                    Booking Rejected
+                                </span>
+                            {% endif %}
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+                <!-- END BOOKING CARD -->
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <!-- =========================
+                 NO BOOKINGS
+            ========================== -->
+
+            <div class="no-bookings">
+
+
+                <div class="no-bookings-icon">
+                    🏨
+                </div>
+
+
+                <h2>
+                    No Bookings Yet
+                </h2>
+
+
+                <p>
+                    You don't have any hotel bookings yet.
+                    Start planning your stay at DreamStay.
+                </p>
+
+
+                <a
+                    href="{% url 'rooms' %}"
+                    class="book-now-btn"
+                >
+                    Book Your Stay
+                </a>
+
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+{% endblock %}

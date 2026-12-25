@@ -1,0 +1,659 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    
+
+<head>
+    
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}DreamStay Hotel &amp; Resort{% endblock %}</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="{% static 'css/gallery.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <link rel="stylesheet" href="{% static 'css/rooms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/booking_success.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact_success.css' %}">
+    <link rel="stylesheet" href="{% static 'css/restaurant.css' %}">
+    <link rel="stylesheet" href="{% static 'css/my_orders.css' %}">
+    <link rel="stylesheet" href="{% static 'css/services.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'css/check_availability.css' %}">
+    <link rel="stylesheet" href="{% static 'css/airport_van_booking.css' %}">
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vertical-layout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cancel_booking.css' %}">
+    <link rel="stylesheet" href="{% static 'css/refund_status.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ai_assistant.css' %}">
+    {% block extra_css %}{% endblock %}
+    <style>
+      .ds-flash-messages {
+        max-width: 1180px;
+        margin: 18px auto 0;
+        padding: 0 24px;
+        position: relative;
+        z-index: 50;
+      }
+      .ds-flash {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 18px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        box-shadow: 0 4px 14px rgba(20, 45, 77, 0.08);
+        border: 1px solid #eadfc9;
+        background: #fffdf8;
+        color: #17324d;
+      }
+      .ds-flash-success { background: #e8f7ee; border-color: #b7e4c7; color: #1b6b3a; }
+      .ds-flash-error { background: #fdecec; border-color: #f5c2c7; color: #a52c2c; }
+      .ds-flash-warning { background: #fff4d6; border-color: #f3d689; color: #8c6200; }
+      .ds-flash-info { background: #e8f1ff; border-color: #bfd6f6; color: #1f4f94; }
+      .ds-flash-close {
+        background: transparent;
+        border: 0;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+      }
+      .ds-flash-close:hover { opacity: 1; }
+      .dreamstay-nav-badge {
+        margin-left: auto;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: #c49a52;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Dual Login Dropdown in Sidebar */
+      .ds-login-menu-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .ds-login-toggle {
+        background: transparent;
+        border: 1px solid #c49a52;
+        color: #172b4d;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all .2s ease;
+      }
+      .ds-login-toggle:hover,
+      .ds-login-toggle[aria-expanded="true"] {
+        background: #c49a52;
+        color: #fff;
+      }
+      .ds-login-dropdown {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        left: 0;
+        min-width: 190px;
+        background: #fff;
+        border: 1px solid #e4d9c5;
+        border-radius: 10px;
+        box-shadow: 0 12px 32px rgba(16, 39, 64, 0.18);
+        padding: 6px;
+        z-index: 10050;
+        display: none;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .ds-login-dropdown.open {
+        display: flex;
+      }
+      .ds-login-dropdown a {
+        display: flex !important;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 12px !important;
+        border-radius: 7px;
+        color: #172b4d !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        transition: background .15s ease, color .15s ease;
+      }
+      .ds-login-dropdown a i {
+        color: #b58a42;
+        width: 16px;
+        text-align: center;
+      }
+      .ds-login-dropdown a:hover {
+        background: #f6efe2;
+        color: #9e742e !important;
+      }
+      .ds-login-dropdown .ds-dropdown-divider {
+        height: 1px;
+        background: #efe6d5;
+        margin: 3px 6px;
+      }
+      .ds-register-link {
+        color: #b58a42 !important;
+        font-weight: 700 !important;
+        font-size: 11px !important;
+        padding: 6px 10px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+      }
+      .ds-register-link:hover {
+        background: #f2ecdf;
+      }
+      .ds-logout-link {
+        color: #a52c2c !important;
+        font-weight: 700 !important;
+        padding: 5px 10px;
+        border: 1px solid #f2c8c8;
+        border-radius: 6px;
+        background: #fff8f8;
+      }
+      .ds-logout-link:hover {
+        background: #a52c2c !important;
+        color: #fff !important;
+      }
+      @media (max-width: 700px) {
+        .ds-login-dropdown {
+          left: 50%;
+          transform: translateX(-50%);
+          bottom: auto;
+          top: calc(100% + 8px);
+        }
+      }
+    </style>
+</head>
+
+
+<body class="vertical-layout-active">
+
+
+<!-- =====================================================
+     DREAMSTAY LEFT SIDEBAR
+===================================================== -->
+
+<aside class="dreamstay-sidebar">
+
+    <!-- LOGO -->
+
+    <div class="dreamstay-logo">
+
+        <div class="dreamstay-logo-icon">
+            <i class="fa-solid fa-building"></i>
+        </div>
+
+        <h2>DreamStay</h2>
+
+        <span>HOTEL &amp; RESORT</span>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="dreamstay-nav">
+
+    <a href="{% url 'home' %}"
+       class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+        HOME
+    </a>
+
+    <a href="{% url 'rooms' %}"
+       class="{% if request.resolver_match.url_name == 'rooms' %}active{% endif %}">
+        <i class="fa-solid fa-bed"></i>
+        ROOMS
+    </a>
+
+    <a href="{% url 'services' %}"
+       class="{% if request.resolver_match.url_name == 'services' %}active{% endif %}">
+        <i class="fa-solid fa-spa"></i>
+        SERVICES
+    </a>
+
+    <a href="{% url 'about' %}"
+       class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+        <i class="fa-solid fa-hotel"></i>
+        ABOUT US
+    </a>
+
+    <a href="{% url 'gallery' %}"
+       class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">
+        <i class="fa-solid fa-images"></i>
+        GALLERY
+    </a>
+
+    <a href="{% url 'restaurant' %}"
+       class="{% if request.resolver_match.url_name == 'restaurant' %}active{% endif %}">
+        <i class="fa-solid fa-utensils"></i>
+        RESTAURANT
+    </a>
+
+    <a href="{% url 'reviews' %}"
+       class="{% if request.resolver_match.url_name == 'reviews' %}active{% endif %}">
+        <i class="fa-solid fa-star"></i>
+        REVIEWS
+    </a>
+
+
+
+    {% if user.is_authenticated and not user.is_staff and not user.is_superuser %}
+
+    <a href="{% url 'dashboard' %}"
+       class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-chart-line"></i>
+        MY DASHBOARD
+    </a>
+
+    <a href="{% url 'my_bookings' %}"
+       class="{% if request.resolver_match.url_name == 'my_bookings' %}active{% endif %}">
+        <i class="fa-solid fa-calendar-check"></i>
+        MY BOOKINGS
+    </a>
+
+    <a href="{% url 'my_orders' %}"
+       class="{% if request.resolver_match.url_name == 'my_orders' %}active{% endif %}">
+        <i class="fa-solid fa-receipt"></i>
+        MY ORDERS
+    </a>
+
+    <a href="{% url 'notifications' %}"
+       class="{% if request.resolver_match.url_name == 'notifications' %}active{% endif %}">
+        <i class="fa-solid fa-bell"></i>
+        NOTIFICATIONS
+        {% if unread_notifications_count %}
+            <span class="dreamstay-nav-badge">{{ unread_notifications_count }}</span>
+        {% endif %}
+    </a>
+
+    <a href="{% url 'profile' %}"
+       class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+        <i class="fa-solid fa-user"></i>
+        MY PROFILE
+    </a>
+
+    {% endif %}
+
+    <a href="{% url 'contact' %}"
+       class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+        <i class="fa-solid fa-envelope"></i>
+        CONTACT
+    </a>
+
+</nav>
+
+    <!-- BOOK YOUR STAY -->
+
+    <a href="{% url 'rooms' %}" class="dreamstay-sidebar-book">
+
+        <i class="fa-regular fa-calendar"></i>
+
+        <span>BOOK YOUR STAY</span>
+
+    </a>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <div class="dreamstay-sidebar-info">
+
+        <p>
+            <i class="fa-solid fa-phone"></i>
+            <span>+91 98765 43210</span>
+        </p>
+
+        <p>
+            <i class="fa-solid fa-envelope"></i>
+            <span>dreamstay@gmail.com</span>
+        </p>
+
+        <p>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Bangalore, India</span>
+        </p>
+
+
+        <!-- SOCIAL MEDIA -->
+
+        <div class="dreamstay-social">
+
+            <a href="#">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+        </div>
+
+
+        <!-- LOGIN / LOGOUT -->
+
+        <div class="dreamstay-account">
+
+            {% if user.is_authenticated %}
+
+                <span>
+                    Hi, {{ user.first_name|default:user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}" class="ds-logout-link">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <div class="ds-login-menu-wrap" id="dsLoginMenuWrap">
+                    <button type="button"
+                            class="ds-login-toggle"
+                            id="dsLoginToggle"
+                            aria-haspopup="true"
+                            aria-expanded="false">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Login
+                        <i class="fa-solid fa-chevron-up" style="font-size:8px;"></i>
+                    </button>
+                    <div class="ds-login-dropdown" id="dsLoginDropdown" role="menu">
+                        <a href="{% url 'login' %}" role="menuitem">
+                            <i class="fa-solid fa-user"></i>
+                            Customer Login
+                        </a>
+                        <div class="ds-dropdown-divider"></div>
+                        <a href="{% url 'admin_login' %}" role="menuitem">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Admin Login
+                        </a>
+                    </div>
+                </div>
+
+                <a href="{% url 'register' %}" class="ds-register-link">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN WEBSITE AREA
+===================================================== -->
+
+<main class="dreamstay-main">
+
+    {% if messages %}
+    <div class="ds-flash-messages" role="status" aria-live="polite">
+        {% for message in messages %}
+        <div class="ds-flash ds-flash-{{ message.tags|default:'info' }}">
+            <span>{{ message }}</span>
+            <button type="button" class="ds-flash-close" onclick="this.parentElement.remove()" aria-label="Close">×</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+
+            <div class="footer-logo">
+
+                <i class="fa-solid fa-building"></i>
+
+                <div>
+
+                    <h2>DreamStay</h2>
+
+                    <small>HOTEL &amp; RESORT</small>
+
+                </div>
+
+            </div>
+
+            <p>
+                Experience luxury, comfort and unforgettable
+                hospitality at DreamStay.
+            </p>
+
+            <div class="social-icons">
+
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-youtube"></i>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>QUICK LINKS</h3>
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'rooms' %}">Rooms</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'gallery' %}">Gallery</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>POPULAR ROOMS</h3>
+
+            <a href="{% url 'rooms' %}">Deluxe Room</a>
+            <a href="{% url 'rooms' %}">Premium Suite</a>
+            <a href="{% url 'rooms' %}">Luxury Suite</a>
+            <a href="{% url 'rooms' %}">Family Room</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>CONTACT US</h3>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 98765 43210
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                dreamstay@gmail.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Bangalore, India
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>PAYMENT METHODS</h3>
+
+            <div class="payment-icons">
+
+                <span>VISA</span>
+                <span>MC</span>
+                <span>UPI</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>EMERGENCY LOGIN</h3>
+
+            <a href="{% url 'admin_login' %}">Admin Login</a>
+            <a href="{% url 'login' %}">Customer Login</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 DreamStay Hotel &amp; Resort.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function () {
+    const toggle = document.getElementById("dsLoginToggle");
+    const menu = document.getElementById("dsLoginDropdown");
+    const wrap = document.getElementById("dsLoginMenuWrap");
+    if (!toggle || !menu || !wrap) return;
+    toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const isOpen = menu.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", function (e) {
+        if (!wrap.contains(e.target)) {
+            menu.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            menu.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+})();
+</script>
+
+<!-- DreamStay AI Assistant: floating bottom-right widget -->
+<div class="ds-ai-widget" id="dsAiWidget">
+    <section class="ds-ai-panel" id="dsAiPanel" aria-label="DreamStay AI Assistant" aria-hidden="true">
+        <header class="ds-ai-header">
+            <div class="ds-ai-avatar"><i class="fa-solid fa-concierge-bell"></i></div>
+            <div class="ds-ai-heading">
+                <strong>DreamStay Assistant</strong>
+                <span><i></i> AI Concierge · Online</span>
+            </div>
+            <button class="ds-ai-clear" id="dsAiClear" type="button" title="Clear conversation">Clear</button>
+            <button class="ds-ai-close" id="dsAiClose" type="button" aria-label="Close chat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+        <div class="ds-ai-welcome">
+            <span class="ds-ai-welcome-label">WELCOME TO DREAMSTAY</span>
+            <h3>How can we help you?</h3>
+            <p>Ask about rooms, prices, bookings, payments, airport van service, or food ordering.</p>
+        </div>
+        <div class="ds-ai-messages" id="dsAiMessages" aria-live="polite">
+            <div class="ds-ai-message ds-ai-bot">
+                <span class="ds-ai-message-label">DREAMSTAY AI</span>
+                <p>Hello! Welcome to DreamStay Hotel &amp; Resort. How may I assist you today?</p>
+            </div>
+        </div>
+        <div class="ds-ai-suggestions" id="dsAiSuggestions">
+            <button type="button" data-question="How to book a room?">How to book?</button>
+            <button type="button" data-question="What are the available room types and prices?">Room types &amp; prices</button>
+            <button type="button" data-question="What are the payment options?">Payment options</button>
+            <button type="button" data-question="Tell me about airport pickup, drop, and van booking">Airport &amp; van</button>
+            <button type="button" data-question="How can I check my booking status?">Booking status</button>
+            <button type="button" data-question="How can I cancel my booking?">Cancel &amp; refunds</button>
+            <button type="button" data-question="How can I order food?">Order food</button>
+            <button type="button" data-question="What are the check-in and check-out details?">Check-in / out</button>
+            <button type="button" data-question="How can I contact the hotel?">Contact hotel</button>
+        </div>
+        <form class="ds-ai-form" id="dsAiForm">
+            {% csrf_token %}
+            <label class="ds-ai-sr-only" for="dsAiInput">Type your message</label>
+            <textarea id="dsAiInput" rows="2" maxlength="1200" placeholder="Type your question here... (Enter to send)" autocomplete="off" required></textarea>
+            <button id="dsAiSend" type="submit" aria-label="Send message">
+                <span>Send</span>
+                <i class="fa-solid fa-paper-plane" style="font-size:12px;"></i>
+            </button>
+        </form>
+        <div class="ds-ai-footnote">Press Enter to send · Shift+Enter for new line · Demo AI Concierge</div>
+    </section>
+    <button class="ds-ai-launcher" id="dsAiLauncher" type="button" aria-label="Open DreamStay AI Assistant" aria-expanded="false">
+        <i class="fa-regular fa-message ds-ai-launch-icon"></i>
+        <span>Need Help?</span>
+        <i class="fa-solid fa-wand-magic-sparkles ds-ai-launch-sparkle"></i>
+    </button>
+</div>
+<script src="{% static 'js/ai_assistant.js' %}" defer></script>
+
+</body>
+
+</html>

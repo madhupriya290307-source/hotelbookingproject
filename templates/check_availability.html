@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="availability-page">
+  <div class="availability-container">
+    <header class="availability-heading">
+      <span>DREAMSTAY HOTEL</span>
+      <h1>Find Your Perfect Stay</h1>
+      <p>Choose your dates and we’ll check room availability for your stay.</p>
+    </header>
+
+    <div class="availability-room">
+      <div class="availability-room-info">
+        <span class="room-type">{{ room.room_type }}</span>
+        <h2>Room {{ room.room_number }}</h2>
+        <p>₹{{ room.price }} <span class="price-unit">/ night</span></p>
+      </div>
+    </div>
+
+    <div class="availability-box">
+      <form method="POST" action="{% url 'check_availability' room.id %}">
+        {% csrf_token %}
+        <div class="availability-fields">
+          <div class="availability-field">
+            <label for="{{ form.check_in.id_for_label }}">CHECK-IN</label>
+            {{ form.check_in }}
+            {% for error in form.check_in.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+          <div class="availability-field">
+            <label for="{{ form.check_out.id_for_label }}">CHECK-OUT</label>
+            {{ form.check_out }}
+            {% for error in form.check_out.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+          <div class="availability-field">
+            <label for="{{ form.guests.id_for_label }}">GUESTS</label>
+            {{ form.guests }}
+            {% for error in form.guests.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        </div>
+        {% if form.non_field_errors %}
+          <div class="availability-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <button type="submit" class="availability-btn">CHECK AVAILABILITY <span>→</span></button>
+      </form>
+    </div>
+
+    {% if available == True %}
+      <div class="availability-result available" role="status">
+        <div class="result-icon">✓</div>
+        <p class="result-eyebrow">GOOD NEWS</p>
+        <h2>Room Available</h2>
+        <p>{{ message }}</p>
+        <form method="GET" action="{% url 'booking' %}">
+          <input type="hidden" name="room" value="{{ room.room_type }}">
+          <input type="hidden" name="room_id" value="{{ room.id }}">
+          <input type="hidden" name="check_in" value="{{ checked_in_str }}">
+          <input type="hidden" name="check_out" value="{{ checked_out_str }}">
+          <input type="hidden" name="guests" value="{{ checked_guests }}">
+          <button type="submit" class="book-available-btn">CONTINUE BOOKING <span>→</span></button>
+        </form>
+      </div>
+    {% elif available == False %}
+      <div class="availability-result unavailable" role="status">
+        <div class="result-icon">!</div>
+        <p class="result-eyebrow">PLEASE TRY AGAIN</p>
+        <h2>Room Not Available</h2>
+        <p>{{ message }}</p>
+        <button type="button" class="try-again-btn"
+          onclick="document.querySelector('.availability-box').scrollIntoView({behavior: 'smooth', block: 'center'});">
+          CHANGE DATES
+        </button>
+      </div>
+    {% endif %}
+
+    <div class="availability-back"><a href="{% url 'rooms' %}">← Back to Rooms</a></div>
+  </div>
+</section>
+{% endblock %}

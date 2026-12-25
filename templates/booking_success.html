@@ -1,0 +1,334 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+
+
+
+    <!-- MAIN -->
+
+    <main class="confirmation-page">
+
+        <div class="confirmation-card">
+
+
+            <!-- SUCCESS -->
+
+            <div class="success-section">
+
+                <div class="success-circle">
+
+                    <span>✓</span>
+
+                </div>
+
+
+                <p class="eyebrow">
+                    RESERVATION CONFIRMED
+                </p>
+
+
+                <h1>
+                    Your stay is<br>
+                    <span>officially booked.</span>
+                </h1>
+
+
+                <p class="welcome-text">
+
+                    Thank you, <strong>{{ first_name }}</strong>.
+                    We are delighted to welcome you to DreamStay.
+                    Your reservation details are shown below.
+
+                </p>
+
+            </div>
+
+
+            <!-- BOOKING NUMBER -->
+
+            <div class="booking-number">
+
+                <div>
+
+                    <span>BOOKING STATUS</span>
+
+                    <strong>CONFIRMED</strong>
+
+                </div>
+
+
+                <div class="status-dot"></div>
+
+            </div>
+
+
+            <!-- RESERVATION DETAILS -->
+
+            <section class="reservation-section">
+
+                <div class="section-heading">
+
+                    <div class="heading-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <span>YOUR RESERVATION</span>
+
+                        <h2>Stay Details</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-grid">
+
+
+                    <!-- ROOM -->
+
+                    <div class="detail-card room-card">
+
+                        <div class="detail-icon">
+                            🛏
+                        </div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                ROOM TYPE
+                            </span>
+
+                            <h3>
+                                {{ room }}
+                            </h3>
+
+                            <p>
+                                Your selected accommodation
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHECK IN -->
+
+                    <div class="detail-card">
+
+                        <span class="detail-label">
+                            CHECK-IN
+                        </span>
+
+                        <h3>
+                            {{ checkin }}
+                        </h3>
+
+                        <p>
+                            From 2:00 PM
+                        </p>
+
+                    </div>
+
+
+                    <!-- CHECK OUT -->
+
+                    <div class="detail-card">
+
+                        <span class="detail-label">
+                            CHECK-OUT
+                        </span>
+
+                        <h3>
+                            {{ checkout }}
+                        </h3>
+
+                        <p>
+                            Until 12:00 PM
+                        </p>
+
+                    </div>
+
+
+                    <!-- GUESTS -->
+
+                    <div class="detail-card">
+
+                        <span class="detail-label">
+                            GUESTS
+                        </span>
+
+                        <h3>
+                            {{ guests }}
+                        </h3>
+
+                        <p>
+                            Registered guests
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GUEST INFORMATION -->
+
+            <section class="guest-section">
+
+                <div class="section-heading">
+
+                    <div class="heading-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <span>GUEST INFORMATION</span>
+
+                        <h2>Reservation Holder</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="guest-details">
+
+
+                    <div class="guest-item">
+
+                        <span>FULL NAME</span>
+
+                        <strong>
+                            {{ first_name }} {{ last_name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="guest-item">
+
+                        <span>EMAIL ADDRESS</span>
+
+                        <strong>
+                            {{ email }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="guest-item">
+
+                        <span>PHONE NUMBER</span>
+
+                        <strong>
+                            {{ phone }}
+                        </strong>
+
+                    </div>
+
+
+                    {% if requests %}
+
+                    <div class="guest-item full-width">
+
+                        <span>SPECIAL REQUEST</span>
+
+                        <strong>
+                            {{ requests }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- MESSAGE -->
+
+            <div class="hotel-message">
+
+                <div class="message-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <h3>
+                        We look forward to hosting you
+                    </h3>
+
+                    <p>
+                        Our team is preparing everything for your
+                        arrival. Please keep this confirmation
+                        available when you check in.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="actions">
+
+                <a href="{% url 'rooms' %}"
+                   class="secondary-btn">
+
+                    ← Explore Rooms
+
+                </a>
+
+
+                <a href="{% url 'home' %}"
+                   class="primary-btn">
+
+                    Return to Home
+                    <span>→</span>
+
+                </a>
+
+           
+            <a href="{% url 'payment' %}" class="payment-btn">
+              <i class="fa-solid fa-credit-card"></i>
+              MAKE PAYMENT
+            </a>
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="confirmation-footer">
+
+                <div class="footer-line"></div>
+
+                <p>
+                    DREAMSTAY HOTELS
+                </p>
+
+                <span>
+                    Luxury · Comfort · Exceptional Hospitality
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
+{% endblock %}
