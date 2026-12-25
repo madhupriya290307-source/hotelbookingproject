@@ -1,0 +1,1463 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap');
+
+
+/* =========================================================
+   DREAMSTAY - HOME PAGE
+========================================================= */
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #26364d;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.home-hero {
+    height: 650px;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 39, 63, 0.55),
+            rgba(20, 39, 63, 0.55)
+        ),
+        url("../images/rooms-banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+}
+
+.home-hero-content {
+    width: 1150px;
+    max-width: 90%;
+    margin: auto;
+
+    color: white;
+}
+
+.home-hero-content .small-title {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+    /* =========================
+   HOME HERO HEADING
+========================= */
+
+.hero-content h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 58px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.home-hero-content h1 span {
+    color: #d1a85d;
+    font-style: italic;
+}
+
+.home-hero-content p {
+    max-width: 580px;
+    margin: 25px 0 30px;
+
+    color: #f2f2f2;
+    font-size: 16px;
+}
+
+
+/* =========================
+   HERO BUTTON
+========================= */
+
+.home-btn {
+    display: inline-block;
+
+    padding: 15px 30px;
+
+    background: #c39a55;
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: white;
+    color: #1d3048;
+}
+
+
+/* =========================================================
+   BOOKING BOX
+========================================================= */
+
+.home-booking {
+    position: relative;
+    z-index: 40;
+
+    margin-top: -45px;
+    padding: 0 20px;
+}
+
+.home-booking-box {
+    max-width: 1100px;
+    margin: auto;
+
+    background: white;
+
+    padding: 25px 30px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 150px;
+
+    gap: 20px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.booking-item {
+    border-right: 1px solid #dddddd;
+    padding-right: 15px;
+}
+
+.booking-item label {
+    display: block;
+
+    color: #b58a47;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.booking-item input,
+.booking-item select {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: white;
+
+    font-size: 13px;
+    color: #333;
+}
+
+.booking-button {
+    border: none;
+
+    background: #1d3048;
+    color: white;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.booking-button:hover {
+    background: #c39a55;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.home-intro {
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 120px 25px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+
+/* =========================
+   INTRO IMAGE
+========================= */
+
+.intro-image {
+    position: relative;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 500px;
+
+    object-fit: cover;
+}
+
+.intro-image::after {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    border: 2px solid #c39a55;
+
+    right: -20px;
+    bottom: -20px;
+
+    z-index: -1;
+}
+
+
+/* =========================
+   INTRO TEXT
+========================= */
+
+.intro-text .section-label {
+    color: #b58a47;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.intro-text h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 44px;
+    font-weight: normal;
+
+    line-height: 1.2;
+
+    color: #1d3048;
+
+    margin: 15px 0 25px;
+}
+
+.intro-text h2 span {
+    color: #b58a47;
+    font-style: italic;
+}
+
+.intro-text p {
+    color: #707070;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+}
+
+.read-more {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: #1d3048;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+
+    border-bottom: 1px solid #c39a55;
+
+    padding-bottom: 7px;
+}
+
+.read-more:hover {
+    color: #c39a55;
+}
+
+
+/* =========================================================
+   ROOMS SECTION
+========================================================= */
+
+.home-rooms {
+    background: #f7f5f0;
+
+    padding: 110px 25px;
+}
+
+.home-section-heading {
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 60px;
+}
+
+.home-section-heading .section-label {
+    color: #b58a47;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.home-section-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 44px;
+    font-weight: normal;
+
+    color: #1d3048;
+
+    margin: 12px 0;
+}
+
+.home-section-heading h2 span {
+    color: #b58a47;
+    font-style: italic;
+}
+
+.home-section-heading p {
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   ROOM CARDS
+========================= */
+
+.home-room-grid {
+    max-width: 1150px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.home-room-card {
+    background: white;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+.home-room-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.home-room-image {
+    height: 260px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.home-room-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.5s;
+}
+
+.home-room-card:hover .home-room-image img {
+    transform: scale(1.06);
+}
+
+.room-tag {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    background: #c39a55;
+    color: white;
+
+    padding: 7px 12px;
+
+    font-size: 9px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+.home-room-info {
+    padding: 28px;
+}
+
+.home-room-info h3 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 25px;
+    font-weight: normal;
+
+    color: #1d3048;
+
+    margin-bottom: 10px;
+}
+
+.home-room-info p {
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.room-details {
+    display: flex;
+
+    gap: 18px;
+
+    color: #777;
+
+    font-size: 11px;
+
+    border-top: 1px solid #eeeeee;
+
+    padding-top: 15px;
+}
+
+.room-price-home {
+    margin-top: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.room-price-home strong {
+    color: #1d3048;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 21px;
+}
+
+.room-price-home span {
+    color: #888;
+
+    font-size: 10px;
+}
+
+.room-book-link {
+    color: #b58a47;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   SERVICES SECTION
+========================================================= */
+
+.home-services {
+    padding: 110px 25px;
+
+    background: white;
+}
+
+.services-grid {
+    max-width: 1150px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border-top: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+}
+
+.service-card {
+    min-height: 230px;
+
+    padding: 30px;
+
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    background: #f7f5f0;
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid #c39a55;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #b58a47;
+
+    font-size: 18px;
+
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #1d3048;
+
+    font-size: 20px;
+    font-weight: normal;
+
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   HOTEL BANNER
+========================================================= */
+
+.home-banner {
+    min-height: 500px;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 39, 63, 0.70),
+            rgba(20, 39, 63, 0.70)
+        ),
+        url("../images/rooms-banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    color: white;
+}
+
+.home-banner-content {
+    max-width: 750px;
+
+    padding: 30px;
+}
+
+.home-banner-content .section-label {
+    color: #d4ad68;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.home-banner-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 50px;
+    font-weight: normal;
+
+    line-height: 1.2;
+
+    margin: 18px 0;
+}
+
+.home-banner-content p {
+    color: #eeeeee;
+
+    font-size: 14px;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   WHY CHOOSE US
+========================================================= */
+
+.home-features {
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 110px 25px;
+}
+
+.features-layout {
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+.features-title .section-label {
+    color: #b58a47;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.features-title h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 42px;
+
+    font-weight: normal;
+
+    line-height: 1.25;
+
+    color: #1d3048;
+
+    margin-top: 15px;
+}
+
+.features-title h2 span {
+    color: #b58a47;
+
+    font-style: italic;
+}
+
+.features-list {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 35px;
+}
+
+.feature-item {
+    border-top: 2px solid #c39a55;
+
+    padding-top: 18px;
+}
+
+.feature-item h3 {
+    color: #1d3048;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 19px;
+
+    font-weight: normal;
+
+    margin-bottom: 8px;
+}
+
+.feature-item p {
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.home-final {
+    padding: 100px 25px;
+
+    background: #1d3048;
+
+    color: white;
+
+    text-align: center;
+}
+
+.home-final h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 45px;
+
+    font-weight: normal;
+
+    margin-bottom: 15px;
+}
+
+.home-final p {
+    color: #d9d9d9;
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .home-hero-content h1 {
+        font-size: 52px;
+    }
+
+    .home-booking-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .home-room-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .home-hero {
+        height: 570px;
+    }
+
+    .home-hero-content h1 {
+        font-size: 40px;
+    }
+
+    .home-hero-content p {
+        font-size: 14px;
+    }
+
+    .home-booking {
+        margin-top: -25px;
+    }
+
+    .home-booking-box {
+        display: block;
+
+        padding: 20px;
+    }
+
+    .booking-item {
+        border-right: none;
+
+        border-bottom: 1px solid #eeeeee;
+
+        padding: 12px 0;
+    }
+
+    .booking-button {
+        width: 100%;
+
+        height: 48px;
+
+        margin-top: 15px;
+    }
+
+    .home-intro {
+        padding: 80px 20px;
+    }
+
+    .intro-image img {
+        height: 350px;
+    }
+
+    .intro-image::after {
+        display: none;
+    }
+
+    .intro-text h2 {
+        font-size: 35px;
+    }
+
+    .home-rooms {
+        padding: 80px 20px;
+    }
+
+    .home-section-heading h2 {
+        font-size: 35px;
+    }
+
+    .home-room-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-services {
+        padding: 80px 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-banner {
+        min-height: 430px;
+    }
+
+    .home-banner-content h2 {
+        font-size: 38px;
+    }
+
+    .home-features {
+        padding: 80px 20px;
+    }
+
+    .features-list {
+        grid-template-columns: 1fr;
+    }
+
+    .home-final h2 {
+        font-size: 35px;
+    }
+}
+/* =====================================================
+   LUXURY WHY CHOOSE DREAMSTAY - REFERENCE LAYOUT
+===================================================== */
+
+/* =====================================================
+   WHY CHOOSE DREAMSTAY
+===================================================== */
+
+.why-section {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin-top: 0 !important;
+
+    padding: 80px 5% 90px !important;
+
+    background: #f8f5ef !important;
+
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.why-section .section-title {
+    width: 100% !important;
+    max-width: 900px !important;
+
+    margin: 0 auto 45px !important;
+
+    text-align: center !important;
+
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    position: relative !important;
+    z-index: 50 !important;
+}
+
+
+/* WHY CHOOSE DREAMSTAY */
+
+.why-section .section-title p {
+    margin: 0 0 12px !important;
+
+    color: #d4a84f !important;
+
+    font-size: 11px !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: 5px !important;
+
+    text-transform: uppercase !important;
+}
+
+
+/* Everything You Need... */
+
+.why-section .section-title h2 {
+    margin: 0 !important;
+
+    color: #ffffff !important;
+
+    font-family: Georgia, "Times New Roman", serif !important;
+
+    font-size: 38px !important;
+
+    line-height: 1.2 !important;
+
+    font-weight: 600 !important;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Gold line */
+
+.why-section .section-title::after {
+    content: "";
+
+    display: block;
+
+    width: 70px;
+
+    height: 3px;
+
+    background: #c49a52;
+
+    margin: 18px auto 0;
+}
+
+
+/* =====================================================
+   FIVE WHY CHOOSE CARDS
+===================================================== */
+
+.why-section .why-grid {
+    width: 100% !important;
+
+    max-width: 1250px !important;
+
+    margin: 0 auto !important;
+
+    padding: 28px 20px !important;
+
+    background: #f8f5ef !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(5, 1fr) !important;
+
+    gap: 18px !important;
+
+    position: relative !important;
+
+    z-index: 50 !important;
+}
+
+
+/* Individual card */
+
+.why-section .why-card {
+    min-height: 145px !important;
+
+    padding: 25px 20px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e8dfd0 !important;
+
+    border-radius: 3px !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    justify-content: center !important;
+
+    align-items: flex-start !important;
+
+    box-shadow: 0 8px 25px rgba(40, 35, 25, 0.08) !important;
+
+    position: relative !important;
+
+    transition: 0.3s ease !important;
+}
+
+
+/* Gold line on top */
+
+.why-section .why-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+
+    height: 3px;
+
+    background: #c49a52;
+
+    transition: width 0.3s ease !important;
+}
+
+
+/* Hover */
+
+.why-section .why-card:hover {
+    transform: translateY(-6px) !important;
+
+    box-shadow:
+        0 18px 35px rgba(40, 35, 25, 0.12) !important;
+
+    border-color: #d5bd91 !important;
+}
+
+
+.why-section .why-card:hover::before {
+    width: 100%;
+}
+
+
+/* =====================================================
+   ICON
+===================================================== */
+
+.why-section .why-card i {
+    color: #c49a52 !important;
+
+    font-size: 30px !important;
+
+    margin-bottom: 16px !important;
+
+    transition: transform 0.3s ease !important;
+}
+
+
+.why-section .why-card:hover i {
+    transform: scale(1.1);
+}
+
+
+/* =====================================================
+   CARD TITLE
+===================================================== */
+
+.why-section .why-card h3 {
+    margin: 0 0 8px !important;
+
+    color: #162d4f !important;
+
+    font-family: Georgia, "Times New Roman", serif !important;
+
+    font-size: 16px !important;
+
+    line-height: 1.3 !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* =====================================================
+   CARD DESCRIPTION
+===================================================== */
+
+.why-section .why-card p {
+    margin: 0 !important;
+
+    color: #777777 !important;
+
+    font-size: 10px !important;
+
+    line-height: 1.6 !important;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1150px) {
+
+    .why-section .why-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .why-section {
+        margin-top: 0px !important;
+
+        padding: 0 20px 75px !important;
+    }
+
+    .why-section .section-title {
+        margin-bottom: 45px !important;
+    }
+
+    .why-section .section-title h2 {
+        font-size: 28px !important;
+    }
+
+    .why-section .section-title p {
+        font-size: 9px !important;
+
+        letter-spacing: 3px !important;
+    }
+
+    .why-section .why-grid {
+        grid-template-columns: 1fr 1fr !important;
+
+        padding: 20px 10px !important;
+    }
+
+    .why-section .why-card {
+        min-height: 145px !important;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .why-section .why-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+}
+/* =========================================================
+   DREAMSTAY WHY CHOOSE - CLEAN FIVE CARD DESIGN
+========================================================= */
+
+.dreamstay-home-main .why-section {
+    width: 100% !important;
+    padding: 55px 5% 75px !important;
+    background: #f8f5ef !important;
+    box-sizing: border-box !important;
+}
+
+/* Section heading */
+
+.dreamstay-home-main .why-section .section-title {
+    text-align: center !important;
+    margin: 0 auto 35px !important;
+}
+
+.dreamstay-home-main .why-section .section-title p {
+    margin: 0 0 8px !important;
+    color: #b89452 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 3px !important;
+    text-transform: uppercase !important;
+}
+
+.dreamstay-home-main .why-section .section-title h2 {
+    margin: 0 !important;
+    color: #162d4f !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 34px !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================================
+   FIVE CARDS
+========================================================= */
+
+.dreamstay-home-main .why-section .why-grid {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 16px !important;
+
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.dreamstay-home-main .why-section .why-card {
+    min-height: 125px !important;
+
+    padding: 22px 18px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #eadfc9 !important;
+    border-radius: 2px !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 15px !important;
+
+    text-align: left !important;
+
+    box-sizing: border-box !important;
+
+    box-shadow: 0 5px 18px rgba(30, 40, 50, 0.07) !important;
+
+    transition: all 0.3s ease !important;
+}
+
+/* Gold top border */
+
+.dreamstay-home-main .why-section .why-card::before {
+    content: "" !important;
+
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    height: 3px !important;
+
+    background: #c49a52 !important;
+}
+
+/* Make position work */
+
+.dreamstay-home-main .why-section .why-card {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.dreamstay-home-main .why-section .why-card > i {
+    flex: 0 0 48px !important;
+
+    width: 48px !important;
+    height: 48px !important;
+
+    margin: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid #c49a52 !important;
+    border-radius: 50% !important;
+
+    color: #c49a52 !important;
+
+    font-size: 18px !important;
+
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
+.dreamstay-home-main .why-section .why-card > div {
+    min-width: 0 !important;
+    width: auto !important;
+
+    text-align: left !important;
+}
+
+/* Heading */
+
+.dreamstay-home-main .why-section .why-card h3 {
+    margin: 0 0 6px !important;
+
+    color: #162d4f !important;
+
+    font-family: Georgia, "Times New Roman", serif !important;
+
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: 0 !important;
+
+    text-transform: none !important;
+}
+
+/* Description */
+
+.dreamstay-home-main .why-section .why-card p {
+    margin: 0 !important;
+
+    color: #777777 !important;
+
+    font-family: Arial, Helvetica, sans-serif !important;
+
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+
+    font-weight: 400 !important;
+
+    letter-spacing: 0 !important;
+
+    text-transform: none !important;
+
+    white-space: normal !important;
+}
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.dreamstay-home-main .why-section .why-card:hover {
+    transform: translateY(-5px) !important;
+
+    border-color: #c49a52 !important;
+
+    box-shadow: 0 12px 28px rgba(30, 40, 50, 0.12) !important;
+}
+
+.dreamstay-home-main .why-section .why-card:hover > i {
+    background: #c49a52 !important;
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .dreamstay-home-main .why-section .why-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .dreamstay-home-main .why-section {
+        padding: 45px 20px 60px !important;
+    }
+
+    .dreamstay-home-main .why-section .section-title h2 {
+        font-size: 27px !important;
+    }
+
+    .dreamstay-home-main .why-section .why-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dreamstay-home-main .why-section .why-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+}
+/* ONLY CHANGE WHY CARD FONT */
+
+.dreamstay-home-main .why-section .why-card h3 {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.dreamstay-home-main .why-section .why-card p {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}

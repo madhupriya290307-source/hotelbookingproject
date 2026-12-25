@@ -1,0 +1,373 @@
+/* =========================================
+   MY ORDERS PAGE
+========================================= */
+
+.my-orders-section {
+    min-height: 700px;
+    padding: 90px 8%;
+    background: #f8f6f1;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.orders-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.small-title {
+    color: #b88a32;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.orders-header h1 {
+    margin: 12px 0;
+    color: #17324d;
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+}
+
+.orders-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   ORDERS CONTAINER
+========================================= */
+
+.orders-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+
+/* =========================================
+   ORDER CARD
+========================================= */
+
+.order-card {
+    background: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid #eee;
+}
+
+
+/* =========================================
+   ORDER HEADER
+========================================= */
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.order-header h2 {
+    margin: 0;
+    color: #17324d;
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+}
+
+.order-date {
+    margin-top: 6px;
+    color: #888;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.order-status {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.preparing {
+    background: #e7f1ff;
+    color: #1b5e9b;
+}
+
+.ready {
+    background: #e4f7ed;
+    color: #21804b;
+}
+
+.delivered {
+    background: #dff5e8;
+    color: #187443;
+}
+
+.cancelled {
+    background: #fde5e5;
+    color: #c62828;
+}
+
+
+/* =========================================
+   ORDER ITEMS
+========================================= */
+
+.order-items {
+    padding: 25px 0;
+}
+
+.order-items h3 {
+    margin-bottom: 15px;
+    color: #17324d;
+    font-size: 17px;
+}
+
+.food-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.food-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.food-info strong {
+    color: #333;
+    font-size: 15px;
+}
+
+.food-info span {
+    color: #888;
+    font-size: 13px;
+}
+
+.item-total {
+    color: #b88a32;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.order-footer {
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.order-footer > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-footer span {
+    color: #777;
+    font-size: 14px;
+}
+
+.order-footer strong {
+    color: #b88a32;
+    font-size: 22px;
+}
+
+.status-message {
+    margin-top: 15px;
+    color: #777;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   NO ORDERS
+========================================= */
+
+.no-orders {
+    max-width: 600px;
+    margin: 50px auto;
+    background: white;
+    padding: 60px 30px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.no-orders h2 {
+    color: #17324d;
+    font-family: "Playfair Display", serif;
+}
+
+.no-orders p {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.order-food-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #b88a32;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.order-food-btn:hover {
+    background: #967025;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .my-orders-section {
+        padding: 60px 20px;
+    }
+
+    .orders-header h1 {
+        font-size: 32px;
+    }
+
+    .order-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .food-item {
+        gap: 15px;
+    }
+
+}
+
+/* =========================================
+   VIEW DETAILS & PAY NOW BUTTONS
+   ========================================= */
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+
+/* VIEW DETAILS BUTTON */
+
+.view-details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+
+    background: #172b4d;
+    color: #ffffff;
+
+    border: 1px solid #172b4d;
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.view-details-btn:hover {
+    background: #0d1f38;
+    border-color: #0d1f38;
+    transform: translateY(-2px);
+}
+
+
+/* PAY NOW BUTTON */
+
+.pay-now-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+
+    background: #c28b00;
+    color: #ffffff;
+
+    border: 1px solid #c28b00;
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.pay-now-btn:hover {
+    background: #a87400;
+    border-color: #a87400;
+    transform: translateY(-2px);
+}
+
+
+/* ARROW */
+
+.view-details-btn span,
+.pay-now-btn span {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .order-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .view-details-btn,
+    .pay-now-btn {
+        width: 100%;
+    }
+}

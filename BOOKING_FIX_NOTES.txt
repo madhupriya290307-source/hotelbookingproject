@@ -1,0 +1,19 @@
+DreamStay Hotel - booking template fix
+
+Fix included:
+- Removed unsafe request.GET / request.POST lookups from booking.html. Django templates can raise VariableDoesNotExist when those keys are missing, including after a POST.
+- Booking view passes explicit context values to the template.
+- Preserves guest details when required fields are missing and the form is re-rendered.
+- Accepts room or room_type as the room query parameter.
+- Retains the availability re-check before creating a booking.
+
+Run locally (Windows):
+1. Extract this ZIP.
+2. Open Command Prompt in the folder containing manage.py.
+3. Create/activate your virtual environment if you use one.
+4. Run: py -m pip install -r requirements.txt
+5. Run: py manage.py migrate
+6. Run: py manage.py check
+7. Run: py manage.py runserver
+
+Note: The project files were checked for Python syntax and unsafe template lookups in this environment. Django is not installed in the build environment, so a live Django system check/browser flow could not be run here. Run the commands above on your computer to perform Django's system check.

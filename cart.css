@@ -1,0 +1,504 @@
+/* =====================================================
+   REAL FOOD ORDER CART
+===================================================== */
+
+.real-cart-section {
+    background: #f7f5f1;
+    min-height: 650px;
+    padding: 70px 25px;
+}
+
+.real-cart-container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+
+/* ================= HEADING ================= */
+
+.real-cart-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.real-cart-heading p {
+    color: #b08d57;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.real-cart-heading h1 {
+    color: #172b49;
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin: 0;
+}
+
+.cart-heading-line {
+    width: 55px;
+    height: 3px;
+    background: #b08d57;
+    margin: 18px auto;
+}
+
+
+/* ================= MAIN CART BOX ================= */
+
+.real-cart-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+
+/* ================= TOP ================= */
+
+.cart-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eeeeee;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+.cart-top-row span:first-child {
+    color: #172b49;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cart-top-row span:last-child {
+    color: #888;
+    font-size: 13px;
+}
+
+
+/* ================= FOOD ITEM ================= */
+
+.real-cart-item {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 25px 5px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+/* ================= IMAGE ================= */
+
+.real-cart-image {
+    width: 115px;
+    height: 90px;
+
+    border-radius: 8px;
+    overflow: hidden;
+
+    flex-shrink: 0;
+}
+
+.real-cart-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* ================= DETAILS ================= */
+
+.real-cart-details {
+    flex: 1;
+}
+
+.real-cart-category {
+    color: #b08d57;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+}
+
+.real-cart-details h3 {
+    color: #172b49;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 22px;
+
+    margin: 5px 0;
+}
+
+.real-cart-details p {
+    color: #888;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+
+/* ================= QUANTITY BOX ================= */
+
+.real-cart-quantity {
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #b8cce5;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    height: 42px;
+
+    flex-shrink: 0;
+}
+
+.real-cart-quantity form {
+    margin: 0;
+    padding: 0;
+}
+
+.real-cart-quantity button {
+    width: 40px;
+    height: 42px;
+
+    border: none;
+
+    background: #ffffff;
+
+    color: #172b49;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.real-cart-quantity button:hover {
+    background: #f0f4f8;
+}
+
+.real-cart-quantity span {
+    width: 38px;
+
+    text-align: center;
+
+    color: #172b49;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+/* ================= PRICE ================= */
+
+.real-cart-price {
+    width: 110px;
+
+    text-align: right;
+
+    flex-shrink: 0;
+}
+
+.real-cart-price strong {
+    display: block;
+
+    color: #b08d57;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 18px;
+
+    margin-bottom: 7px;
+}
+
+.real-cart-price a {
+    color: #b54b4b;
+
+    text-decoration: none;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 11px;
+
+    border: 1px solid #b54b4b;
+
+    padding: 4px 9px;
+
+    border-radius: 3px;
+}
+
+.real-cart-price a:hover {
+    background: #b54b4b;
+    color: white;
+}
+
+
+/* ================= SUMMARY ================= */
+
+.real-cart-summary {
+    background: #ffffff;
+
+    margin-top: 20px;
+
+    padding: 25px 30px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.real-cart-summary > div {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.real-cart-summary span {
+    color: #666;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 15px;
+}
+
+.real-cart-summary strong {
+    color: #172b49;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 25px;
+}
+
+
+/* ================= CHECKOUT ================= */
+
+.real-checkout-btn {
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    background: #172b49;
+
+    color: #ffffff;
+
+    padding: 15px;
+
+    border-radius: 5px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.real-checkout-btn:hover {
+    background: #b08d57;
+}
+
+
+/* ================= EMPTY CART ================= */
+
+.real-empty-cart {
+    background: #ffffff;
+
+    text-align: center;
+
+    padding: 80px 30px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.empty-cart-big-icon {
+    font-size: 55px;
+
+    margin-bottom: 15px;
+}
+
+.real-empty-cart h2 {
+    color: #172b49;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 30px;
+
+    margin-bottom: 10px;
+}
+
+.real-empty-cart p {
+    color: #777;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+.real-empty-cart a {
+    display: inline-block;
+
+    background: #b08d57;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    padding: 12px 25px;
+
+    border-radius: 4px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+}
+
+.real-empty-cart a:hover {
+    background: #172b49;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 750px) {
+
+    .real-cart-section {
+        padding: 45px 15px;
+    }
+
+    .real-cart-heading h1 {
+        font-size: 34px;
+    }
+
+    .real-cart-box {
+        padding: 20px 15px;
+    }
+
+    .real-cart-item {
+        flex-wrap: wrap;
+    }
+
+    .real-cart-details {
+        min-width: 180px;
+    }
+
+    .real-cart-quantity {
+        margin-left: 135px;
+    }
+
+    .real-cart-price {
+        margin-left: auto;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .real-cart-item {
+        display: grid;
+
+        grid-template-columns: 80px 1fr;
+
+        gap: 12px;
+    }
+
+    .real-cart-image {
+        width: 80px;
+        height: 70px;
+    }
+
+    .real-cart-details h3 {
+        font-size: 18px;
+    }
+
+    .real-cart-quantity {
+        margin-left: 0;
+    }
+
+    .real-cart-price {
+        width: auto;
+        text-align: left;
+    }
+}
+
+
+
+
+
+
+/* =====================================================
+   ADD MORE ITEMS
+===================================================== */
+
+.add-more-items {
+    width: 100%;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.add-more-btn {
+    display: inline-block;
+
+    text-decoration: none;
+
+    background: #ffffff;
+    color: #172b49;
+
+    border: 1px solid #b08d57;
+
+    padding: 13px 30px;
+
+    border-radius: 5px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.add-more-btn:hover {
+    background: #b08d57;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+}

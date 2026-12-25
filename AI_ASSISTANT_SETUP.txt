@@ -1,0 +1,60 @@
+DREAMSTAY AI ASSISTANT - SETUP & CONFIGURATION GUIDE
+====================================================
+
+The floating "Need Help?" DreamStay AI Assistant is built into every website
+page at the bottom-right corner. It works immediately out of the box with ZERO
+API key or external software required.
+
+HOW IT WORKS (3-TIER AUTOMATIC MODE)
+------------------------------------
+When a guest asks a question in the chat window, the Django backend
+(/ai-assistant/chat/) responds using the first available mode:
+
+1. Optional External AI API (OpenAI)
+   - Set environment variable OPENAI_API_KEY (never hardcode keys in HTML/JS!).
+   - Optionally set OPENAI_MODEL (defaults to gpt-4o-mini).
+
+2. Optional Local Ollama Model (No Paid API Key)
+   - Install Ollama for Windows from https://ollama.com/download/windows
+   - Download model: ollama pull gemma3:1b
+   - Set environment variable OLLAMA_ENABLED = 1
+   - Optional: OLLAMA_BASE_URL (default http://127.0.0.1:11434)
+   - Optional: OLLAMA_MODEL (default gemma3:1b)
+
+3. Built-In Live Hotel FAQ Assistant (Default — Works Immediately!)
+   - Reads live room types, availability counts, prices, and restaurant menu
+     items directly from the DreamStay SQLite database.
+   - Answers all common hotel questions accurately:
+     * How to book a room
+     * Available room types & prices
+     * How to check booking status & assigned room number
+     * How to cancel a booking & track refunds
+     * How to order food & view restaurant menu
+     * Check-in & check-out timings and online check-in steps
+     * Payment methods (Card, UPI, Pay at Hotel)
+     * Airport pickup/drop & transport services
+     * Customer Login, Admin Login & Registration help
+     * Hotel contact details (+91 98765 43210 | dreamstay@gmail.com)
+
+OPTIONAL SETUP EXAMPLES (PowerShell)
+------------------------------------
+Using OpenAI API securely:
+    $env:OPENAI_API_KEY = "your-api-key-here"
+    $env:OPENAI_MODEL = "gpt-4o-mini"
+    python manage.py runserver
+
+Using Local Ollama:
+    ollama pull gemma3:1b
+    $env:OLLAMA_ENABLED = "1"
+    $env:OLLAMA_MODEL = "gemma3:1b"
+    python manage.py runserver
+
+Default (No API key needed — built-in live FAQ assistant):
+    python manage.py runserver
+
+SECURITY NOTES
+--------------
+- Never put API keys, passwords, or secrets in HTML, CSS, or JavaScript.
+- The assistant never asks for passwords, card numbers, CVV, or OTPs.
+- The assistant does not read or expose other customers' private records.
+- All chat requests are protected by Django CSRF verification.

@@ -1,0 +1,589 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f5f0;
+    color: #222;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.transport-header {
+    background: #172a46;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+
+.header-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(212, 168, 79, 0.15);
+}
+
+
+.header-icon i {
+    font-size: 32px;
+    color: #d4a84f;
+}
+
+
+.small-title {
+    color: #d4a84f;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+
+.transport-header h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+
+.header-text {
+    color: #ddd;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.transport-container {
+    max-width: 1150px;
+    margin: 50px auto;
+
+    padding: 0 20px;
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 0.8fr;
+
+    gap: 40px;
+
+    align-items: start;
+}
+
+
+/* =========================================
+   BOOKING CARD
+========================================= */
+
+.booking-card {
+    background: white;
+
+    padding: 38px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+
+.card-heading {
+    border-bottom: 1px solid #eee;
+
+    padding-bottom: 25px;
+
+    margin-bottom: 28px;
+}
+
+
+.card-heading p {
+    color: #d4a84f;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+
+.card-heading h2 {
+    font-family: Georgia, serif;
+
+    color: #172a46;
+
+    font-size: 30px;
+
+    margin-bottom: 7px;
+}
+
+
+.card-heading span {
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   FORM SECTION
+========================================= */
+
+.form-section-title {
+    color: #172a46;
+
+    font-size: 18px;
+
+    margin: 25px 0 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.form-section-title i {
+    color: #d4a84f;
+}
+
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.form-group label {
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+
+    color: #444;
+}
+
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 7px;
+
+    background: white;
+
+    font-size: 14px;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+
+    border-color: #d4a84f;
+
+    box-shadow: 0 0 0 2px rgba(212, 168, 79, 0.12);
+}
+
+
+/* =========================================
+   LOCATION INPUT
+========================================= */
+
+.input-icon {
+    position: relative;
+}
+
+
+.input-icon i {
+    position: absolute;
+
+    left: 14px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #d4a84f;
+}
+
+
+.input-icon input {
+    padding-left: 40px;
+}
+
+
+/* =========================================
+   VEHICLE OPTIONS
+========================================= */
+
+.vehicle-options {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+}
+
+
+.vehicle-option {
+    position: relative;
+
+    cursor: pointer;
+}
+
+
+.vehicle-option input {
+    position: absolute;
+
+    opacity: 0;
+}
+
+
+.vehicle-content {
+    border: 1px solid #ddd;
+
+    border-radius: 9px;
+
+    padding: 18px 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    gap: 10px;
+
+    transition: 0.3s;
+}
+
+
+.vehicle-content i {
+    font-size: 30px;
+
+    color: #d4a84f;
+}
+
+
+.vehicle-content strong {
+    display: block;
+
+    color: #172a46;
+
+    margin-bottom: 5px;
+}
+
+
+.vehicle-content span {
+    display: block;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+
+.vehicle-option input:checked + .vehicle-content {
+    border-color: #d4a84f;
+
+    background: #fffaf0;
+
+    box-shadow: 0 0 0 2px rgba(212, 168, 79, 0.2);
+}
+
+
+/* =========================================
+   BOOK BUTTON
+========================================= */
+
+.book-transport-btn {
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #d4a84f;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.book-transport-btn:hover {
+    background: #b88b35;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   INFORMATION SIDE
+========================================= */
+
+.transport-info {
+    padding: 20px 5px;
+}
+
+
+.transport-info h2 {
+    font-family: Georgia, serif;
+
+    color: #172a46;
+
+    font-size: 32px;
+
+    line-height: 1.25;
+
+    margin-bottom: 15px;
+}
+
+
+.transport-info > p:not(.small-title) {
+    color: #666;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   INFO ITEM
+========================================= */
+
+.info-item {
+    display: flex;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+
+.info-icon {
+    min-width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+
+.info-icon i {
+    color: #d4a84f;
+
+    font-size: 20px;
+}
+
+
+.info-item h3 {
+    color: #172a46;
+
+    font-size: 16px;
+
+    margin-bottom: 5px;
+}
+
+
+.info-item p {
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   CONTACT BOX
+========================================= */
+
+.contact-box {
+    margin-top: 30px;
+
+    padding: 18px;
+
+    background: #172a46;
+
+    color: white;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.contact-box > i {
+    color: #d4a84f;
+
+    font-size: 25px;
+}
+
+
+.contact-box strong {
+    font-size: 14px;
+}
+
+
+.contact-box p {
+    color: #ddd;
+
+    margin-top: 5px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   BACK HOME
+========================================= */
+
+.back-home {
+    text-align: center;
+
+    margin: 0 auto 50px;
+}
+
+
+.back-home a {
+    color: #172a46;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+
+.back-home a:hover {
+    color: #d4a84f;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .transport-container {
+        grid-template-columns: 1fr;
+    }
+
+    .transport-info {
+        padding: 10px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .transport-header {
+        padding: 45px 15px;
+    }
+
+
+    .transport-header h1 {
+        font-size: 30px;
+    }
+
+
+    .booking-card {
+        padding: 25px 18px;
+    }
+
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .vehicle-options {
+        grid-template-columns: 1fr;
+    }
+
+
+    .transport-info h2 {
+        font-size: 27px;
+    }
+
+}

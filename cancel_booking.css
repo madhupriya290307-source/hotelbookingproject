@@ -1,0 +1,270 @@
+/* ================================
+   CANCEL BOOKING PAGE
+================================ */
+
+.cancel-booking-section {
+    min-height: 100vh;
+    padding: 120px 20px 70px;
+    background: #f7f5f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.cancel-container {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 45px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ================================
+   ICON
+================================ */
+
+.cancel-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff4d6;
+    border-radius: 50%;
+
+    font-size: 38px;
+}
+
+
+/* ================================
+   HEADING
+================================ */
+
+.cancel-container h1 {
+    margin: 0 0 10px;
+
+    font-size: 34px;
+    font-weight: 700;
+
+    color: #333333;
+}
+
+
+.warning-text {
+    margin-bottom: 30px;
+
+    color: #777777;
+    font-size: 16px;
+}
+
+
+/* ================================
+   BOOKING SUMMARY
+================================ */
+
+.booking-summary {
+    background: #fafafa;
+
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+
+    padding: 20px;
+
+    text-align: left;
+}
+
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 5px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+
+.summary-row span {
+    color: #777777;
+    font-size: 14px;
+}
+
+
+.summary-row strong {
+    color: #333333;
+    font-size: 15px;
+    text-align: right;
+}
+
+
+.total-row {
+    margin-top: 5px;
+    padding-top: 16px;
+}
+
+
+.total-row strong {
+    color: #b8860b;
+    font-size: 20px;
+}
+
+
+/* ================================
+   WARNING MESSAGE
+================================ */
+
+.cancel-message {
+    margin-top: 25px;
+    padding: 14px 18px;
+
+    background: #fff8e6;
+
+    border-left: 4px solid #b8860b;
+
+    border-radius: 6px;
+
+    text-align: left;
+}
+
+
+.cancel-message p {
+    margin: 0;
+
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+.cancel-message strong {
+    color: #c62828;
+}
+
+
+/* ================================
+   BUTTONS
+================================ */
+
+.action-buttons {
+    margin-top: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.keep-booking-btn,
+.confirm-cancel-btn {
+    padding: 13px 25px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+/* KEEP BOOKING */
+
+.keep-booking-btn {
+    background: #ffffff;
+
+    color: #555555;
+
+    border: 1px solid #cccccc;
+
+    text-decoration: none;
+}
+
+
+.keep-booking-btn:hover {
+    background: #f2f2f2;
+    color: #333333;
+}
+
+
+/* CANCEL BUTTON */
+
+.confirm-cancel-btn {
+    background: #c62828;
+
+    color: #ffffff;
+
+    border: none;
+}
+
+
+.confirm-cancel-btn:hover {
+    background: #a91f1f;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .cancel-booking-section {
+        padding: 100px 15px 50px;
+    }
+
+    .cancel-container {
+        padding: 30px 20px;
+    }
+
+    .cancel-container h1 {
+        font-size: 28px;
+    }
+
+    .summary-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .summary-row strong {
+        text-align: left;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .keep-booking-btn,
+    .confirm-cancel-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .action-buttons form {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,379 @@
+/* =========================================================
+   DREAMSTAY ADMIN - REAL HOTEL MANAGEMENT STYLE
+   ========================================================= */
+:root {
+  --ds-navy: #142d4d;
+  --ds-navy-2: #203f63;
+  --ds-gold: #c79b4d;
+  --ds-gold-light: #e3c17e;
+  --ds-cream: #f7f4ee;
+  --ds-line: #e5e9ee;
+  --ds-text: #26384f;
+  --ds-muted: #71808e;
+  --ds-white: #ffffff;
+}
+
+body.django-admin,
+body.dashboard {
+  background: #f5f7f9 !important;
+  color: var(--ds-text);
+}
+
+/* Header */
+#header {
+  background: linear-gradient(135deg, var(--ds-navy), var(--ds-navy-2)) !important;
+  min-height: 72px !important;
+  padding: 0 28px !important;
+  box-sizing: border-box;
+  box-shadow: 0 4px 18px rgba(20,45,77,.16);
+}
+
+#branding {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+}
+
+.ds-admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ds-admin-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(227,193,126,.65);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-gold-light);
+  font-size: 19px;
+  background: rgba(255,255,255,.06);
+}
+
+.ds-admin-name {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.ds-admin-subtitle {
+  color: #cbd8e5;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  font-weight: 700;
+}
+
+#user-tools {
+  padding-top: 0 !important;
+  color: #dce6ef !important;
+  font-size: 12px !important;
+}
+
+#user-tools a {
+  color: #fff !important;
+  margin-left: 14px;
+  text-decoration: none !important;
+}
+
+#user-tools a:hover {
+  color: var(--ds-gold-light) !important;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+  background: #fff !important;
+  border-bottom: 1px solid var(--ds-line) !important;
+  color: var(--ds-muted) !important;
+  padding: 12px 30px !important;
+  font-size: 11px !important;
+}
+
+div.breadcrumbs a {
+  color: #9c712f !important;
+}
+
+/* Main content */
+#content {
+  padding: 28px 30px 50px !important;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+#content-main {
+  min-width: 0;
+}
+
+#content-related {
+  margin-top: 28px !important;
+}
+
+/* Django module headings */
+.module {
+  border: 1px solid var(--ds-line) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(20,40,60,.045);
+  margin-bottom: 22px !important;
+}
+
+.module h2,
+.module caption {
+  background: linear-gradient(135deg, var(--ds-navy), #2b587f) !important;
+  color: #fff !important;
+  padding: 13px 17px !important;
+  font-size: 12px !important;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.module table th,
+.module table td {
+  border-color: #edf0f3 !important;
+}
+
+.module table tr:nth-child(even) {
+  background: #fbfcfd;
+}
+
+.module table tr:hover {
+  background: #f8f1e4;
+}
+
+.module a:link,
+.module a:visited {
+  color: #2c648c !important;
+}
+
+.module a.addlink,
+.module a.changelink {
+  color: #9b712e !important;
+}
+
+/* Dashboard app list */
+.dashboard .app-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.dashboard .app-list .module {
+  margin: 0 !important;
+}
+
+.dashboard .app-list .module h2 {
+  font-size: 13px !important;
+}
+
+.dashboard .app-list .module table {
+  width: 100%;
+}
+
+.dashboard .app-list .module td {
+  padding: 12px 15px !important;
+  font-size: 12px;
+}
+
+/* Report hero card on Admin home */
+.dreamstay-admin-wrap {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.dreamstay-report-card {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 24px !important;
+  background: linear-gradient(135deg, #142d4d 0%, #203f63 62%, #2d567d 100%) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  padding: 28px 30px !important;
+  color: #fff !important;
+  box-shadow: 0 12px 30px rgba(18,43,71,.16) !important;
+}
+
+.dreamstay-report-card::after {
+  content: "✦";
+  position: absolute;
+  right: 36px;
+  top: 18px;
+  font-size: 78px;
+  color: rgba(255,255,255,.055);
+}
+
+.dreamstay-report-card h2 {
+  font-family: Georgia, serif !important;
+  font-size: 25px !important;
+  margin: 0 0 7px !important;
+  color: #fff !important;
+}
+
+.dreamstay-report-card p {
+  color: #dbe5ef !important;
+  margin: 0 !important;
+}
+
+.dreamstay-report-button {
+  position: relative;
+  z-index: 2;
+  background: var(--ds-gold) !important;
+  border-radius: 7px !important;
+  padding: 13px 20px !important;
+  transition: .2s ease;
+}
+
+.dreamstay-report-button:hover {
+  background: #d5ad68 !important;
+  transform: translateY(-1px);
+}
+
+/* Recent actions */
+#recent-actions-module {
+  border-radius: 12px !important;
+}
+
+#recent-actions-module h2,
+#recent-actions-module h3 {
+  color: var(--ds-navy) !important;
+}
+
+.actionlist li {
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #edf0f3;
+}
+
+/* Buttons */
+input[type=submit],
+.button,
+a.button,
+.submit-row input {
+  border-radius: 6px !important;
+}
+
+/* Change/list pages */
+#changelist-filter {
+  border-radius: 10px !important;
+  border: 1px solid var(--ds-line) !important;
+}
+
+#changelist .results {
+  border-radius: 10px;
+  overflow: auto;
+  box-shadow: 0 4px 16px rgba(20,40,60,.04);
+}
+
+#changelist table thead th {
+  background: #f4f6f8 !important;
+}
+
+#changelist table tbody tr:hover {
+  background: #faf5ea !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .dashboard .app-list {
+    grid-template-columns: 1fr;
+  }
+
+  #content {
+    padding: 20px 16px 40px !important;
+  }
+
+  #header {
+    padding: 0 16px !important;
+  }
+}
+
+/* =========================================================
+   DREAMSTAY ADMIN - REPORT CARD BUTTON / LAYOUT FIX
+   This section only fixes the report card layout.
+   Existing colors, headings, cards and Recent Actions stay unchanged.
+   ========================================================= */
+
+.dreamstay-report-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 32px !important;
+  box-sizing: border-box !important;
+}
+
+.dreamstay-report-card > div:first-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding-right: 10px !important;
+}
+
+.dreamstay-report-card h2 {
+  margin: 0 0 8px !important;
+}
+
+.dreamstay-report-card p {
+  max-width: 760px !important;
+  line-height: 1.55 !important;
+}
+
+.dreamstay-report-button {
+  position: relative !important;
+  z-index: 5 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+  .dreamstay-report-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .dreamstay-report-button {
+    margin-top: 4px !important;
+  }
+}
+
+
+/* =========================================================
+   DREAMSTAY ADMIN - WHITE SECTION TITLES ONLY
+   Keep all existing dark-blue backgrounds unchanged.
+   ========================================================= */
+
+/* App headings such as Authentication and Authorization, Booking, etc. */
+#content-main .module h2,
+#content-main .module h2 a,
+#content-main .module caption,
+#content-main .module caption a,
+#content-related .module h2,
+#content-related .module h2 a,
+#content-related .module caption,
+#content-related .module caption a {
+  color: #ffffff !important;
+}
+
+/* Model/list headings inside Booking, Rooms, Food Orders, Transport, etc. */
+.dashboard .app-list .module h2,
+.dashboard .app-list .module h2 a,
+.dashboard .app-list .module caption,
+.dashboard .app-list .module caption a {
+  color: #ffffff !important;
+}
+
+/* Never change the existing heading background. */
+#content-main .module h2,
+#content-main .module caption,
+#content-related .module h2,
+#content-related .module caption {
+  background: linear-gradient(135deg, var(--ds-navy), #2b587f) !important;
+}

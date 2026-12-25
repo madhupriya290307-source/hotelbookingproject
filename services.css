@@ -1,0 +1,1108 @@
+/* =========================================================
+   DREAMSTAY HOTEL
+   SERVICES PAGE CSS
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL SERVICES PAGE
+========================================================= */
+
+.luxury-services-page {
+    width: 100%;
+    background: #ffffff;
+    color: #222222;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SERVICES HERO
+========================================================= */
+
+.luxury-services-hero {
+    width: 100%;
+    height: 430px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.luxury-services-hero .hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.72),
+            rgba(0, 0, 0, 0.42),
+            rgba(0, 0, 0, 0.15)
+        );
+}
+
+.luxury-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 82%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    color: #ffffff;
+}
+
+.luxury-hero-content > span {
+    display: block;
+
+    color: #dfb35e;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 14px;
+}
+
+.luxury-hero-content h1 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #ffffff;
+
+    font-size: 52px;
+    font-weight: normal;
+
+    line-height: 1.1;
+
+    margin: 0 0 15px;
+}
+
+.luxury-hero-content p {
+    max-width: 520px;
+
+    color: #eeeeee;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   GOLD TITLE
+========================================================= */
+
+.gold-title {
+    display: inline-block;
+
+    color: #b78a3d;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.services-introduction {
+    width: 82%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 85px 0 75px;
+
+    text-align: center;
+}
+
+.intro-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #282828;
+
+    font-size: 43px;
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin: 0 0 20px;
+}
+
+.intro-heading h2 em {
+    color: #b78a3d;
+
+    font-style: italic;
+}
+
+.intro-heading p {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   EXPERIENCE SECTIONS
+========================================================= */
+
+.experience-section {
+    width: 82%;
+    max-width: 1200px;
+
+    min-height: 430px;
+
+    margin: 0 auto 90px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    background: #f7f4ee;
+
+    overflow: hidden;
+}
+
+
+/* REVERSE SECTION */
+
+.experience-section.reverse {
+    direction: rtl;
+}
+
+.experience-section.reverse .experience-image,
+.experience-section.reverse .experience-content {
+    direction: ltr;
+}
+
+
+/* =========================================================
+   EXPERIENCE IMAGE
+========================================================= */
+
+.experience-image {
+    width: 100%;
+    height: 430px;
+
+    overflow: hidden;
+}
+
+.experience-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition: transform 0.6s ease;
+}
+
+.experience-section:hover .experience-image img {
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   EXPERIENCE CONTENT
+========================================================= */
+
+.experience-content {
+    padding: 60px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.experience-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #292929;
+
+    font-size: 39px;
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin: 0 0 20px;
+}
+
+.experience-content h2 em {
+    color: #b78a3d;
+
+    font-style: italic;
+}
+
+.experience-content > p {
+    max-width: 500px;
+
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    margin: 0 0 25px;
+}
+
+
+/* =========================================================
+   SERVICE POINTS
+========================================================= */
+
+.service-points {
+    width: 100%;
+    max-width: 500px;
+
+    border-top: 1px solid #dedbd4;
+
+    padding-top: 8px;
+}
+
+.service-points div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: #555555;
+
+    font-size: 11px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #dedbd4;
+}
+
+.service-points strong {
+    min-width: 25px;
+
+    color: #b78a3d;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   SERVICES SHOWCASE
+========================================================= */
+
+.showcase-section {
+    width: 82%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 20px 0 90px;
+}
+
+.showcase-heading {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.showcase-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #282828;
+
+    font-size: 38px;
+    font-weight: normal;
+
+    margin: 0 0 12px;
+}
+
+.showcase-heading p {
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   SHOWCASE GRID
+========================================================= */
+
+.showcase-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================================================
+   SHOWCASE CARD
+========================================================= */
+
+.showcase-card {
+    position: relative;
+
+    min-height: 270px;
+
+    padding: 30px 25px;
+
+    background: #f8f6f1;
+
+    border: 1px solid #ece7dc;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.showcase-card:hover {
+    transform: translateY(-8px);
+
+    background: #ffffff;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================================
+   SHOWCASE ICON
+========================================================= */
+
+.showcase-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    border: 1px solid #d7bd8b;
+
+    color: #b78a3d;
+
+    font-size: 22px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   SHOWCASE CARD CONTENT
+========================================================= */
+
+.showcase-card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #292929;
+
+    font-size: 20px;
+
+    font-weight: normal;
+
+    margin-bottom: 12px;
+}
+
+.showcase-card p {
+    color: #777777;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+
+/* NUMBER */
+
+.showcase-card > span {
+    position: absolute;
+
+    right: 22px;
+    bottom: 18px;
+
+    color: #b78a3d;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   PREMIUM EXPERIENCE
+========================================================= */
+
+.premium-experience {
+    width: 82%;
+    max-width: 1200px;
+
+    min-height: 420px;
+
+    margin: 0 auto 90px;
+
+    display: grid;
+
+    grid-template-columns: 55% 45%;
+
+    background: #172a46;
+
+    overflow: hidden;
+}
+
+
+/* IMAGE */
+
+.premium-image {
+    width: 100%;
+    height: 420px;
+
+    overflow: hidden;
+}
+
+.premium-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.6s ease;
+}
+
+.premium-experience:hover .premium-image img {
+    transform: scale(1.04);
+}
+
+
+/* CONTENT */
+
+.premium-content {
+    padding: 55px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.premium-content .gold-title {
+    color: #dfb35e;
+}
+
+.premium-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #ffffff;
+
+    font-size: 39px;
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin: 0 0 20px;
+}
+
+.premium-content h2 em {
+    color: #dfb35e;
+
+    font-style: italic;
+}
+
+.premium-content p {
+    color: #dddddd;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    margin-bottom: 25px;
+}
+
+.luxury-button {
+    display: inline-block;
+
+    align-self: flex-start;
+
+    background: #d4a84f;
+
+    color: #ffffff;
+
+    padding: 13px 22px;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    transition: background 0.3s ease;
+}
+
+.luxury-button:hover {
+    background: #b78a3d;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.luxury-stats {
+    width: 82%;
+    max-width: 1200px;
+
+    margin: 0 auto 90px;
+
+    padding: 45px 20px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border-top: 1px solid #e5e0d7;
+
+    border-bottom: 1px solid #e5e0d7;
+}
+
+.stat-item {
+    text-align: center;
+
+    padding: 0 20px;
+
+    border-right: 1px solid #e5e0d7;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-item h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #b78a3d;
+
+    font-size: 32px;
+
+    font-weight: normal;
+
+    margin-bottom: 7px;
+}
+
+.stat-item p {
+    color: #777777;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.final-services-cta {
+    width: 100%;
+
+    min-height: 330px;
+
+    padding: 70px 8%;
+
+    background:
+        linear-gradient(
+            rgba(15, 25, 40, 0.92),
+            rgba(15, 25, 40, 0.92)
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    color: #ffffff;
+}
+
+.final-services-cta > div {
+    max-width: 700px;
+}
+
+.final-services-cta span {
+    display: block;
+
+    color: #dfb35e;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.final-services-cta h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #ffffff;
+
+    font-size: 40px;
+
+    font-weight: normal;
+
+    margin-bottom: 15px;
+}
+
+.final-services-cta p {
+    color: #dddddd;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+.final-services-cta a {
+    display: inline-block;
+
+    background: #d4a84f;
+
+    color: #ffffff;
+
+    padding: 14px 25px;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    transition: background 0.3s ease;
+}
+
+.final-services-cta a:hover {
+    background: #b78a3d;
+}
+
+
+/* =========================================================
+   LARGE TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .luxury-services-hero {
+        height: 400px;
+    }
+
+    .luxury-hero-content {
+        width: 88%;
+    }
+
+    .luxury-hero-content h1 {
+        font-size: 45px;
+    }
+
+    .services-introduction,
+    .experience-section,
+    .showcase-section,
+    .premium-experience,
+    .luxury-stats {
+        width: 88%;
+    }
+
+    .experience-content {
+        padding: 40px;
+    }
+
+    .experience-content h2 {
+        font-size: 32px;
+    }
+
+    .showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .premium-experience {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .premium-content {
+        padding: 40px;
+    }
+
+    .premium-content h2 {
+        font-size: 32px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .luxury-services-hero {
+        height: 360px;
+    }
+
+    .luxury-hero-content {
+        width: 90%;
+    }
+
+    .luxury-hero-content h1 {
+        font-size: 38px;
+    }
+
+    .luxury-hero-content p {
+        font-size: 13px;
+    }
+
+
+    /* INTRO */
+
+    .services-introduction {
+        width: 90%;
+
+        padding: 60px 0 50px;
+    }
+
+    .intro-heading h2 {
+        font-size: 35px;
+    }
+
+
+    /* EXPERIENCE */
+
+    .experience-section {
+        width: 90%;
+
+        grid-template-columns: 1fr;
+
+        margin-bottom: 55px;
+    }
+
+    .experience-section.reverse {
+        direction: ltr;
+    }
+
+    .experience-image {
+        height: 320px;
+    }
+
+    .experience-content {
+        padding: 40px 30px;
+    }
+
+
+    /* SHOWCASE */
+
+    .showcase-section {
+        width: 90%;
+    }
+
+    .showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 15px;
+    }
+
+
+    /* PREMIUM */
+
+    .premium-experience {
+        width: 90%;
+
+        grid-template-columns: 1fr;
+
+        margin-bottom: 60px;
+    }
+
+    .premium-image {
+        height: 300px;
+    }
+
+    .premium-content {
+        padding: 40px 30px;
+    }
+
+
+    /* STATS */
+
+    .luxury-stats {
+        width: 90%;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 30px;
+    }
+
+    .stat-item {
+        border-right: none;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .luxury-services-hero {
+        height: 320px;
+    }
+
+    .luxury-hero-content {
+        width: 88%;
+    }
+
+    .luxury-hero-content > span {
+        font-size: 9px;
+
+        letter-spacing: 2.5px;
+    }
+
+    .luxury-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .luxury-hero-content p {
+        font-size: 12px;
+
+        max-width: 350px;
+    }
+
+
+    /* INTRO */
+
+    .services-introduction {
+        width: 88%;
+
+        padding: 50px 0 45px;
+    }
+
+    .gold-title {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    .intro-heading h2 {
+        font-size: 30px;
+    }
+
+    .intro-heading p {
+        font-size: 12px;
+    }
+
+
+    /* EXPERIENCE */
+
+    .experience-section {
+        width: 90%;
+
+        margin-bottom: 45px;
+    }
+
+    .experience-image {
+        height: 250px;
+    }
+
+    .experience-content {
+        padding: 30px 22px;
+    }
+
+    .experience-content h2 {
+        font-size: 29px;
+    }
+
+    .experience-content > p {
+        font-size: 12px;
+    }
+
+    .service-points div {
+        font-size: 10px;
+
+        gap: 10px;
+    }
+
+
+    /* SHOWCASE */
+
+    .showcase-section {
+        width: 90%;
+
+        padding-bottom: 55px;
+    }
+
+    .showcase-heading {
+        margin-bottom: 30px;
+    }
+
+    .showcase-heading h2 {
+        font-size: 30px;
+    }
+
+    .showcase-heading p {
+        font-size: 12px;
+    }
+
+    .showcase-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-card {
+        min-height: 220px;
+
+        padding: 25px 22px;
+    }
+
+
+    /* PREMIUM */
+
+    .premium-experience {
+        width: 90%;
+    }
+
+    .premium-image {
+        height: 240px;
+    }
+
+    .premium-content {
+        padding: 35px 25px;
+    }
+
+    .premium-content h2 {
+        font-size: 30px;
+    }
+
+    .premium-content p {
+        font-size: 12px;
+    }
+
+
+    /* STATS */
+
+    .luxury-stats {
+        width: 90%;
+
+        grid-template-columns: 1fr 1fr;
+
+        padding: 30px 10px;
+
+        gap: 25px 10px;
+
+        margin-bottom: 55px;
+    }
+
+    .stat-item {
+        padding: 0 5px;
+    }
+
+    .stat-item h2 {
+        font-size: 27px;
+    }
+
+
+    /* FINAL CTA */
+
+    .final-services-cta {
+        min-height: 300px;
+
+        padding: 55px 20px;
+    }
+
+    .final-services-cta h2 {
+        font-size: 31px;
+    }
+
+    .final-services-cta p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .luxury-services-hero {
+        height: 290px;
+    }
+
+    .luxury-hero-content h1 {
+        font-size: 28px;
+    }
+
+    .intro-heading h2 {
+        font-size: 27px;
+    }
+
+    .experience-content h2 {
+        font-size: 26px;
+    }
+
+    .premium-content h2 {
+        font-size: 27px;
+    }
+
+    .luxury-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-item {
+        border-bottom: 1px solid #e5e0d7;
+
+        padding-bottom: 20px;
+    }
+
+    .stat-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}

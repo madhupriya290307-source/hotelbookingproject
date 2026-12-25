@@ -1,0 +1,686 @@
+/* =========================================================
+   DREAMSTAY - ABOUT PAGE
+========================================================= */
+
+.about-page {
+    width: 100%;
+    background: #ffffff;
+    color: #222;
+}
+
+
+/* =========================================================
+   ABOUT HERO
+========================================================= */
+
+.about-hero {
+    width: 100%;
+    height: 430px;
+
+    position: relative;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+}
+
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.68),
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.12)
+        );
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 82%;
+    margin: auto;
+
+    color: #ffffff;
+}
+
+.about-small-title {
+    color: #dfb35e;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.about-hero-content h1 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 52px;
+    font-weight: normal;
+
+    line-height: 1.1;
+
+    margin: 0 0 15px;
+}
+
+.breadcrumb-text {
+    color: #eeeeee;
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   COMMON CONTAINER
+========================================================= */
+
+.about-intro .container,
+.our-story .container,
+.hotel-stats .container,
+.why-us .container {
+    width: 82%;
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+
+/* =========================================================
+   ABOUT INTRO
+========================================================= */
+
+.about-intro {
+    padding: 90px 0;
+
+    background: #ffffff;
+}
+
+.about-intro .row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 65px;
+
+    align-items: center;
+}
+
+
+/* IMAGE */
+
+.about-image {
+    width: 100%;
+    height: 450px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.about-image::after {
+    content: "";
+
+    position: absolute;
+
+    left: 18px;
+    bottom: 18px;
+
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid #c49a52;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    position: relative;
+
+    z-index: 1;
+
+    transition: transform 0.6s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* CONTENT */
+
+.about-content {
+    padding-left: 10px;
+}
+
+.gold-heading {
+    color: #b78a3d;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.about-content h2,
+.our-story h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #292929;
+
+    font-size: 40px;
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin: 0 0 20px;
+}
+
+.about-content h2 span,
+.our-story h2 span {
+    color: #b78a3d;
+
+    font-style: italic;
+}
+
+.about-content > p {
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    margin-bottom: 14px;
+
+    max-width: 550px;
+}
+
+
+/* =========================================================
+   ABOUT FEATURES
+========================================================= */
+
+.about-points {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px 20px;
+
+    margin: 25px 0;
+}
+
+.about-points div {
+    color: #555555;
+
+    font-size: 11px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.about-points div::first-letter {
+    color: #b78a3d;
+}
+
+
+/* BUTTON */
+
+.gold-btn {
+    display: inline-block;
+
+    background: #c49a52;
+
+    color: #ffffff;
+
+    padding: 13px 23px;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-decoration: none;
+
+    transition: background 0.3s ease;
+}
+
+.gold-btn:hover {
+    background: #a77c38;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   OUR STORY
+========================================================= */
+
+.our-story {
+    padding: 90px 0;
+
+    background: #f7f4ee;
+}
+
+.our-story .row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 65px;
+
+    align-items: center;
+}
+
+.our-story h2 {
+    margin-bottom: 20px;
+}
+
+.our-story .col-lg-6:first-child > p:not(.gold-heading) {
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    max-width: 520px;
+
+    margin-bottom: 15px;
+}
+
+
+/* STORY IMAGE */
+
+.story-image {
+    width: 100%;
+    height: 400px;
+
+    overflow: hidden;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.6s ease;
+}
+
+.story-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   HOTEL STATISTICS
+========================================================= */
+
+.hotel-stats {
+    background: #111111;
+
+    padding: 55px 0;
+}
+
+.hotel-stats .row {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+    text-align: center;
+
+    padding: 10px 20px;
+
+    border-right: 1px solid #3a3a3a;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #d0a04e;
+
+    font-size: 34px;
+
+    font-weight: normal;
+
+    margin: 0 0 8px;
+}
+
+.stat p {
+    color: #aaaaaa;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   WHY CHOOSE US
+========================================================= */
+
+.why-us {
+    padding: 90px 0;
+
+    background: #ffffff;
+
+    text-align: center;
+}
+
+.why-us > .container > h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #292929;
+
+    font-size: 38px;
+
+    font-weight: normal;
+
+    margin: 0 0 15px;
+}
+
+.section-text {
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin: 0 auto;
+
+    max-width: 600px;
+}
+
+
+/* =========================================================
+   HOTEL CARDS
+========================================================= */
+
+.why-us .row.g-4 {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+
+    margin-top: 35px;
+}
+
+.hotel-card {
+    min-height: 250px;
+
+    background: #ffffff;
+
+    border: 1px solid #e8e3da;
+
+    padding: 35px 25px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hotel-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.09);
+}
+
+
+/* ICON */
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 20px;
+
+    border: 1px solid #c49a52;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+}
+
+.hotel-card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #292929;
+
+    font-size: 20px;
+
+    font-weight: normal;
+
+    margin: 0 0 12px;
+}
+
+.hotel-card p {
+    color: #777777;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .about-hero-content h1 {
+        font-size: 44px;
+    }
+
+    .about-intro .row,
+    .our-story .row {
+        gap: 35px;
+    }
+
+    .about-content h2,
+    .our-story h2 {
+        font-size: 33px;
+    }
+
+    .about-image {
+        height: 380px;
+    }
+
+    .story-image {
+        height: 350px;
+    }
+
+    .why-us .row.g-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* HERO */
+
+    .about-hero {
+        height: 350px;
+    }
+
+    .about-hero-content {
+        width: 90%;
+    }
+
+    .about-small-title {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 35px;
+    }
+
+
+    /* CONTAINER */
+
+    .about-intro .container,
+    .our-story .container,
+    .hotel-stats .container,
+    .why-us .container {
+        width: 90%;
+    }
+
+
+    /* INTRO */
+
+    .about-intro {
+        padding: 60px 0;
+    }
+
+    .about-intro .row {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+    .about-image {
+        height: 320px;
+    }
+
+    .about-content {
+        padding-left: 0;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+    .about-points {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* STORY */
+
+    .our-story {
+        padding: 60px 0;
+    }
+
+    .our-story .row {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 40px;
+    }
+
+    .our-story h2 {
+        font-size: 32px;
+    }
+
+    .story-image {
+        width: 100%;
+
+        height: 300px;
+    }
+
+
+    /* STATS */
+
+    .hotel-stats {
+        padding: 40px 0;
+    }
+
+    .hotel-stats .row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat {
+        padding: 25px 10px;
+
+        border-right: 1px solid #3a3a3a;
+    }
+
+    .stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .stat:nth-child(3),
+    .stat:nth-child(4) {
+        border-top: 1px solid #3a3a3a;
+    }
+
+    .stat h2 {
+        font-size: 28px;
+    }
+
+
+    /* WHY US */
+
+    .why-us {
+        padding: 60px 0;
+    }
+    .why-us > .container > h2 {
+        font-size: 30px;
+    }
+
+    .why-us .row.g-4 {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .hotel-card {
+        min-height: auto;
+
+        padding: 30px 20px;
+    }
+}

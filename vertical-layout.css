@@ -1,0 +1,1414 @@
+/* =====================================================
+   DREAMSTAY GLOBAL VERTICAL LAYOUT
+   ===================================================== */
+
+
+/* ---------- BASIC RESET ---------- */
+
+body.vertical-layout-active {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   LEFT SIDEBAR
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-sidebar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 280px;
+    height: 100vh;
+
+    background: #fbf8f1;
+
+    border-right: 1px solid #e8dfcf;
+
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+}
+
+
+/* ---------- LOGO ---------- */
+
+.vertical-layout-active .dreamstay-logo {
+
+    text-align: center;
+
+    padding: 42px 20px 30px;
+
+    border-bottom: 1px solid #e8dfcf;
+
+    flex-shrink: 0;
+}
+
+
+.vertical-layout-active .dreamstay-logo-icon {
+
+    width: 66px;
+    height: 66px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #c49a52;
+
+    color: #c49a52;
+
+    font-size: 28px;
+
+    background: #fffdf8;
+}
+
+
+.vertical-layout-active .dreamstay-logo h2 {
+
+    margin: 0;
+
+    color: #b58a42;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 32px;
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+}
+
+
+.vertical-layout-active .dreamstay-logo span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #8a806f;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   SIDEBAR NAVIGATION
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-nav {
+
+    width: 100%;
+
+    padding: 28px 20px 12px;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    flex-wrap: nowrap !important;
+
+    gap: 4px;
+
+    box-sizing: border-box;
+}
+
+
+.vertical-layout-active .dreamstay-nav a {
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 0 18px;
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 16px;
+
+    box-sizing: border-box;
+
+    color: #273b50;
+
+    background: transparent;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    border-left: 3px solid transparent;
+
+    transition: all 0.25s ease;
+}
+
+
+.vertical-layout-active .dreamstay-nav a i {
+
+    width: 20px;
+
+    text-align: center;
+
+    color: #b58a42;
+
+    font-size: 14px;
+
+    flex-shrink: 0;
+}
+
+
+.vertical-layout-active .dreamstay-nav a span {
+
+    display: block;
+
+    white-space: normal;
+}
+
+
+.vertical-layout-active .dreamstay-nav a:hover {
+
+    color: #b58a42;
+
+    background: #f2ecdf;
+
+    border-left-color: #c49a52;
+}
+
+
+/* ---------- ACTIVE PAGE ---------- */
+
+.dreamstay-nav a:hover,
+.dreamstay-nav a.active {
+    background: #f1eadc;
+    color: #b89452;
+    border-left: 3px solid #b89452;
+}
+
+
+.vertical-layout-active .dreamstay-nav a.active i {
+
+    color: #b58a42;
+}
+
+
+/* =====================================================
+   BOOK YOUR STAY BUTTON
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-sidebar-book {
+
+    margin: 18px 22px 24px;
+
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    background: #c49a52;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+    transition: background 0.25s ease;
+
+    flex-shrink: 0;
+}
+
+
+.vertical-layout-active .dreamstay-sidebar-book:hover {
+
+    background: #a77d38;
+}
+
+
+.vertical-layout-active .dreamstay-sidebar-book i {
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   SIDEBAR CONTACT INFORMATION
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-sidebar-info {
+
+    margin-top: auto;
+
+    padding: 24px 30px 28px;
+
+    border-top: 1px solid #e8dfcf;
+
+    flex-shrink: 0;
+}
+
+
+.vertical-layout-active .dreamstay-sidebar-info p {
+
+    margin: 0 0 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #6d665b;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+
+.vertical-layout-active .dreamstay-sidebar-info p i {
+
+    width: 16px;
+
+    color: #b58a42;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   SOCIAL ICONS
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-social {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.vertical-layout-active .dreamstay-social a {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ddd2bd;
+
+    border-radius: 50%;
+
+    color: #9a7a46;
+
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+
+.vertical-layout-active .dreamstay-social a:hover {
+
+    background: #c49a52;
+
+    color: #ffffff;
+
+    border-color: #c49a52;
+}
+
+
+/* =====================================================
+   LOGIN / LOGOUT
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-account {
+
+    margin-top: 20px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #e8dfcf;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+}
+
+
+.vertical-layout-active .dreamstay-account span {
+
+    color: #26384a;
+
+    font-size: 10px;
+}
+
+
+.vertical-layout-active .dreamstay-account a {
+
+    color: #26384a;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+
+.vertical-layout-active .dreamstay-account a:hover {
+
+    color: #b58a42;
+}
+
+
+/* =====================================================
+   MAIN WEBSITE AREA
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-main {
+
+    margin-left: 280px;
+
+    width: calc(100% - 280px);
+
+    min-height: 100vh;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.vertical-layout-active footer {
+
+    margin-left: 280px;
+
+    width: calc(100% - 280px);
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   REMOVE OLD HORIZONTAL HEADER
+   ===================================================== */
+
+.vertical-layout-active .top-bar {
+
+    display: none !important;
+}
+
+
+.vertical-layout-active > .navbar {
+
+    display: none !important;
+}
+
+
+/* =====================================================
+   GENERAL IMAGE FIX
+   ===================================================== */
+
+.vertical-layout-active .dreamstay-main img {
+
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   DESKTOP CONTENT
+   ===================================================== */
+
+@media (min-width: 1200px) {
+
+    .vertical-layout-active .dreamstay-sidebar {
+
+        width: 280px;
+
+    }
+
+    .vertical-layout-active .dreamstay-main {
+
+        margin-left: 280px;
+
+        width: calc(100% - 280px);
+
+    }
+
+    .vertical-layout-active footer {
+
+        margin-left: 280px;
+
+        width: calc(100% - 280px);
+
+    }
+
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .vertical-layout-active .dreamstay-sidebar {
+
+        width: 230px;
+
+    }
+
+    .vertical-layout-active .dreamstay-logo {
+
+        padding: 30px 15px 22px;
+
+    }
+
+    .vertical-layout-active .dreamstay-logo h2 {
+
+        font-size: 26px;
+
+    }
+
+    .vertical-layout-active .dreamstay-logo span {
+
+        font-size: 8px;
+
+        letter-spacing: 3px;
+
+    }
+
+    .vertical-layout-active .dreamstay-nav {
+
+        padding: 20px 12px 10px;
+
+    }
+
+    .vertical-layout-active .dreamstay-nav a {
+
+        padding: 0 12px;
+
+        font-size: 9px;
+
+        letter-spacing: 1.2px;
+
+    }
+
+    .vertical-layout-active .dreamstay-sidebar-book {
+
+        margin-left: 14px;
+
+        margin-right: 14px;
+
+    }
+
+    .vertical-layout-active .dreamstay-sidebar-info {
+
+        padding-left: 18px;
+
+        padding-right: 18px;
+
+    }
+
+    .vertical-layout-active .dreamstay-main {
+
+        margin-left: 230px;
+
+        width: calc(100% - 230px);
+
+    }
+
+    .vertical-layout-active footer {
+
+        margin-left: 230px;
+
+        width: calc(100% - 230px);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    .vertical-layout-active .dreamstay-sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        min-height: auto;
+
+        border-right: none;
+
+        border-bottom: 1px solid #e8dfcf;
+
+        overflow: visible;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-logo {
+
+        padding: 25px 15px 20px;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-logo-icon {
+
+        width: 52px;
+
+        height: 52px;
+
+        margin-bottom: 14px;
+
+        font-size: 22px;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-logo h2 {
+
+        font-size: 27px;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-nav {
+
+        padding: 12px;
+
+        display: grid !important;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 4px;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-nav a {
+
+        min-height: 44px;
+
+        padding: 0 10px;
+
+        font-size: 9px;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-sidebar-book {
+
+        margin: 15px;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-sidebar-info {
+
+        margin-top: 0;
+
+    }
+
+
+    .vertical-layout-active .dreamstay-main {
+
+        margin-left: 0;
+
+        width: 100%;
+
+    }
+
+
+    .vertical-layout-active footer {
+
+        margin-left: 0;
+
+        width: 100%;
+
+    }
+
+}
+/* =========================================================
+   EXACT DREAMSTAY HERO + WHY CHOOSE CONTINUOUS IMAGE
+========================================================= */
+
+.hero-why-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background-image:
+        linear-gradient(
+            rgba(12, 28, 48, 0.35),
+            rgba(12, 28, 48, 0.55)
+        ),
+        url("../css/images/banner.jpg") !important;
+
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+}
+
+
+/* HERO - use wrapper image */
+.hero-why-wrapper .hero {
+    background-image: none !important;
+    background-color: transparent !important;
+}
+
+
+/* =========================================================
+   WHY CHOOSE - REMOVE OLD CREAM BACKGROUND
+========================================================= */
+
+.hero-why-wrapper .why-section {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    padding: 70px 5% 100px !important;
+}
+
+
+/* WHY CHOOSE TITLE */
+
+.hero-why-wrapper .why-section .section-title {
+    background: transparent !important;
+    margin-bottom: 45px !important;
+}
+
+.hero-why-wrapper .why-section .section-title p {
+    color: #e0b45f !important;
+}
+
+.hero-why-wrapper .why-section .section-title h2 {
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   WHY CHOOSE CARDS
+========================================================= */
+
+.hero-why-wrapper .why-section .why-grid {
+    width: 100% !important;
+    max-width: 1250px !important;
+
+    margin: 0 auto !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 20px !important;
+}
+
+
+.hero-why-wrapper .why-section .why-card {
+    background: rgba(255, 255, 255, 0.97) !important;
+
+    border: 1px solid rgba(255,255,255,.7) !important;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.22) !important;
+}
+
+
+.hero-why-wrapper .why-section .why-card i {
+    color: #c49a52 !important;
+}
+
+.hero-why-wrapper .why-section .why-card h3 {
+    color: #162d4f !important;
+}
+
+.hero-why-wrapper .why-section .why-card p {
+    color: #777 !important;
+}
+
+
+/* =========================================================
+   BOOKING CARD
+========================================================= */
+
+.hero-why-wrapper .booking-box {
+    position: relative !important;
+    z-index: 20 !important;
+
+    margin-top: -55px !important;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .hero-why-wrapper .why-section .why-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .hero-why-wrapper .why-section .why-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .hero-why-wrapper .why-section .section-title h2 {
+        font-size: 30px !important;
+    }
+}
+/* =========================================================
+   FIX WHY CHOOSE OVERLAPPING FEATURED ROOMS
+========================================================= */
+
+/* Keep hero + why section in normal document flow */
+.hero-why-wrapper {
+    position: relative !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+
+/* HERO */
+.hero-why-wrapper .hero {
+    position: relative !important;
+    display: block !important;
+    height: 650px !important;
+    min-height: 650px !important;
+}
+
+
+/* BOOKING BOX */
+.hero-why-wrapper .booking-box {
+    position: absolute !important;
+    z-index: 50 !important;
+
+    left: 50% !important;
+    bottom: -45px !important;
+
+    transform: translateX(-50%) !important;
+}
+
+
+/* =========================================================
+   WHY CHOOSE SECTION
+========================================================= */
+
+.hero-why-wrapper .why-section {
+    position: relative !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    height: auto !important;
+    min-height: 500px !important;
+
+    margin: 0 !important;
+
+    padding: 100px 5% 110px !important;
+
+    box-sizing: border-box !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    overflow: visible !important;
+
+    clear: both !important;
+
+    z-index: 5 !important;
+}
+
+
+/* WHY TITLE */
+.hero-why-wrapper .why-section .section-title {
+    position: relative !important;
+
+    display: block !important;
+
+    width: 100% !important;
+
+    margin: 0 auto 50px !important;
+
+    padding: 0 !important;
+
+    text-align: center !important;
+
+    z-index: 10 !important;
+}
+
+
+.hero-why-wrapper .why-section .section-title p {
+    color: #e0b45f !important;
+
+    margin-bottom: 15px !important;
+}
+
+
+.hero-why-wrapper .why-section .section-title h2 {
+    color: white !important;
+
+    font-family: Georgia, "Times New Roman", serif !important;
+
+    font-size: 42px !important;
+
+    line-height: 1.2 !important;
+
+    max-width: 950px !important;
+
+    margin: 0 auto !important;
+}
+
+
+/* =========================================================
+   WHY CARDS
+========================================================= */
+
+.hero-why-wrapper .why-section .why-grid {
+    position: relative !important;
+
+    display: grid !important;
+
+    width: 100% !important;
+    max-width: 1250px !important;
+
+    height: auto !important;
+    min-height: 175px !important;
+
+    margin: 0 auto !important;
+
+    padding: 0 !important;
+
+    grid-template-columns: repeat(5, 1fr) !important;
+
+    gap: 20px !important;
+
+    clear: both !important;
+
+    z-index: 20 !important;
+}
+
+
+.hero-why-wrapper .why-section .why-card {
+    position: relative !important;
+
+    display: flex !important;
+
+    min-height: 175px !important;
+
+    height: auto !important;
+
+    background: rgba(255,255,255,.97) !important;
+
+    z-index: 30 !important;
+}
+
+
+/* =========================================================
+   FEATURED ROOMS MUST COME AFTER WHY CHOOSE
+========================================================= */
+
+.hero-why-wrapper + .rooms-section {
+    position: relative !important;
+
+    display: block !important;
+
+    clear: both !important;
+
+    z-index: 1 !important;
+
+    margin-top: 0 !important;
+}
+
+
+/* If rooms section doesn't directly follow wrapper */
+.rooms-section {
+    position: relative !important;
+
+    clear: both !important;
+
+    z-index: 1 !important;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .hero-why-wrapper .why-section .why-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .hero-why-wrapper .hero {
+        height: 600px !important;
+        min-height: 600px !important;
+    }
+
+    .hero-why-wrapper .why-section {
+        min-height: 700px !important;
+
+        padding: 80px 20px 90px !important;
+    }
+
+    .hero-why-wrapper .why-section .section-title h2 {
+        font-size: 30px !important;
+    }
+
+    .hero-why-wrapper .why-section .why-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* =========================================================
+   DREAMSTAY REFERENCE HOMEPAGE - FINAL OVERRIDE
+   Applies only to the homepage hero/why area.
+========================================================= */
+
+.dreamstay-home-main {
+    position: relative !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 35px !important;
+    background: #f8f5ef !important;
+    overflow: visible !important;
+}
+
+.dreamstay-home-main .hero {
+    height: 540px !important;
+    min-height: 540px !important;
+    position: relative !important;
+    overflow: visible !important;
+    background-image: url("../css/images/banner.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+.dreamstay-home-main .hero-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    background: linear-gradient(90deg, rgba(8,23,41,.72), rgba(8,23,41,.28), rgba(8,23,41,.16)) !important;
+}
+
+.dreamstay-home-main .hero-content {
+    position: relative !important;
+    z-index: 5 !important;
+    margin-left: 5% !important;
+    padding-top: 18px !important;
+}
+
+.dreamstay-home-main .hero-search {
+    width: 520px !important;
+    max-width: 78% !important;
+    height: 42px !important;
+    margin: 0 auto 38px !important;
+    background: #fff !important;
+    border-radius: 25px !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,.18) !important;
+}
+
+.dreamstay-home-main .hero-search input {
+    flex: 1 !important;
+    height: 100% !important;
+    border: 0 !important;
+    outline: 0 !important;
+    padding: 0 18px !important;
+    font-size: 12px !important;
+    color: #333 !important;
+}
+
+.dreamstay-home-main .hero-search button {
+    width: 45px !important;
+    height: 100% !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #777 !important;
+    cursor: pointer !important;
+}
+
+.dreamstay-home-main .welcome {
+    color: #e0b45f !important;
+    font-size: 10px !important;
+    letter-spacing: 3px !important;
+    margin-bottom: 9px !important;
+}
+
+.dreamstay-home-main .hero h1 {
+    color: #fff !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 42px !important;
+    line-height: 1.06 !important;
+    margin-bottom: 12px !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,.28) !important;
+}
+
+.dreamstay-home-main .hero-text {
+    color: #f3f3f3 !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+    max-width: 410px !important;
+    margin-bottom: 17px !important;
+}
+
+.dreamstay-home-main .explore-btn {
+    background: #c99b46 !important;
+    color: #fff !important;
+    padding: 11px 18px !important;
+    font-size: 9px !important;
+}
+
+/* The WHY area begins directly after the hero. */
+.dreamstay-home-main .why-section {
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 5% 75px !important;
+    background: #f8f5ef !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    z-index: 5 !important;
+}
+
+/* Image strip behind the Why Choose heading. */
+.dreamstay-home-main .why-section::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 155px !important;
+    background:
+        linear-gradient(rgba(8,23,41,.24), rgba(8,23,41,.70)),
+        url("../css/images/banner.jpg") !important;
+    background-size: cover !important;
+    background-position: center bottom !important;
+    z-index: 0 !important;
+}
+
+.dreamstay-home-main .why-section .section-title {
+    position: relative !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    max-width: 1000px !important;
+    height: 155px !important;
+    margin: 0 auto !important;
+    padding: 28px 20px 12px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    background: transparent !important;
+}
+
+.dreamstay-home-main .why-section .section-title p {
+    color: #e0b45f !important;
+    font-size: 9px !important;
+    letter-spacing: 4px !important;
+    font-weight: 700 !important;
+    margin: 0 0 7px !important;
+}
+
+.dreamstay-home-main .why-section .section-title h2 {
+    color: #fff !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,.30) !important;
+}
+
+.dreamstay-home-main .why-section .section-title::after {
+    content: "" !important;
+    width: 42px !important;
+    height: 2px !important;
+    background: #d4a84f !important;
+    margin-top: 9px !important;
+}
+
+/* Booking box is visually placed BELOW the Why Choose heading. */
+.dreamstay-home-main .booking-box {
+    position: absolute !important;
+    left: 50% !important;
+    top: 500px !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    width: 90% !important;
+    max-width: 1100px !important;
+    padding: 16px 18px !important;
+    background: #172a46 !important;
+    border-radius: 7px !important;
+    display: grid !important;
+    grid-template-columns: 1.2fr 1.2fr 1fr 1fr 1.3fr !important;
+    gap: 11px !important;
+    align-items: end !important;
+    box-shadow: 0 14px 35px rgba(0,0,0,.24) !important;
+    z-index: 50 !important;
+    box-sizing: border-box !important;
+}
+
+.dreamstay-home-main .booking-item {
+    gap: 5px !important;
+}
+
+.dreamstay-home-main .booking-item label {
+    color: #d9ad59 !important;
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+}
+
+.dreamstay-home-main .booking-item input,
+.dreamstay-home-main .booking-item select,
+.dreamstay-home-main .availability-btn {
+    height: 37px !important;
+    border-radius: 4px !important;
+    font-size: 10px !important;
+}
+
+.dreamstay-home-main .booking-item input,
+.dreamstay-home-main .booking-item select {
+    padding: 0 8px !important;
+}
+
+.dreamstay-home-main .availability-btn {
+    background: #d0a24d !important;
+    border: 0 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+/* Cards sit below the booking box on the cream background. */
+.dreamstay-home-main .why-section .why-grid {
+    position: relative !important;
+    z-index: 10 !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 75px auto 0 !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 9px !important;
+    background: transparent !important;
+}
+
+.dreamstay-home-main .why-section .why-card {
+    min-height: 92px !important;
+    padding: 14px 11px !important;
+    background: #fff !important;
+    border: 1px solid #e8dfd0 !important;
+    border-radius: 2px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 9px !important;
+    box-shadow: 0 5px 18px rgba(40,35,25,.07) !important;
+    box-sizing: border-box !important;
+}
+
+.dreamstay-home-main .why-section .why-card i {
+    color: #c49a52 !important;
+    font-size: 19px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+}
+
+.dreamstay-home-main .why-section .why-card h3 {
+    color: #172a46 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+    margin: 0 0 4px !important;
+}
+
+.dreamstay-home-main .why-section .why-card p {
+    color: #777 !important;
+    font-size: 8px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+}
+
+/* Featured rooms begins normally after the reference block. */
+.dreamstay-home-main + .rooms-section {
+    margin-top: 0 !important;
+    clear: both !important;
+}
+
+@media (max-width: 1000px) {
+    .dreamstay-home-main .hero {
+        height: 560px !important;
+        min-height: 560px !important;
+    }
+
+    .dreamstay-home-main .booking-box {
+        top: 525px !important;
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .dreamstay-home-main .availability-btn {
+        grid-column: span 2 !important;
+    }
+
+    .dreamstay-home-main .why-section .why-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        margin-top: 100px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .dreamstay-home-main .hero {
+        height: 610px !important;
+        min-height: 610px !important;
+    }
+
+    .dreamstay-home-main .hero-content {
+        margin-left: 6% !important;
+        padding-top: 18px !important;
+    }
+
+    .dreamstay-home-main .hero-search {
+        width: 90% !important;
+        max-width: 90% !important;
+    }
+
+    .dreamstay-home-main .hero h1 {
+        font-size: 34px !important;
+    }
+
+    .dreamstay-home-main .booking-box {
+        top: 555px !important;
+        width: 90% !important;
+        grid-template-columns: 1fr !important;
+        padding: 14px !important;
+    }
+
+    .dreamstay-home-main .availability-btn {
+        grid-column: auto !important;
+    }
+
+    .dreamstay-home-main .why-section .section-title h2 {
+        font-size: 23px !important;
+    }
+
+    .dreamstay-home-main .why-section .why-grid {
+        grid-template-columns: 1fr !important;
+        margin-top: 255px !important;
+    }
+}
+
+
+/* =========================================================
+   FINAL HOMEPAGE FIX - SINGLE HERO IMAGE
+   The hero is the only image in this top section.
+========================================================= */
+.dreamstay-home-main .why-section::before {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+}
+
+.dreamstay-home-main .why-section {
+    background: #f8f5ef !important;
+    padding-top: 92px !important;
+    min-height: 0 !important;
+}
+
+.dreamstay-home-main .why-section .section-title {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 20px 20px !important;
+}
+
+.dreamstay-home-main .why-section .section-title p {
+    color: #b89452 !important;
+}
+
+.dreamstay-home-main .why-section .section-title h2 {
+    color: #162d4f !important;
+    text-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+    .dreamstay-home-main .why-section {
+        padding-top: 80px !important;
+    }
+}

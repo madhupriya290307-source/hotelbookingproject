@@ -1,0 +1,669 @@
+/* =====================================================
+   DREAMSTAY ROOMS PAGE
+===================================================== */
+
+
+/* =====================================================
+   ROOMS HERO
+===================================================== */
+
+.rooms-hero {
+    width: 100%;
+    height: 520px;
+    background-image: url("../images/rooms-banner.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.rooms-hero-overlay {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(13, 25, 43, 0.82),
+        rgba(13, 25, 43, 0.42),
+        rgba(13, 25, 43, 0.15)
+    );
+
+    display: flex;
+    align-items: center;
+}
+
+.rooms-hero-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    padding: 0 70px;
+    color: white;
+}
+
+.rooms-hero-content span {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.rooms-hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: 58px;
+    font-weight: 500;
+    margin: 0 0 20px;
+    line-height: 1.1;
+}
+
+.rooms-hero-content p {
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 0;
+    color: #f3f3f3;
+}
+
+
+/* =====================================================
+   ROOMS INTRO
+===================================================== */
+
+.rooms-intro {
+    background: #ffffff;
+    padding: 95px 20px 70px;
+}
+
+.rooms-intro-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.section-small-title {
+    display: block;
+    color: #b38b45;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.rooms-intro-content h2 {
+    font-family: Georgia, serif;
+    color: #172b49;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 25px;
+}
+
+.rooms-intro-content h2 strong {
+    font-weight: 600;
+}
+
+.rooms-intro-content p {
+    max-width: 700px;
+    margin: auto;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   ROOMS SECTION
+===================================================== */
+
+.rooms-section {
+    background: #f7f5f1;
+    padding: 90px 6%;
+}
+
+.rooms-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.rooms-heading span {
+    color: #b38b45;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.rooms-heading h2 {
+    font-family: Georgia, serif;
+    color: #172b49;
+    font-size: 42px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.rooms-heading p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   ROOMS GRID
+===================================================== */
+
+.rooms-grid {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+
+/* =====================================================
+   ROOM CARD
+===================================================== */
+
+.room-card {
+    background: #ffffff;
+    overflow: hidden;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.13);
+}
+
+
+/* =====================================================
+   ROOM IMAGE
+===================================================== */
+
+.room-image {
+    width: 100%;
+    height: 330px;
+    position: relative;
+    overflow: hidden;
+}
+
+.room-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.6s ease;
+}
+
+.room-card:hover .room-image img {
+    transform: scale(1.06);
+}
+
+
+/* =====================================================
+   ROOM LABEL
+===================================================== */
+
+.room-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    background: #b38b45;
+    color: white;
+
+    padding: 8px 14px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.room-label.luxury {
+    background: #172b49;
+}
+
+
+/* =====================================================
+   ROOM CONTENT
+===================================================== */
+
+.room-content {
+    padding: 30px 32px 32px;
+}
+
+.room-type {
+    color: #b38b45;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.room-content h3 {
+    color: #172b49;
+    font-family: Georgia, serif;
+
+    font-size: 28px;
+    font-weight: 500;
+
+    margin: 10px 0 13px;
+}
+
+.room-content > p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0 0 22px;
+}
+
+
+/* =====================================================
+   ROOM FEATURES
+===================================================== */
+
+.room-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    border-top: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
+
+    padding: 17px 0;
+}
+
+.room-features span {
+    color: #555;
+    font-size: 12px;
+
+    padding-right: 14px;
+
+    border-right: 1px solid #ddd;
+}
+
+.room-features span:last-child {
+    border-right: none;
+}
+
+
+/* =====================================================
+   ROOM BOTTOM
+===================================================== */
+
+.room-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 25px;
+}
+
+.room-price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.room-price small {
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.room-price strong {
+    color: #172b49;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.room-price span {
+    color: #888;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   BOOK NOW BUTTON
+===================================================== */
+
+.room-btn {
+    display: inline-block;
+
+    background: #172b49;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    padding: 13px 22px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.room-btn:hover {
+    background: #b38b45;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   AMENITIES SECTION
+===================================================== */
+
+.room-amenities {
+    background: #ffffff;
+    padding: 95px 6%;
+}
+
+.amenities-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.amenities-heading span {
+    color: #b38b45;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.amenities-heading h2 {
+    color: #172b49;
+
+    font-family: Georgia, serif;
+
+    font-size: 42px;
+    font-weight: 500;
+
+    margin: 15px 0;
+}
+
+.amenities-heading p {
+    color: #777;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   AMENITIES GRID
+===================================================== */
+
+.amenities-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    border-top: 1px solid #eeeeee;
+    border-left: 1px solid #eeeeee;
+}
+
+.amenity-item {
+    text-align: center;
+
+    padding: 35px 25px;
+
+    border-right: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
+
+    transition: background 0.3s ease;
+}
+
+.amenity-item:hover {
+    background: #faf8f3;
+}
+
+.amenity-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 18px;
+
+    border: 1px solid #d8c29d;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+.amenity-item h3 {
+    color: #172b49;
+
+    font-family: Georgia, serif;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    margin: 0 0 8px;
+}
+
+.amenity-item p {
+    color: #888;
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+
+/* =====================================================
+   BOOKING CTA
+===================================================== */
+
+.rooms-cta {
+    min-height: 420px;
+
+    background-image:
+        linear-gradient(
+            rgba(23, 43, 73, 0.85),
+            rgba(23, 43, 73, 0.85)
+        ),
+        url("../images/rooms-cta.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 70px 20px;
+}
+
+.rooms-cta-content {
+    max-width: 750px;
+    color: white;
+}
+
+.rooms-cta-content span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.rooms-cta-content h2 {
+    font-family: Georgia, serif;
+
+    font-size: 44px;
+    font-weight: 500;
+
+    margin: 18px 0;
+}
+
+.rooms-cta-content p {
+    color: #eeeeee;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+
+/* =====================================================
+   CTA BUTTON
+===================================================== */
+
+.cta-book-btn {
+    display: inline-block;
+
+    background: #b38b45;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    padding: 15px 32px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.cta-book-btn:hover {
+    background: #ffffff;
+    color: #172b49;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .rooms-hero {
+        height: 450px;
+    }
+
+    .rooms-hero-content {
+        padding: 0 40px;
+    }
+
+    .rooms-hero-content h1 {
+        font-size: 46px;
+    }
+
+    .rooms-grid {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .rooms-hero {
+        height: 400px;
+    }
+
+    .rooms-hero-content {
+        padding: 0 25px;
+    }
+
+    .rooms-hero-content h1 {
+        font-size: 38px;
+    }
+
+    .rooms-hero-content p {
+        font-size: 14px;
+    }
+
+    .rooms-intro {
+        padding: 65px 20px 50px;
+    }
+
+    .rooms-intro-content h2 {
+        font-size: 32px;
+    }
+
+    .rooms-section {
+        padding: 65px 20px;
+    }
+
+    .rooms-heading h2 {
+        font-size: 32px;
+    }
+
+    .room-image {
+        height: 250px;
+    }
+
+    .room-content {
+        padding: 25px 22px;
+    }
+
+    .room-content h3 {
+        font-size: 24px;
+    }
+
+    .room-bottom {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .room-features {
+        gap: 8px;
+    }
+
+    .room-features span {
+        font-size: 11px;
+    }
+
+    .amenities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .room-amenities {
+        padding: 65px 20px;
+    }
+
+    .amenities-heading h2 {
+        font-size: 32px;
+    }
+
+    .rooms-cta {
+        min-height: 380px;
+    }
+
+    .rooms-cta-content h2 {
+        font-size: 32px;
+    }
+
+}

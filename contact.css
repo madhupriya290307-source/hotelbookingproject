@@ -1,0 +1,227 @@
+/* =====================================================
+   DREAMSTAY CONTACT
+===================================================== */
+
+.dream-contact {
+    padding: 75px 7%;
+    background: #fff;
+}
+
+
+/* Heading */
+
+.contact-title {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.contact-title span,
+.contact-form > span {
+    color: #c7952d;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.contact-title h1 {
+    margin: 10px 0;
+    color: #172b49;
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: 400;
+}
+
+.gold-line {
+    width: 60px;
+    height: 2px;
+    background: #c7952d;
+    margin: 15px auto;
+}
+
+.contact-title p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* Contact Cards */
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.contact-card {
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid #e5e5e5;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.contact-card i {
+    color: #c7952d;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    color: #172b49;
+    font-family: Georgia, serif;
+    margin: 5px 0 10px;
+}
+
+.contact-card p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* Main Contact Box */
+
+.contact-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f8f7f3;
+}
+
+
+/* Form */
+
+.contact-form {
+    padding: 45px;
+}
+
+.contact-form h2 {
+    color: #172b49;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    margin: 10px 0 25px;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    background: white;
+    outline: none;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #c7952d;
+}
+
+.contact-form button {
+    padding: 13px 22px;
+    border: none;
+    background: #172b49;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.contact-form button i {
+    margin-left: 10px;
+    color: #e0ad42;
+}
+
+
+/* Image */
+
+.contact-image {
+    position: relative;
+    min-height: 480px;
+    overflow: hidden;
+}
+
+.contact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.contact-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.8)
+    );
+}
+
+.image-text {
+    position: absolute;
+    left: 35px;
+    bottom: 35px;
+    color: white;
+    z-index: 2;
+}
+
+.image-text h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.image-text p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-box {
+        grid-template-columns: 1fr;
+    }
+
+    .input-row {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .dream-contact {
+        padding: 50px 20px;
+    }
+
+    .contact-title h1 {
+        font-size: 38px;
+    }
+
+    .contact-form {
+        padding: 25px;
+    }
+
+}

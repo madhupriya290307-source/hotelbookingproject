@@ -1,0 +1,303 @@
+/* =====================================================
+   DREAMSTAY LOGIN PAGE
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+}
+
+
+/* ================= LOGIN CONTAINER ================= */
+
+.dream-login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* ================= LEFT IMAGE ================= */
+
+.login-image {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.login-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 25, 45, 0.55);
+}
+
+
+/* ================= IMAGE CONTENT ================= */
+
+.login-image-content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    transform: translateY(-50%);
+    z-index: 2;
+    color: white;
+}
+
+
+/* ================= LOGO ================= */
+
+.login-logo {
+    margin-bottom: 70px;
+}
+
+.login-logo i {
+    color: #d3a23c;
+    font-size: 25px;
+}
+
+.login-logo h2 {
+    display: inline-block;
+    margin-left: 10px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.login-logo span {
+    display: block;
+    margin-left: 40px;
+    margin-top: 4px;
+    color: #d3a23c;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+
+/* ================= IMAGE TEXT ================= */
+
+.login-image-content h1 {
+    font-family: Georgia, serif;
+    font-size: 52px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.login-image-content p {
+    max-width: 450px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ================= RIGHT SIDE ================= */
+
+.login-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    background: #faf9f6;
+}
+
+.login-form-box {
+    width: 100%;
+    max-width: 430px;
+}
+
+
+/* ================= FORM HEADING ================= */
+
+.login-small-title {
+    color: #c7952d;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.login-form-box h1 {
+    color: #172b49;
+    font-family: Georgia, serif;
+    font-size: 45px;
+    font-weight: 400;
+    margin: 10px 0 5px;
+}
+
+.login-description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+
+/* ================= INPUT ================= */
+
+.login-input {
+    margin-bottom: 22px;
+}
+
+.login-input label {
+    display: block;
+    color: #172b49;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper > i:first-child {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #c7952d;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 48px;
+    padding: 0 45px;
+    border: 1px solid #ddd;
+    background: white;
+    outline: none;
+    font-size: 13px;
+}
+
+.input-wrapper input:focus {
+    border-color: #c7952d;
+}
+
+
+/* ================= PASSWORD EYE ================= */
+
+.password-eye {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    cursor: pointer;
+}
+
+
+/* ================= OPTIONS ================= */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 25px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #666;
+}
+
+.remember input {
+    accent-color: #c7952d;
+}
+
+.login-options a {
+    color: #172b49;
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    color: #c7952d;
+}
+
+
+/* ================= LOGIN BUTTON ================= */
+
+.login-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    background: #172b49;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.login-button i {
+    margin-left: 12px;
+    color: #d3a23c;
+}
+
+.login-button:hover {
+    background: #c7952d;
+}
+
+.login-button:hover i {
+    color: white;
+}
+
+
+/* ================= REGISTER ================= */
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.register-link p {
+    color: #777;
+    font-size: 13px;
+}
+
+.register-link a {
+    color: #172b49;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    color: #c7952d;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 800px) {
+
+    .dream-login {
+        grid-template-columns: 1fr;
+    }
+
+    .login-image {
+        display: none;
+    }
+
+    .login-form-section {
+        min-height: 100vh;
+        padding: 30px 20px;
+    }
+
+    .login-form-box {
+        max-width: 450px;
+    }
+
+}

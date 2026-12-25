@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    color: #222;
+}
+
+.page-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Header */
+
+.page-header {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.page-header h1 {
+    font-size: 30px;
+    margin: 15px 0 5px;
+}
+
+.page-header p {
+    color: #777;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #000;
+}
+
+
+/* Cards */
+
+.details-card,
+.status-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.section-title h2,
+.status-card h2 {
+    font-size: 21px;
+}
+
+
+/* Information */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.info-box {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.label {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* Status */
+
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-preparing {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.status-ready {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-delivered {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #842029;
+}
+
+
+/* Food Table */
+
+.food-table {
+    width: 100%;
+}
+
+.table-header,
+.food-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.table-header {
+    background: #f1f2f4;
+    padding: 15px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.food-row {
+    padding: 18px 15px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 15px;
+}
+
+.food-name {
+    font-weight: 600;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+
+/* Total */
+
+.grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.grand-total span {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.grand-total strong {
+    font-size: 24px;
+}
+
+
+/* Status Message */
+
+.status-card p {
+    margin-top: 12px;
+    color: #666;
+    line-height: 1.6;
+}
+
+
+/* Bottom Button */
+
+.bottom-actions {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.back-orders-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #222;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-orders-btn:hover {
+    background: #444;
+    transform: translateY(-2px);
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .page-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-header,
+    .food-row {
+        grid-template-columns: 1.7fr 0.7fr 1fr;
+    }
+
+    .table-header span:last-child,
+    .food-row span:last-child {
+        display: none;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .grand-total strong {
+        font-size: 20px;
+    }
+}

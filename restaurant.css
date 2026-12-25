@@ -1,0 +1,1405 @@
+/* =====================================================
+   DREAMSTAY RESTAURANT PAGE
+===================================================== */
+
+
+/* =====================================================
+   RESTAURANT NAVBAR
+===================================================== */
+
+.restaurant-navbar {
+    width: 100%;
+    height: 90px;
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 70px;
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+    position: relative;
+    z-index: 10;
+}
+
+
+/* ================= LOGO ================= */
+
+.restaurant-logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.restaurant-logo h2 {
+    margin: 0;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 28px;
+    color: #172b49;
+
+    letter-spacing: 1px;
+}
+
+.restaurant-logo span {
+    margin-top: 2px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 10px;
+    color: #b08d57;
+
+    letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.restaurant-nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 28px;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+.restaurant-nav-links li {
+    list-style: none;
+}
+
+.restaurant-nav-links a {
+    text-decoration: none;
+
+    color: #333333;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.restaurant-nav-links a:hover {
+    color: #b08d57;
+}
+
+.restaurant-nav-links a.active {
+    color: #b08d57;
+}
+
+
+/* =====================================================
+   RESTAURANT HERO
+===================================================== */
+
+.restaurant-hero {
+    width: 100%;
+    height: 470px;
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+}
+
+.restaurant-hero::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.restaurant-hero-content {
+    position: relative;
+
+    z-index: 1;
+
+    color: #ffffff;
+}
+
+.restaurant-hero-content .small-title {
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+    letter-spacing: 4px;
+
+    margin-bottom: 12px;
+}
+
+.restaurant-hero-content h1 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 62px;
+    font-weight: 600;
+
+    margin: 0;
+}
+
+.hero-line {
+    width: 70px;
+    height: 2px;
+
+    background: #d0a45c;
+
+    margin: 20px auto;
+}
+
+.restaurant-hero-content > p:last-child {
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 16px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.restaurant-intro {
+    text-align: center;
+
+    padding: 75px 20px 40px;
+
+    background: #ffffff;
+}
+
+.section-small-title {
+    color: #b08d57;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.restaurant-intro h2 {
+    color: #172b49;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 40px;
+    font-weight: 600;
+
+    margin: 0;
+}
+
+.gold-line {
+    width: 60px;
+    height: 3px;
+
+    background: #b08d57;
+
+    margin: 20px auto;
+}
+
+.intro-text {
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #777777;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   FOOD CATEGORIES
+===================================================== */
+
+.food-categories {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 25px 20px 55px;
+
+    background: #ffffff;
+}
+
+.category-btn {
+    display: inline-block;
+
+    border: 1px solid #b08d57;
+
+    background: transparent;
+
+    color: #8c6b3f;
+
+    padding: 10px 23px;
+
+    border-radius: 30px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #b08d57;
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   FOOD MENU
+===================================================== */
+
+.food-menu {
+    background: #f7f5f1;
+
+    padding: 70px 6%;
+}
+
+.food-grid {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 32px;
+}
+
+
+/* =====================================================
+   FOOD CARD
+===================================================== */
+
+.food-card {
+    background: #ffffff;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.08);
+
+    transition: 0.35s;
+
+    position: relative;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+}
+
+
+/* =====================================================
+   FOOD IMAGE
+===================================================== */
+
+.food-image-container {
+    width: 100%;
+    height: 235px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.food-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: 0.5s;
+}
+
+.food-card:hover .food-image {
+    transform: scale(1.06);
+}
+
+.no-image {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #eeeeee;
+
+    color: #888888;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* =====================================================
+   FOOD DETAILS
+===================================================== */
+
+.food-details {
+    padding: 23px 23px 10px;
+}
+
+.food-category {
+    color: #b08d57;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+}
+
+.food-details h3 {
+    color: #172b49;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 25px;
+
+    margin: 7px 0 10px;
+}
+
+.food-description {
+    color: #777777;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    min-height: 66px;
+
+    margin: 0;
+}
+
+
+/* =====================================================
+   FOOD FOOTER / PRICE
+===================================================== */
+
+.food-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 20px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid #eeeeee;
+}
+
+.food-price {
+    color: #b08d57;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   FOOD ACTION
+===================================================== */
+
+.food-action {
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    padding: 10px 23px 23px;
+}
+
+
+/* =====================================================
+   ADD BUTTON
+===================================================== */
+
+.add-food-form {
+    margin: 0;
+}
+
+.add-food-btn {
+    min-width: 90px;
+
+    height: 42px;
+
+    padding: 0 18px;
+
+    border: 1px solid #b08d57;
+
+    border-radius: 6px;
+
+    background: #ffffff;
+
+    color: #8c6b3f;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    transition: all 0.25s ease;
+}
+
+.add-food-btn span {
+    font-size: 18px;
+
+    line-height: 1;
+}
+
+.add-food-btn:hover {
+    background: #b08d57;
+
+    color: #ffffff;
+
+    transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   QUANTITY BOX
+===================================================== */
+
+.quantity-box {
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    border: 1px solid #b08d57;
+
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   QUANTITY FORMS
+===================================================== */
+
+.quantity-box form {
+    margin: 0;
+
+    padding: 0;
+
+    display: flex;
+}
+
+
+/* =====================================================
+   PLUS / MINUS BUTTON
+===================================================== */
+
+.quantity-btn {
+    width: 42px;
+
+    height: 42px;
+
+    border: none;
+
+    background: #b08d57;
+
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: 0.25s;
+}
+
+.quantity-btn:hover {
+    background: #172b49;
+}
+
+
+/* =====================================================
+   QUANTITY NUMBER
+===================================================== */
+
+.quantity-number {
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #172b49;
+
+    background: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    border-left: 1px solid #eeeeee;
+
+    border-right: 1px solid #eeeeee;
+}
+
+
+/* =====================================================
+   EMPTY FOOD
+===================================================== */
+
+.empty-food {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 60px;
+}
+
+.empty-food h3 {
+    font-family: 'Playfair Display', serif;
+
+    color: #172b49;
+
+    font-size: 28px;
+}
+
+.empty-food p {
+    color: #777777;
+
+    margin-top: 10px;
+}
+
+
+/* =====================================================
+   RESTAURANT FOOTER
+===================================================== */
+
+.restaurant-footer {
+    background: #172b49;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 45px 20px;
+}
+
+.restaurant-footer h2 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+.restaurant-footer p {
+    font-family: 'Poppins', sans-serif;
+
+    color: #d6d6d6;
+
+    font-size: 13px;
+}
+
+.restaurant-footer .copyright {
+    margin-top: 18px;
+
+    font-size: 11px;
+
+    color: #aaaaaa;
+}
+
+
+/* =====================================================
+   CART PAGE
+===================================================== */
+
+.cart-hero {
+    width: 100%;
+    height: 330px;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("../images/restaurant.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+.cart-hero-content {
+    color: #ffffff;
+}
+
+.cart-hero-content p {
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 12px;
+}
+
+.cart-hero-content h1 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 55px;
+
+    margin: 0;
+}
+
+.cart-section {
+    background: #f7f5f1;
+
+    padding: 70px 20px;
+
+    min-height: 500px;
+}
+
+.cart-container {
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+.cart-container > h2 {
+    text-align: center;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 36px;
+
+    color: #172b49;
+
+    margin-bottom: 35px;
+}
+
+
+/* =====================================================
+   CART ITEM
+===================================================== */
+
+.cart-item {
+    background: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 18px;
+
+    margin-bottom: 18px;
+
+    border-radius: 5px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.cart-item-image {
+    width: 120px;
+    height: 90px;
+
+    overflow: hidden;
+
+    margin-right: 22px;
+
+    flex-shrink: 0;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details span {
+    color: #b08d57;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+.cart-item-details h3 {
+    color: #172b49;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 22px;
+
+    margin: 5px 0;
+}
+
+.cart-item-details p {
+    color: #777777;
+
+    font-size: 13px;
+}
+
+.cart-item-total {
+    text-align: right;
+
+    margin-left: 20px;
+}
+
+.cart-item-total strong {
+    display: block;
+
+    color: #b08d57;
+
+    font-size: 19px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   REMOVE BUTTON
+===================================================== */
+
+.remove-btn {
+    text-decoration: none;
+
+    color: #b54b4b;
+
+    font-size: 12px;
+
+    border: 1px solid #b54b4b;
+
+    padding: 6px 12px;
+
+    border-radius: 3px;
+
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background: #b54b4b;
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   CART SUMMARY
+===================================================== */
+
+.cart-summary {
+    background: #ffffff;
+
+    padding: 25px;
+
+    margin-top: 30px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.summary-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 22px;
+}
+
+.summary-row span {
+    color: #555555;
+
+    font-size: 16px;
+}
+
+.summary-row strong {
+    color: #172b49;
+
+    font-size: 25px;
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+.checkout-btn {
+    display: block;
+
+    width: 100%;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    background: #172b49;
+
+    color: #ffffff;
+
+    padding: 14px;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.checkout-btn:hover {
+    background: #b08d57;
+}
+
+
+/* =====================================================
+   EMPTY CART
+===================================================== */
+
+.empty-cart {
+    background: #ffffff;
+
+    text-align: center;
+
+    padding: 70px 30px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.empty-cart-icon {
+    font-size: 55px;
+
+    margin-bottom: 15px;
+}
+
+.empty-cart h3 {
+    color: #172b49;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 30px;
+
+    margin-bottom: 10px;
+}
+
+.empty-cart p {
+    color: #777777;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+.back-restaurant-btn {
+    display: inline-block;
+
+    text-decoration: none;
+
+    background: #b08d57;
+
+    color: #ffffff;
+
+    padding: 12px 25px;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.back-restaurant-btn:hover {
+    background: #172b49;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .restaurant-navbar {
+        padding: 0 30px;
+    }
+
+    .restaurant-nav-links {
+        gap: 15px;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .restaurant-hero-content h1 {
+        font-size: 50px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .restaurant-navbar {
+        height: auto;
+
+        flex-direction: column;
+
+        padding: 20px;
+
+        gap: 18px;
+    }
+
+    .restaurant-nav-links {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 12px 18px;
+    }
+
+    .restaurant-hero {
+        height: 350px;
+    }
+
+    .restaurant-hero-content h1 {
+        font-size: 42px;
+    }
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .restaurant-intro h2 {
+        font-size: 32px;
+    }
+
+    .food-menu {
+        padding: 50px 20px;
+    }
+}
+
+
+/* =====================================================
+   CART MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .cart-item {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .cart-item-image {
+        width: 100%;
+        height: 180px;
+
+        margin-right: 0;
+    }
+
+    .cart-item-details {
+        width: 100%;
+    }
+
+    .cart-item-total {
+        width: 100%;
+
+        text-align: left;
+
+        margin-left: 0;
+    }
+
+    .cart-container > h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* =====================================================
+   VERY SMALL MOBILE
+===================================================== */
+
+@media (max-width: 450px) {
+
+    .restaurant-logo h2 {
+        font-size: 24px;
+    }
+
+    .restaurant-nav-links a {
+        font-size: 12px;
+    }
+
+    .restaurant-hero-content h1 {
+        font-size: 35px;
+    }
+
+    .restaurant-hero-content > p:last-child {
+        font-size: 13px;
+
+        padding: 0 20px;
+    }
+
+    .food-details {
+        padding: 18px;
+    }
+
+    .food-action {
+        padding: 10px 18px 20px;
+    }
+
+    .add-food-btn {
+        width: 100%;
+    }
+
+    .food-action {
+        justify-content: stretch;
+    }
+
+    .quantity-box {
+        width: 100%;
+    }
+
+    .quantity-box form {
+        flex: 1;
+    }
+
+    .quantity-btn {
+        width: 100%;
+    }
+
+    .quantity-number {
+        width: 50px;
+    }
+}
+
+
+
+
+
+/* =====================================================
+   FLOATING CART BAR
+===================================================== */
+
+.floating-cart {
+    position: fixed;
+
+    left: calc(50% + 40px);
+    bottom: 20px;
+
+    transform: translateX(-50%);
+
+    width: min(740px, calc(100% - 480px));
+    min-width: 320px;
+
+    min-height: 75px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.20);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 12px 15px 12px 20px;
+
+    z-index: 9999;
+}
+@media (max-width: 900px) {
+    .floating-cart {
+        left: 50%;
+        width: calc(100% - 32px);
+        min-width: 0;
+        bottom: 82px;
+    }
+}
+
+
+/* ================= CART INFO ================= */
+
+.floating-cart-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+
+/* ================= CART ICON ================= */
+
+.floating-cart-icon {
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: #172b49;
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+
+/* ================= CART DETAILS ================= */
+
+.floating-cart-details {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.floating-cart-details strong {
+
+    font-family: 'Poppins', sans-serif;
+
+    color: #172b49;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+.floating-cart-details span {
+
+    font-family: 'Poppins', sans-serif;
+
+    color: #b08d57;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* ================= VIEW CART BUTTON ================= */
+
+.view-cart-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 150px;
+
+    padding: 14px 24px;
+
+    background: #172b49;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+
+.view-cart-btn:hover {
+
+    background: #b08d57;
+
+    color: #ffffff;
+}
+
+
+.view-cart-btn span {
+
+    font-size: 18px;
+
+    transition: 0.3s;
+}
+
+
+.view-cart-btn:hover span {
+
+    transform: translateX(4px);
+}
+
+
+/* =====================================================
+   MOBILE CART BAR
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .floating-cart {
+
+        width: calc(100% - 24px);
+
+        bottom: 12px;
+
+        min-height: 65px;
+
+        padding: 9px 10px 9px 14px;
+
+        border-radius: 10px;
+    }
+
+
+    .floating-cart-icon {
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 18px;
+    }
+
+
+    .floating-cart-info {
+
+        gap: 10px;
+    }
+
+
+    .floating-cart-details strong {
+
+        font-size: 14px;
+    }
+
+
+    .floating-cart-details span {
+
+        font-size: 12px;
+    }
+
+
+    .view-cart-btn {
+
+        min-width: 110px;
+
+        padding: 12px 14px;
+
+        font-size: 12px;
+    }
+}
+.food-card[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,117 @@
+
+/* =========================================================
+   DREAMSTAY HOME HERO IMAGE SLIDER
+   Added without changing the existing homepage sections.
+========================================================= */
+
+.dreamstay-home-main .hero {
+    background-image: none !important;
+    background-color: #172a46 !important;
+    overflow: hidden !important;
+}
+
+.dreamstay-home-main .hero-slider {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    overflow: hidden !important;
+}
+
+.dreamstay-home-main .hero-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    opacity: 0 !important;
+    transform: scale(1.03) !important;
+    transition: opacity 1s ease-in-out, transform 6s ease-in-out !important;
+    pointer-events: none !important;
+}
+
+.dreamstay-home-main .hero-slide.active {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+
+.dreamstay-home-main .hero-slider-overlay {
+    display: none !important;
+}
+
+/* Keep the original DreamStay hero overlay, without adding a second dark layer. */
+.dreamstay-home-main .hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(8,23,41,.72),
+        rgba(8,23,41,.30),
+        rgba(8,23,41,.16)
+    ) !important;
+}
+
+.dreamstay-home-main .hero-slider-controls {
+    position: absolute !important;
+    right: 32px !important;
+    bottom: 28px !important;
+    z-index: 7 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.dreamstay-home-main .hero-slider-arrow {
+    width: 38px !important;
+    height: 38px !important;
+    border: 1px solid rgba(255,255,255,.75) !important;
+    border-radius: 50% !important;
+    background: rgba(10,27,47,.55) !important;
+    color: #fff !important;
+    display: grid !important;
+    place-items: center !important;
+    cursor: pointer !important;
+    transition: .25s ease !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+}
+
+.dreamstay-home-main .hero-slider-arrow:hover {
+    background: #c99b46 !important;
+    border-color: #c99b46 !important;
+}
+
+.dreamstay-home-main .hero-slider-dots {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 0 4px !important;
+}
+
+.dreamstay-home-main .hero-slider-dot {
+    width: 8px !important;
+    height: 8px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,.65) !important;
+    cursor: pointer !important;
+    transition: .25s ease !important;
+}
+
+.dreamstay-home-main .hero-slider-dot.active {
+    width: 24px !important;
+    border-radius: 8px !important;
+    background: #d4a84f !important;
+}
+
+@media (max-width: 768px) {
+    .dreamstay-home-main .hero-slider-controls {
+        right: 18px !important;
+        bottom: 18px !important;
+    }
+
+    .dreamstay-home-main .hero-slider-arrow {
+        width: 34px !important;
+        height: 34px !important;
+    }
+}
