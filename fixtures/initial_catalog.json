@@ -1,0 +1,568 @@
+[
+{
+  "model": "booking.hotel",
+  "pk": 1,
+  "fields": {
+    "name": "DreamStay hotel",
+    "location": "bengaluru,Karnataka,india",
+    "description": "DreamStay Hotel offers a comfortable and relaxing stay with modern rooms, excellent facilities, delicious food, and friendly service. Our hotel is an ideal choice for families, couples, business travelers, and tourists looking for a memorable stay."
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 1,
+  "fields": {
+    "hotel": 1,
+    "room_number": "101",
+    "room_type": "Deluxe Room",
+    "price": "4999.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 2,
+  "fields": {
+    "hotel": 1,
+    "room_number": "102",
+    "room_type": "Executive Room",
+    "price": "5000.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 3,
+  "fields": {
+    "hotel": 1,
+    "room_number": "103",
+    "room_type": "Luxury Room",
+    "price": "8999.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 4,
+  "fields": {
+    "hotel": 1,
+    "room_number": "104",
+    "room_type": "Twin Room",
+    "price": "5999.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 5,
+  "fields": {
+    "hotel": 1,
+    "room_number": "105",
+    "room_type": "Suite Room",
+    "price": "7999.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 6,
+  "fields": {
+    "hotel": 1,
+    "room_number": "106",
+    "room_type": "Normal room",
+    "price": "2400.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 7,
+  "fields": {
+    "hotel": 1,
+    "room_number": "107",
+    "room_type": "Normal room",
+    "price": "2400.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 8,
+  "fields": {
+    "hotel": 1,
+    "room_number": "108",
+    "room_type": "Normal room",
+    "price": "2400.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 9,
+  "fields": {
+    "hotel": 1,
+    "room_number": "109",
+    "room_type": "Normal room",
+    "price": "2400.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 10,
+  "fields": {
+    "hotel": 1,
+    "room_number": "110",
+    "room_type": "Standard Room",
+    "price": "1400.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 11,
+  "fields": {
+    "hotel": 1,
+    "room_number": "111",
+    "room_type": "Standard Room",
+    "price": "1400.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 12,
+  "fields": {
+    "hotel": 1,
+    "room_number": "112",
+    "room_type": "Family Room",
+    "price": "3500.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 13,
+  "fields": {
+    "hotel": 1,
+    "room_number": "113",
+    "room_type": "Family Room",
+    "price": "3500.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 14,
+  "fields": {
+    "hotel": 1,
+    "room_number": "114",
+    "room_type": "Premium Room",
+    "price": "2500.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.room",
+  "pk": 15,
+  "fields": {
+    "hotel": 1,
+    "room_number": "115",
+    "room_type": "Premium Room",
+    "price": "3500.00",
+    "available": true
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 1,
+  "fields": {
+    "name": "Main Course"
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 2,
+  "fields": {
+    "name": "Starters"
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 3,
+  "fields": {
+    "name": "Fast Food"
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 4,
+  "fields": {
+    "name": "Desserts"
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 5,
+  "fields": {
+    "name": "Beverages"
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 6,
+  "fields": {
+    "name": "South indian"
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 7,
+  "fields": {
+    "name": "North Indian"
+  }
+},
+{
+  "model": "booking.foodcategory",
+  "pk": 8,
+  "fields": {
+    "name": "Chinese"
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Chicken Biryani",
+    "description": "Aromatic basmati rice cooked with tender chicken, flavourful spices, and fresh herbs.",
+    "price": "250.00",
+    "image": "food/chicken_biryani_LmNd8IB.png",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 2,
+  "fields": {
+    "category": 2,
+    "name": "Crispy Chicken",
+    "description": "Crispy and flavourful chicken pieces seasoned with aromatic herbs and spices.",
+    "price": "220.00",
+    "image": "food/crispy_chicken.png",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 3,
+  "fields": {
+    "category": 3,
+    "name": "Margherita Pizza",
+    "description": "Classic pizza topped with tomato sauce, mozzarella cheese, and fresh herbs.",
+    "price": "200.00",
+    "image": "food/Margherita_Pizza.png",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 4,
+  "fields": {
+    "category": 4,
+    "name": "Chocolate Cake",
+    "description": "Soft and moist chocolate cake served with a rich and delicious chocolate topping.",
+    "price": "150.00",
+    "image": "food/Chocolate_Cake.png",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 5,
+  "fields": {
+    "category": 5,
+    "name": "Fresh Lime Juice",
+    "description": "Refreshing fresh lime juice prepared with lime, chilled water, and a touch of sweetness.",
+    "price": "80.00",
+    "image": "food/fresh_lime_juice_cFTXtVE.png",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 6,
+  "fields": {
+    "category": 6,
+    "name": "Idli Sambar",
+    "description": "Soft steamed rice cakes served with hot sambar and coconut chutney.",
+    "price": "80.00",
+    "image": "food/idili_sambar.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 7,
+  "fields": {
+    "category": 6,
+    "name": "Medu Vada",
+    "description": "Crispy lentil doughnuts served with sambar and chutney.",
+    "price": "90.00",
+    "image": "food/medu_vada.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 8,
+  "fields": {
+    "category": 6,
+    "name": "Ven Pongal",
+    "description": "Comforting rice and lentil dish seasoned with pepper, cumin and cashews.",
+    "price": "100.00",
+    "image": "food/pongal.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 9,
+  "fields": {
+    "category": 6,
+    "name": "Lemon Rice",
+    "description": "Tangy rice tossed with lemon juice, peanuts and curry leaves.",
+    "price": "110.00",
+    "image": "food/LemonRice.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 10,
+  "fields": {
+    "category": 6,
+    "name": "Curd Rice",
+    "description": "Creamy yogurt rice tempered with mustard seeds and curry leaves.",
+    "price": "100.00",
+    "image": "food/Curd_Rice.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 11,
+  "fields": {
+    "category": 6,
+    "name": "Plain Uttapam",
+    "description": "Thick, soft rice-and-lentil pancake served with chutney.",
+    "price": "110.00",
+    "image": "food/Plain_uthappam.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 12,
+  "fields": {
+    "category": 6,
+    "name": "Appam with Vegetable Stew",
+    "description": "Soft-centred, lacy appams served with mild coconut vegetable stew.",
+    "price": "170.00",
+    "image": "food/appam.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 13,
+  "fields": {
+    "category": 7,
+    "name": "Butter Naan",
+    "description": "Soft naan bread brushed with butter.",
+    "price": "60.00",
+    "image": "food/butter_naan.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 14,
+  "fields": {
+    "category": 7,
+    "name": "Paneer Tikka Masala",
+    "description": "Grilled paneer cubes in a rich spiced tomato gravy.",
+    "price": "260.00",
+    "image": "food/panner_butter_masala.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 15,
+  "fields": {
+    "category": 7,
+    "name": "Dal Makhani",
+    "description": "Slow-cooked black lentils in a creamy buttery sauce.",
+    "price": "220.00",
+    "image": "food/dal.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 16,
+  "fields": {
+    "category": 7,
+    "name": "Chole Bhature",
+    "description": "Spiced chickpea curry served with fluffy fried bread.",
+    "price": "190.00",
+    "image": "food/Chole_Bhature.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 17,
+  "fields": {
+    "category": 7,
+    "name": "Vegetable Pulao",
+    "description": "Fragrant basmati rice cooked with vegetables and mild spices.",
+    "price": "180.00",
+    "image": "food/veg_rice.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 18,
+  "fields": {
+    "category": 7,
+    "name": "Aloo Paratha",
+    "description": "Whole-wheat flatbread stuffed with seasoned mashed potatoes.",
+    "price": "120.00",
+    "image": "food/aloo_parota.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 19,
+  "fields": {
+    "category": 7,
+    "name": "Malai Kofta",
+    "description": "Soft vegetable and paneer dumplings in creamy gravy.",
+    "price": "250.00",
+    "image": "food/Malai_Kofta.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 20,
+  "fields": {
+    "category": 7,
+    "name": "Jeera Rice",
+    "description": "Basmati rice flavoured with roasted cumin seeds.",
+    "price": "140.00",
+    "image": "food/jeera_rice.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 21,
+  "fields": {
+    "category": 8,
+    "name": "Veg Hakka Noodles",
+    "description": "Stir-fried noodles tossed with fresh vegetables and sauces.",
+    "price": "170.00",
+    "image": "food/noodels.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 22,
+  "fields": {
+    "category": 8,
+    "name": "Veg Manchurian",
+    "description": "Vegetable balls coated in a savoury Indo-Chinese sauce.",
+    "price": "190.00",
+    "image": "food/Veg_Manchurian.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 23,
+  "fields": {
+    "category": 2,
+    "name": "Vegetable Spring Rolls",
+    "description": "Crispy rolls filled with seasoned vegetables.",
+    "price": "160.00",
+    "image": "food/roll.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 24,
+  "fields": {
+    "category": 2,
+    "name": "Veg Momos",
+    "description": "Steamed dumplings filled with vegetables and served with spicy chutney.",
+    "price": "150.00",
+    "image": "food/momos.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 25,
+  "fields": {
+    "category": 2,
+    "name": "Chilli Paneer",
+    "description": "Paneer cubes tossed with capsicum, onions and chilli sauce.",
+    "price": "230.00",
+    "image": "food/panner_chilli.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 26,
+  "fields": {
+    "category": 8,
+    "name": "Veg Fried Rice",
+    "description": "Wok-tossed rice with vegetables and light seasoning.",
+    "price": "180.00",
+    "image": "food/Veg_Fried_Rice.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 27,
+  "fields": {
+    "category": 2,
+    "name": "Hot and Sour Soup",
+    "description": "Warm, tangy and spicy soup with finely chopped vegetables.",
+    "price": "120.00",
+    "image": "food/soup.jpg",
+    "available": true
+  }
+},
+{
+  "model": "booking.fooditem",
+  "pk": 28,
+  "fields": {
+    "category": 2,
+    "name": "Honey Chilli Potato",
+    "description": "Crispy potato strips tossed in a sweet and spicy sauce.",
+    "price": "190.00",
+    "image": "food/Honey_Chilli_Potato.jpg",
+    "available": true
+  }
+}
+]
