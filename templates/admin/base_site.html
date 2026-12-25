@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | DreamStay Administration{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/dreamstay_admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div class="ds-admin-brand">
+  <div class="ds-admin-mark">✦</div>
+  <div>
+    <div class="ds-admin-name">DREAMSTAY</div>
+    <div class="ds-admin-subtitle">HOTEL MANAGEMENT</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block userlinks %}
+  <a href="{% url 'admin:index' %}">Admin Home</a>
+  <a href="{% url 'go_to_website' %}">Go to Website</a>
+  {{ block.super }}
+{% endblock %}
