@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cancel Booking | DreamStay Hotel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cancel_booking.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="cancel-booking-section">
+
+    <div class="cancel-container">
+
+        <div class="cancel-icon">
+            ⚠️
+        </div>
+
+        <h1>Cancel Booking</h1>
+
+        <p class="warning-text">
+            Are you sure you want to cancel this booking?
+        </p>
+
+        <div class="booking-summary">
+
+            <div class="summary-row">
+                <span>Booking ID</span>
+                <strong>#{{ booking.id }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Guest Name</span>
+                <strong>
+                    {{ booking.first_name }} {{ booking.last_name }}
+                </strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Location</span>
+                <strong>{{ booking.location|default:"Not Provided" }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Room Type</span>
+                <strong>{{ booking.room_type }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Check-in</span>
+                <strong>
+                    {{ booking.check_in|date:"d M Y" }}
+                </strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Check-out</span>
+                <strong>
+                    {{ booking.check_out|date:"d M Y" }}
+                </strong>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>Total Amount</span>
+                <strong>
+                    ₹{{ booking.total_amount|floatformat:0 }}
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="cancel-message">
+            <p>
+                Once cancelled, this booking will be marked as
+                <strong>Cancelled</strong>.
+                {% if booking.payment_status == "paid" %}
+                    Since you already paid ₹{{ booking.total_amount|floatformat:0 }}, a <strong>refund request</strong> will be automatically created for admin review and you can track its status live.
+                {% else %}
+                    No refund is due because payment has not been completed.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="action-buttons">
+
+            <a
+                href="{% url 'my_bookings' %}"
+                class="keep-booking-btn"
+            >
+                Keep Booking
+            </a>
+
+            <form
+                method="POST"
+                action="{% url 'cancel_booking' booking.id %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="confirm-cancel-btn"
+                >
+                    Cancel Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

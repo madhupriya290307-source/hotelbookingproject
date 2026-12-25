@@ -1,0 +1,330 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="dream-register">
+
+    <!-- ================= LEFT IMAGE ================= -->
+
+    <div class="register-image">
+
+        <img src="{% static 'css/images/gallery1.jpg' %}"
+             alt="DreamStay Hotel">
+
+        <div class="register-overlay"></div>
+
+        <div class="register-image-content">
+
+            <div class="register-logo">
+
+                <i class="fa-solid fa-crown"></i>
+
+                <h2>DREAMSTAY</h2>
+
+                <span>LUXURY HOTEL</span>
+
+            </div>
+
+            <h1>Begin Your<br>DreamStay</h1>
+
+            <p>
+                Create your account and discover
+                comfort, luxury and unforgettable
+                hospitality.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= RIGHT FORM ================= -->
+
+    <div class="register-form-section">
+
+        <div class="register-form-box">
+
+            <span class="register-small-title">
+                JOIN DREAMSTAY
+            </span>
+
+            <h1>Create Account</h1>
+
+            <p class="register-description">
+                Register to manage your bookings and
+                enjoy a better stay.
+            </p>
+
+
+            <form method="POST" autocomplete="off" id="dsRegisterForm" data-fresh="{% if is_fresh_get %}1{% else %}0{% endif %}">
+
+                {% csrf_token %}
+
+
+                <!-- NAME -->
+
+                <div class="register-input">
+
+                    <label>Full Name</label>
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <input type="text"
+                               name="name"
+                               id="regName"
+                               value="{{ form_data.name|default:'' }}"
+                               placeholder="Enter your full name"
+                               autocomplete="off"
+                               autocapitalize="words"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- USERNAME -->
+
+                <div class="register-input">
+
+                    <label>Username</label>
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fa-solid fa-at"></i>
+
+                        <input type="text"
+                               name="username"
+                               id="regUsername"
+                               value="{{ form_data.username|default:'' }}"
+                               placeholder="Choose a unique username"
+                               minlength="3"
+                               autocomplete="off"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="register-input">
+
+                    <label>Email Address</label>
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input type="email"
+                               name="email"
+                               id="regEmail"
+                               value="{{ form_data.email|default:'' }}"
+                               placeholder="Enter your email"
+                               autocomplete="off"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="register-input">
+
+                    <label>Phone Number</label>
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input type="tel"
+                               name="phone"
+                               id="regPhone"
+                               value="{{ form_data.phone|default:'' }}"
+                               placeholder="Enter your phone number"
+                               autocomplete="off">
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="register-input">
+
+                    <label>Password</label>
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="registerPassword"
+                               name="password"
+                               value=""
+                               minlength="6"
+                               placeholder="Create a password (min. 6 characters)"
+                               autocomplete="new-password"
+                               required>
+
+                        <i class="fa-regular fa-eye register-eye"
+                           onclick="toggleRegisterPassword()"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="register-input">
+
+                    <label>Confirm Password</label>
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="confirmPassword"
+                               name="confirm_password"
+                               value=""
+                               placeholder="Confirm your password"
+                               autocomplete="new-password"
+                               required>
+
+                        <i class="fa-regular fa-eye confirm-eye"
+                           onclick="toggleConfirmPassword()"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TERMS -->
+
+                <label class="register-terms">
+
+                    <input type="checkbox"
+                           required>
+
+                    <span>
+                        I agree to the
+                        <a href="#">Terms & Conditions</a>
+                    </span>
+
+                </label>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button type="submit"
+                        class="register-button">
+
+                    CREATE ACCOUNT
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN -->
+
+            <div class="already-account">
+
+                <p>
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+function toggleRegisterPassword() {
+
+    const password =
+        document.getElementById("registerPassword");
+
+    const icon =
+        document.querySelector(".register-eye");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        password.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+}
+
+
+function toggleConfirmPassword() {
+
+    const password =
+        document.getElementById("confirmPassword");
+
+    const icon =
+        document.querySelector(".confirm-eye");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        password.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+}
+
+/* Guarantee all fields open blank on fresh registration (guards against browser autofill) */
+(function () {
+    const form = document.getElementById("dsRegisterForm");
+    if (!form || form.dataset.fresh !== "1") return;
+    function clearFields() {
+        ["regName", "regUsername", "regEmail", "regPhone", "registerPassword", "confirmPassword"].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el && !el.dataset.userTyped) el.value = "";
+        });
+    }
+    form.querySelectorAll("input").forEach(function (el) {
+        el.addEventListener("input", function () { el.dataset.userTyped = "1"; });
+    });
+    clearFields();
+    window.addEventListener("pageshow", clearFields);
+    setTimeout(clearFields, 150);
+})();
+
+</script>
+
+{% endblock %}

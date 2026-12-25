@@ -1,0 +1,474 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | DreamStay Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+    <style>
+      .demo-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 18px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        background: #eef4fb;
+        border: 1px solid #c6daef;
+        color: #1d446b;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .demo-banner i {
+        color: #2c6296;
+        font-size: 18px;
+        margin-top: 2px;
+      }
+      .demo-panel {
+        display: none;
+        margin-top: 8px;
+        padding: 22px;
+        border: 1px solid #e5e1d9;
+        border-radius: 8px;
+        background: #faf9f6;
+        font-family: Arial, sans-serif;
+      }
+      .demo-panel.active {
+        display: block;
+      }
+      .demo-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: #172b4d;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .demo-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #172b4d;
+        color: #f0d08d;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+      }
+      .demo-panel p {
+        color: #536174;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+      .demo-detail-box {
+        background: #fff;
+        border: 1px dashed #c9a45c;
+        border-radius: 6px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        font-size: 13px;
+        color: #263746;
+      }
+      .demo-detail-box strong {
+        color: #172b4d;
+      }
+      .demo-outcome-row {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 10px;
+        padding: 12px 14px;
+        background: #fff;
+        border: 1px solid #e2e6ec;
+        border-radius: 6px;
+        font-size: 12px;
+        color: #3a4a5e;
+      }
+      .demo-outcome-row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pay-now-btn {
+        border: 0;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      .pay-now-btn:disabled {
+        opacity: 0.65;
+        cursor: wait;
+        transform: none;
+      }
+      .pay-hotel-btn {
+        background: #172b4d !important;
+      }
+      .pay-hotel-btn:hover {
+        background: #0d1f38 !important;
+      }
+      .method {
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      .payment-messages {
+        max-width: 1200px;
+        margin: 20px auto 0;
+        width: 90%;
+      }
+      .payment-msg {
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        background: #fdecec;
+        border: 1px solid #f5c2c7;
+        color: #a52c2c;
+      }
+      .payment-msg.info, .payment-msg.success {
+        background: #e8f1ff;
+        border-color: #bfd6f6;
+        color: #1f4f94;
+      }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="payment-header">
+    <div class="payment-logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-building"></i>
+        </div>
+        <div>
+            <h2>DreamStay</h2>
+            <span>HOTEL &amp; RESORT</span>
+        </div>
+    </div>
+
+    <div style="display:flex;gap:18px;align-items:center;">
+        <a href="{% url 'dashboard' %}" class="back-home">
+            <i class="fa-solid fa-gauge"></i>
+            Dashboard
+        </a>
+        <a href="{% url 'my_bookings' %}" class="back-home">
+            <i class="fa-solid fa-arrow-left"></i>
+            My Bookings
+        </a>
+    </div>
+</header>
+
+{% if messages %}
+<div class="payment-messages">
+    {% for message in messages %}
+    <div class="payment-msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- PAYMENT PAGE -->
+<main class="payment-container">
+
+    <div class="page-heading">
+        <p>DEMO CHECKOUT · BOOKING #{{ booking.id }}</p>
+        <h1>Complete Your Payment</h1>
+        <span>Choose one of our three simple payment options below.</span>
+    </div>
+
+    <div class="payment-layout">
+
+        <!-- LEFT SIDE - PAYMENT OPTIONS -->
+        <section class="payment-card">
+
+            <div class="card-heading">
+                <div class="number-box">01</div>
+                <div>
+                    <h2>Select Payment Method</h2>
+                    <p>Exactly 3 options: UPI, Card, or Pay at Hotel</p>
+                </div>
+            </div>
+
+            <div class="demo-banner" role="note">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong>DEMO PAYMENT MODE (College Project)</strong><br>
+                    All online payments are <strong>simulated</strong>. No real payment gateway is connected, no money is charged, and no real card or bank details are collected or stored.
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'payment_for_booking' booking.id %}" id="bookingPaymentForm">
+                {% csrf_token %}
+
+                <!-- EXACTLY THREE PAYMENT OPTIONS -->
+                <div class="payment-methods" role="radiogroup" aria-label="Payment Methods">
+                    <label class="method active" data-method="upi">
+                        <input type="radio" name="payment_method" value="upi" checked>
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>UPI</span>
+                    </label>
+
+                    <label class="method" data-method="card">
+                        <input type="radio" name="payment_method" value="card">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Card</span>
+                    </label>
+
+                    <label class="method" data-method="hotel">
+                        <input type="radio" name="payment_method" value="hotel">
+                        <i class="fa-solid fa-hotel"></i>
+                        <span>Pay at Hotel</span>
+                    </label>
+                </div>
+
+                <!-- OPTION 1: DEMO UPI -->
+                <div class="demo-panel active" id="panel-upi">
+                    <div class="demo-panel-title">
+                        <i class="fa-solid fa-mobile-screen-button" style="color:#b28a47;"></i>
+                        Demo UPI Payment
+                        <span class="demo-badge">DEMO</span>
+                    </div>
+                    <p>
+                        Simulated UPI checkout for Booking <strong>#{{ booking.id }}</strong>.
+                        Do not enter your real UPI PIN or send real money.
+                    </p>
+                    <div class="demo-detail-box">
+                        <div><strong>Demo Merchant UPI ID:</strong> dreamstay.demo@upi</div>
+                        <div><strong>Payable Amount:</strong> ₹{{ total_amount|floatformat:2 }}</div>
+                    </div>
+                    <div class="demo-outcome-row">
+                        <span><strong>Simulate result:</strong></span>
+                        <label>
+                            <input type="radio" name="demo_outcome_upi" value="success" checked>
+                            Payment Success
+                        </label>
+                        <label>
+                            <input type="radio" name="demo_outcome_upi" value="fail">
+                            Payment Failure
+                        </label>
+                    </div>
+                </div>
+
+                <!-- OPTION 2: DEMO CARD -->
+                <div class="demo-panel" id="panel-card">
+                    <div class="demo-panel-title">
+                        <i class="fa-solid fa-credit-card" style="color:#b28a47;"></i>
+                        Demo Card Payment
+                        <span class="demo-badge">DEMO</span>
+                    </div>
+                    <p>
+                        Simple simulated card payment for Booking <strong>#{{ booking.id }}</strong>.
+                        We intentionally do <strong>not</strong> ask for or store any real card numbers, expiry dates, or CVVs.
+                    </p>
+                    <div class="demo-detail-box">
+                        <div><strong>Demo Card Used:</strong> **** **** **** 4242 (Simulated)</div>
+                        <div><strong>Payable Amount:</strong> ₹{{ total_amount|floatformat:2 }}</div>
+                    </div>
+                    <div class="demo-outcome-row">
+                        <span><strong>Simulate result:</strong></span>
+                        <label>
+                            <input type="radio" name="demo_outcome_card" value="success" checked>
+                            Payment Success
+                        </label>
+                        <label>
+                            <input type="radio" name="demo_outcome_card" value="fail">
+                            Payment Failure
+                        </label>
+                    </div>
+                </div>
+
+                <!-- OPTION 3: PAY AT HOTEL -->
+                <div class="demo-panel" id="panel-hotel">
+                    <div class="demo-panel-title">
+                        <i class="fa-solid fa-hotel" style="color:#172b4d;"></i>
+                        Pay at Hotel Reception
+                    </div>
+                    <p>
+                        No online payment is required right now. When you click <strong>Pay at Hotel</strong> below,
+                        your booking will be saved with payment status <strong>Pending / Pay at Hotel</strong>.
+                    </p>
+                    <div class="demo-detail-box">
+                        <div><strong>Amount Due at Check-in:</strong> ₹{{ total_amount|floatformat:2 }}</div>
+                        <div><strong>Payment Status After Submitting:</strong> Pending / Pay at Hotel</div>
+                        <small style="color:#68758a;">Payment will remain Pending until the hotel actually receives payment at reception.</small>
+                    </div>
+                </div>
+
+                <input type="hidden" name="demo_outcome" id="demoOutcomeField" value="success">
+
+                <!-- SECURITY NOTICE -->
+                <div class="secure-message">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>Duplicate Payment Protection Enabled</strong>
+                        <p>Each booking is protected against duplicate payment submissions. Once paid, the payment button cannot be re-submitted.</p>
+                    </div>
+                </div>
+
+                <!-- ACTION BUTTON FOR UPI / CARD -->
+                <button type="submit" class="pay-now-btn" id="payNowBtn">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>PAY NOW (DEMO) — ₹{{ total_amount|floatformat:2 }}</span>
+                </button>
+
+                <!-- ACTION BUTTON FOR PAY AT HOTEL -->
+                <button type="submit" class="pay-now-btn pay-hotel-btn" id="payAtHotelBtn" style="display:none;">
+                    <i class="fa-solid fa-hotel"></i>
+                    <span>PAY AT HOTEL</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- RIGHT SIDE - BOOKING SUMMARY -->
+        <aside class="summary-card">
+            <div class="summary-heading">
+                <i class="fa-solid fa-receipt"></i>
+                <h2>Booking Summary</h2>
+            </div>
+
+            <div class="summary-room">
+                <div class="room-placeholder">
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+                <div>
+                    <h3>Booking #{{ booking.id }}</h3>
+                    <p><strong>{{ booking.room_type }}</strong></p>
+                </div>
+            </div>
+
+            <div class="summary-line">
+                <span><i class="fa-regular fa-calendar"></i> Check-in</span>
+                <strong>{{ booking.check_in|date:"d M Y" }}</strong>
+            </div>
+            <div class="summary-line">
+                <span><i class="fa-regular fa-calendar"></i> Check-out</span>
+                <strong>{{ booking.check_out|date:"d M Y" }}</strong>
+            </div>
+            <div class="summary-line">
+                <span><i class="fa-solid fa-user-group"></i> Guests</span>
+                <strong>{{ booking.guests }} Guest{{ booking.guests|pluralize }}</strong>
+            </div>
+            <div class="summary-line">
+                <span><i class="fa-solid fa-bed"></i> Rooms</span>
+                <strong>{{ booking.rooms }} Room{{ booking.rooms|pluralize }}</strong>
+            </div>
+
+            <div class="price-section">
+                <div>
+                    <span>Room Charges</span>
+                    <strong>₹{{ room_charges|floatformat:2 }}</strong>
+                </div>
+                <div>
+                    <span>Taxes &amp; Fees (10%)</span>
+                    <strong>₹{{ tax|floatformat:2 }}</strong>
+                </div>
+            </div>
+
+            <div class="total-price">
+                <span>Total Amount</span>
+                <strong>₹{{ total_amount|floatformat:2 }}</strong>
+            </div>
+
+            <div class="confirmation-note">
+                <i class="fa-solid fa-circle-check"></i>
+                <p>
+                    Your booking will remain <strong>Pending</strong> until the hotel admin confirms it and assigns an available room number.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="payment-footer">
+    <p>© 2026 DreamStay Hotel &amp; Resort</p>
+    <span><i class="fa-solid fa-lock"></i> Simulated DEMO Checkout</span>
+</footer>
+
+<script>
+(function () {
+    const methods = document.querySelectorAll('.payment-methods .method');
+    const panels = {
+        upi: document.getElementById('panel-upi'),
+        card: document.getElementById('panel-card'),
+        hotel: document.getElementById('panel-hotel')
+    };
+    const payNowBtn = document.getElementById('payNowBtn');
+    const payAtHotelBtn = document.getElementById('payAtHotelBtn');
+    const outcomeField = document.getElementById('demoOutcomeField');
+    const form = document.getElementById('bookingPaymentForm');
+    let submitted = false;
+
+    function getSelectedMethod() {
+        const checked = document.querySelector('input[name="payment_method"]:checked');
+        return checked ? checked.value : 'upi';
+    }
+
+    function updateUI(method) {
+        methods.forEach(function (label) {
+            label.classList.toggle('active', label.dataset.method === method);
+        });
+        Object.keys(panels).forEach(function (key) {
+            panels[key].classList.toggle('active', key === method);
+        });
+        if (method === 'hotel') {
+            payNowBtn.style.display = 'none';
+            payAtHotelBtn.style.display = 'flex';
+        } else {
+            payNowBtn.style.display = 'flex';
+            payAtHotelBtn.style.display = 'none';
+        }
+    }
+
+    methods.forEach(function (label) {
+        label.addEventListener('click', function () {
+            const radio = label.querySelector('input[type="radio"]');
+            if (radio) {
+                radio.checked = true;
+                updateUI(radio.value);
+            }
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        if (submitted) {
+            e.preventDefault();
+            return false;
+        }
+        const method = getSelectedMethod();
+        if (method === 'upi') {
+            const sel = document.querySelector('input[name="demo_outcome_upi"]:checked');
+            outcomeField.value = sel ? sel.value : 'success';
+        } else if (method === 'card') {
+            const sel = document.querySelector('input[name="demo_outcome_card"]:checked');
+            outcomeField.value = sel ? sel.value : 'success';
+        } else {
+            outcomeField.value = 'success';
+        }
+        submitted = true;
+        payNowBtn.disabled = true;
+        payAtHotelBtn.disabled = true;
+        if (method === 'hotel') {
+            payAtHotelBtn.querySelector('span').textContent = 'SAVING PAY AT HOTEL...';
+        } else {
+            payNowBtn.querySelector('span').textContent = 'PROCESSING DEMO PAYMENT...';
+        }
+    });
+
+    updateUI(getSelectedMethod());
+})();
+</script>
+
+{% include 'includes/ai_assistant.html' %}
+</body>
+</html>

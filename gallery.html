@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    
+
+<!-- ================= GALLERY PAGE ================= -->
+
+<section class="dream-gallery">
+
+    <!-- Heading -->
+    <div class="gallery-heading">
+
+        <span class="gallery-small-title">
+            EXPLORE DREAMSTAY
+        </span>
+
+        <h1>Our Gallery</h1>
+
+        <div class="gallery-line"></div>
+
+        <p>
+            Discover the beauty, comfort and elegance of DreamStay.
+            Take a visual journey through our rooms, dining spaces,
+            swimming pool and luxurious facilities.
+        </p>
+
+    </div>
+
+
+    <!-- Filter Buttons -->
+
+    <div class="gallery-filter">
+
+        <button class="gallery-btn active" onclick="filterGallery('all')">
+            All
+        </button>
+
+        <button class="gallery-btn" onclick="filterGallery('rooms')">
+            Rooms
+        </button>
+
+        <button class="gallery-btn" onclick="filterGallery('dining')">
+            Dining
+        </button>
+
+        <button class="gallery-btn" onclick="filterGallery('pool')">
+            Swimming Pool
+        </button>
+
+        <button class="gallery-btn" onclick="filterGallery('spa')">
+            Spa & Wellness
+        </button>
+
+        <button class="gallery-btn" onclick="filterGallery('hotel')">
+            Hotel
+        </button>
+
+    </div>
+
+
+    <!-- Gallery Grid -->
+
+    <div class="gallery-grid">
+
+
+        <!-- 1 -->
+
+        <div class="gallery-item rooms">
+
+            <img src="{% static 'css/images/gallery1.jpg' %}"
+                 alt="Luxury Hotel Room">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>ROOMS</span>
+                    <h3>Luxury Room</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2 -->
+
+        <div class="gallery-item rooms">
+
+            <img src="{% static 'css/images/gallery2.jpg' %}"
+                 alt="Deluxe Hotel Room">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>ROOMS</span>
+                    <h3>Deluxe Room</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3 -->
+
+        <div class="gallery-item pool">
+
+            <img src="{% static 'css/images/pool.jpg' %}"
+                 alt="Swimming Pool">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>FACILITIES</span>
+                    <h3>Swimming Pool</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 4 -->
+
+        <div class="gallery-item dining">
+
+            <img src="{% static 'css/images/restaurant.jpg' %}"
+                 alt="Hotel Restaurant">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>DINING</span>
+                    <h3>Restaurant</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 5 -->
+
+        <div class="gallery-item hotel">
+
+            <img src="{% static 'css/images/lobby.jpg' %}"
+                 alt="Hotel Lobby">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>HOTEL</span>
+                    <h3>Grand Lobby</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 6 -->
+
+        <div class="gallery-item spa">
+
+            <img src="{% static 'css/images/spa.jpg' %}"
+                 alt="Hotel Spa">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>WELLNESS</span>
+                    <h3>Spa & Wellness</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 7 -->
+
+        <div class="gallery-item hotel">
+
+            <img src="{% static 'css/images/exterior.jpg' %}"
+                 alt="Hotel Exterior">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>HOTEL</span>
+                    <h3>Hotel Exterior</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 8 -->
+
+        <div class="gallery-item dining">
+
+            <img src="{% static 'css/images/dining.jpg' %}"
+                 alt="Hotel Dining">
+
+            <div class="gallery-overlay">
+
+                <div>
+                    <span>DINING</span>
+                    <h3>Fine Dining</h3>
+                </div>
+
+                <button onclick="openGallery(this)">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= IMAGE POPUP ================= -->
+
+<div class="gallery-popup" id="galleryPopup">
+
+    <span class="gallery-close" onclick="closeGallery()">
+        &times;
+    </span>
+
+    <img id="popupImage" src="" alt="Gallery Image">
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function filterGallery(category) {
+
+    let items = document.querySelectorAll(".gallery-item");
+    let buttons = document.querySelectorAll(".gallery-btn");
+
+    buttons.forEach(button => {
+        button.classList.remove("active");
+    });
+
+    event.target.classList.add("active");
+
+    items.forEach(item => {
+
+        if (category === "all") {
+
+            item.style.display = "block";
+
+        } else {
+
+            if (item.classList.contains(category)) {
+
+                item.style.display = "block";
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+        }
+
+    });
+
+}
+
+
+function openGallery(button) {
+
+    let image = button.closest(".gallery-item").querySelector("img");
+
+    document.getElementById("popupImage").src = image.src;
+
+    document.getElementById("galleryPopup").classList.add("show");
+
+}
+
+
+function closeGallery() {
+
+    document.getElementById("galleryPopup").classList.remove("show");
+
+}
+
+
+
+</script>
+
+</body>
+</html>
+{% endblock %}

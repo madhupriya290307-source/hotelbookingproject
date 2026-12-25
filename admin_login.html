@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="dream-login">
+
+    <!-- Left Side -->
+    <div class="login-image">
+        <img src="{% static 'css/images/exterior.jpg' %}" alt="DreamStay Hotel Admin Portal">
+        <div class="login-image-content">
+            <div class="login-logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>DREAMSTAY</h2>
+                <span>ADMINISTRATION PORTAL</span>
+            </div>
+            <h1>Hotel Management</h1>
+            <p>
+                Authorized access only. Manage reservations, assign rooms,
+                oversee restaurant orders, process refunds, and monitor hotel operations.
+            </p>
+        </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="login-form-section">
+        <div class="login-form-box">
+
+            <div style="display:flex;gap:8px;margin-bottom:22px;background:#efeae0;padding:5px;border-radius:10px;">
+                <a href="{% url 'login' %}" style="flex:1;text-align:center;padding:10px 12px;border-radius:8px;background:transparent;color:#172b49;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:.5px;">
+                    <i class="fa-solid fa-user" style="margin-right:5px;color:#b58a42;"></i> Customer Login
+                </a>
+                <a href="{% url 'admin_login' %}" style="flex:1;text-align:center;padding:10px 12px;border-radius:8px;background:#172b49;color:#fff;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:.5px;">
+                    <i class="fa-solid fa-shield-halved" style="margin-right:5px;color:#d3a23c;"></i> Admin Login
+                </a>
+            </div>
+
+            <span class="login-small-title">
+                RESTRICTED ACCESS
+            </span>
+
+            <h1>Admin Login</h1>
+
+            <p class="login-description">
+                Sign in with your authorized administrator credentials
+            </p>
+
+            {% if admin_already_logged_in %}
+            <div style="margin-bottom:16px;padding:10px 14px;border-radius:8px;background:#e8f7ee;border:1px solid #b7e4c7;color:#1b6b3a;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <span>Admin active: <strong>{{ current_admin_user.first_name|default:current_admin_user.username }}</strong></span>
+                <a href="{% url 'admin_dashboard' %}" style="color:#102b49;font-weight:700;text-decoration:underline;">Admin Dashboard →</a>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'admin_login' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next|default:'' }}">
+
+                <div class="login-input">
+                    <label for="adminUsername">Admin Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <input type="text"
+                               id="adminUsername"
+                               name="username"
+                               value="{{ username|default:'' }}"
+                               placeholder="Enter administrator username"
+                               autocomplete="username"
+                               required>
+                    </div>
+                </div>
+
+                <div class="login-input">
+                    <label for="adminPassword">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password"
+                               id="adminPassword"
+                               name="password"
+                               placeholder="Enter administrator password"
+                               autocomplete="current-password"
+                               required>
+                        <i class="fa-regular fa-eye password-eye"
+                           onclick="toggleAdminPassword()"></i>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        <span>Keep me signed in</span>
+                    </label>
+                    <span style="color:#6c7a89;font-size:11px;">Staff only</span>
+                </div>
+
+                <button type="submit" class="login-button" style="background:#102b49;">
+                    ADMIN SIGN IN
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="register-link">
+                <p>
+                    Are you a hotel guest?
+                    <a href="{% url 'login' %}">Go to Customer Login</a>
+                </p>
+                <p style="margin-top:8px;font-size:12px;color:#808b96;">
+                    <i class="fa-solid fa-lock" style="color:#c7952d;margin-right:4px;"></i>
+                    Protected by role-based authentication
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<script>
+function toggleAdminPassword() {
+    const password = document.getElementById("adminPassword");
+    const icon = document.querySelector(".password-eye");
+    if (password.type === "password") {
+        password.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        password.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+{% endblock %}

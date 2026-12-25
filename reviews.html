@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+
+<section class="reviews-page">
+
+    <div class="reviews-header">
+        <span class="small-title">GUEST EXPERIENCE</span>
+        <h1>Guest Reviews</h1>
+        <p>
+            See what our guests say about their stay at DreamStay Hotel.
+        </p>
+    </div>
+
+
+    <!-- ADD REVIEW -->
+
+    {% if user.is_authenticated %}
+
+    <div class="review-form-card">
+
+        <h2>Share Your Experience</h2>
+
+        <p class="form-subtitle">
+            We would love to hear about your stay with us.
+        </p>
+
+        <form method="POST" action="{% url 'add_review' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>Your Rating</label>
+
+                <div class="rating-options">
+
+                    <input type="radio" name="rating" value="5" id="star5">
+                    <label for="star5">★</label>
+
+                    <input type="radio" name="rating" value="4" id="star4">
+                    <label for="star4">★</label>
+
+                    <input type="radio" name="rating" value="3" id="star3">
+                    <label for="star3">★</label>
+
+                    <input type="radio" name="rating" value="2" id="star2">
+                    <label for="star2">★</label>
+
+                    <input type="radio" name="rating" value="1" id="star1">
+                    <label for="star1">★</label>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="review">
+                    Your Review
+                </label>
+
+                <textarea
+                    name="review"
+                    id="review"
+                    rows="5"
+                    placeholder="Tell us about your experience..."
+                    required></textarea>
+
+            </div>
+
+
+            <button type="submit" class="submit-review-btn">
+                SUBMIT REVIEW
+                <span>→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="login-review-box">
+
+        <h2>Want to share your experience?</h2>
+
+        <p>
+            Please login to submit your review.
+        </p>
+
+        <a href="{% url 'login' %}" class="login-review-btn">
+            LOGIN
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- EXISTING REVIEWS -->
+
+    <div class="reviews-section">
+
+        <div class="section-heading">
+
+            <span class="small-title">
+                WHAT OUR GUESTS SAY
+            </span>
+
+            <h2>Guest Experiences</h2>
+
+        </div>
+
+
+        {% if reviews %}
+
+        <div class="reviews-grid">
+
+            {% for review in reviews %}
+
+            <div class="review-card">
+
+                <div class="review-top">
+
+                    <div class="guest-info">
+
+                        <div class="guest-avatar">
+                            {{ review.user.username|first|upper }}
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                {{ review.user.first_name|default:review.user.username }}
+                            </h3>
+
+                            <span class="review-date">
+                                {{ review.created_at|date:"d M Y" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="review-stars">
+
+                        {% for i in "12345" %}
+
+                            {% if forloop.counter <= review.rating %}
+                                <span class="filled-star">★</span>
+                            {% else %}
+                                <span class="empty-star">★</span>
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="review-text">
+
+                    <p>
+                        "{{ review.review }}"
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="no-reviews">
+
+            <div class="no-review-icon">
+                ★
+            </div>
+
+            <h3>No Reviews Yet</h3>
+
+            <p>
+                Be the first guest to share your experience!
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

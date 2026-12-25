@@ -1,0 +1,209 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Food Payment | DreamStay Hotel</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet"
+          href="{% static 'css/food_payment.css' %}">
+
+</head>
+
+<body>
+
+<div class="payment-page">
+
+    <div class="payment-header">
+
+        <a href="{% url 'my_orders' %}"
+           class="back-link">
+
+            ← Back to My Orders
+
+        </a>
+
+        <h1>Food Order Payment</h1>
+
+        <p>
+            Complete your payment for Order #{{ order.id }} · Delivery to Room {{ order.room_number }}
+        </p>
+
+    </div>
+
+
+    <div class="payment-container">
+
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="order-summary">
+
+            <h2>Order Summary</h2>
+
+
+            {% for item in order_items %}
+
+            <div class="food-item">
+
+                <div>
+
+                    <h3>
+                        {{ item.food.name }}
+                    </h3>
+
+                    <p>
+                        ₹{{ item.price|floatformat:2 }}
+                        × {{ item.quantity }}
+                    </p>
+
+                </div>
+
+                <strong>
+                    ₹{{ item.subtotal|floatformat:2 }}
+                </strong>
+
+            </div>
+
+            {% empty %}
+
+            <p class="empty-cart">
+                No items found.
+            </p>
+
+            {% endfor %}
+
+
+            <div class="total-row">
+
+                <span>
+                    Total Amount
+                </span>
+
+                <strong>
+                    ₹{{ total_amount|floatformat:2 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT -->
+
+        <div class="payment-card">
+
+            <h2>Payment Method <span style="font-size:11px;background:#172b4d;color:#f0d08d;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;">DEMO</span></h2>
+            <p style="font-size:12px;color:#68758a;margin-bottom:14px;">Simulated college demo payment — no real card details or bank money used.</p>
+
+            <form method="POST" id="foodPaymentForm">
+
+                {% csrf_token %}
+
+
+                <div class="payment-option">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="UPI"
+                            required
+                        >
+
+                        <span>
+                            UPI
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="payment-option">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="Card"
+                        >
+
+                        <span>
+                            Credit / Debit Card
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="payment-option">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="Cash"
+                        >
+
+                        <span>
+                            Pay at Hotel
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="foodPayBtn"
+                    class="pay-button">
+
+                    Pay ₹{{ total_amount|floatformat:2 }}
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+    const form = document.getElementById("foodPaymentForm");
+    const btn = document.getElementById("foodPayBtn");
+    if (!form || !btn) return;
+    let submitted = false;
+    form.addEventListener("submit", function (e) {
+        if (submitted) {
+            e.preventDefault();
+            return false;
+        }
+        submitted = true;
+        btn.disabled = true;
+        btn.textContent = "Processing...";
+    });
+})();
+</script>
+
+{% include 'includes/ai_assistant.html' %}
+</body>
+
+</html>

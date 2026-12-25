@@ -1,0 +1,288 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Order Details</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/order_details.css' %}">
+    <style>
+        .status-confirmed { background: #e7f1ff; color: #1b5e9b; }
+        .status-out-for-delivery { background: #eef0ff; color: #3949ab; }
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .progress-step {
+            text-align: center;
+            padding: 10px 6px;
+            border-radius: 8px;
+            background: #f1f2f4;
+            color: #6b7280;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .progress-step.done {
+            background: #172b4d;
+            color: #fff;
+        }
+        .progress-step.current {
+            background: #c49a52;
+            color: #fff;
+        }
+        @media (max-width: 600px) {
+            .progress-track { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Header -->
+    <div class="page-header">
+        <a href="{% url 'my_orders' %}" class="back-link">
+            ← Back to My Orders
+        </a>
+
+        <h1>Food Order Details</h1>
+        <p>Order #{{ order.id }}</p>
+    </div>
+
+
+    <!-- Order Information -->
+    <div class="details-card">
+
+        <div class="section-title">
+            <h2>Order Information</h2>
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <span class="label">Order Number</span>
+                <span class="value">#{{ order.id }}</span>
+            </div>
+
+            <div class="info-box">
+                <span class="label">Order Date</span>
+                <span class="value">
+                    {{ order.order_date|date:"d M Y, h:i A" }}
+                </span>
+            </div>
+
+            <div class="info-box">
+                <span class="label">Delivery Room Number</span>
+                <span class="value" style="color:#8c6200;">
+                    Room {{ order.room_number|default:"Not Provided" }}
+                    {% if order.booking %} ({{ order.booking.room_type }}){% endif %}
+                </span>
+            </div>
+
+            <div class="info-box">
+                <span class="label">Payment Status</span>
+                <span class="value" id="payment-status-value">
+                    {{ order.payment_status }} ({{ order.payment_method }})
+                </span>
+            </div>
+
+            {% if order.booking %}
+            <div class="info-box">
+                <span class="label">Linked Booking</span>
+                <span class="value">
+                    Booking #{{ order.booking.id }}
+                </span>
+            </div>
+            {% endif %}
+
+            {% if order.instructions %}
+            <div class="info-box">
+                <span class="label">Special Instructions</span>
+                <span class="value">{{ order.instructions }}</span>
+            </div>
+            {% endif %}
+
+            <div class="info-box">
+                <span class="label">Contact Number</span>
+                <span class="value">
+                    {{ order.phone|default:"Not Provided" }}
+                </span>
+            </div>
+
+            <div class="info-box">
+                <span class="label">Order Status</span>
+
+               <span id="order-status-badge"
+                    class="status status-{{ order.status|lower }}">
+                  {{ order.status }}
+               </span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Ordered Food -->
+    <div class="details-card">
+
+        <div class="section-title">
+            <h2>Ordered Food</h2>
+        </div>
+
+        <div class="food-table">
+
+            <div class="table-header">
+                <span>Food Item</span>
+                <span>Quantity</span>
+                <span>Price</span>
+                <span>Total</span>
+            </div>
+
+
+            {% for item in order.items.all %}
+
+            <div class="food-row">
+
+                <span class="food-name">
+                    {{ item.food.name }}
+                </span>
+
+                <span>
+                    {{ item.quantity }}
+                </span>
+
+                <span>
+                    ₹{{ item.price }}
+                </span>
+
+                <span>
+                    ₹{{ item.subtotal|floatformat:2 }}
+                </span>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-message">
+                No food items found for this order.
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Grand Total -->
+        <div class="grand-total">
+
+            <span>Total Amount</span>
+
+            <strong>
+                ₹{{ order.total_amount|floatformat:2 }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- Order Status -->
+    <div class="status-card">
+
+        <h2>Delivery Status Tracker</h2>
+
+        <p id="order-status-message">{{ status_description }}</p>
+
+        <div class="progress-track" id="status-tracker">
+            <div class="progress-step" data-step="Pending">Pending</div>
+            <div class="progress-step" data-step="Confirmed">Confirmed</div>
+            <div class="progress-step" data-step="Preparing">Preparing</div>
+            <div class="progress-step" data-step="Out for Delivery">Out for Delivery</div>
+            <div class="progress-step" data-step="Delivered">Delivered</div>
+        </div>
+
+    </div>
+
+
+    <!-- Bottom Button -->
+    <div class="bottom-actions">
+
+        <a href="{% url 'my_orders' %}" class="back-orders-btn">
+            ← Back to My Orders
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const statusUrl = "{% url 'food_order_status' order.id %}";
+    const badge = document.getElementById("order-status-badge");
+    const messageEl = document.getElementById("order-status-message");
+    const paymentEl = document.getElementById("payment-status-value");
+    const steps = ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered"];
+
+    function updateTracker(status) {
+        const normalized = status === "Ready" ? "Out for Delivery" : status;
+        const idx = steps.indexOf(normalized);
+        document.querySelectorAll("#status-tracker .progress-step").forEach(function (el) {
+            const stepIdx = steps.indexOf(el.dataset.step);
+            el.classList.remove("done", "current");
+            if (idx >= 0) {
+                if (stepIdx < idx) el.classList.add("done");
+                else if (stepIdx === idx) el.classList.add("current");
+            }
+        });
+    }
+
+    updateTracker("{{ order.status }}");
+
+    if (!badge) return;
+
+    async function checkOrderStatus() {
+        try {
+            const response = await fetch(statusUrl, {
+                method: "GET",
+                cache: "no-store",
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) return;
+
+            const data = await response.json();
+
+            if (data.status) {
+                badge.textContent = data.status;
+                badge.className =
+                    "status status-" +
+                    data.status.toLowerCase().replace(/\s+/g, "-");
+                updateTracker(data.status);
+            }
+            if (data.status_message && messageEl) {
+                messageEl.textContent = data.status_message;
+            }
+            if (data.payment_status && paymentEl) {
+                paymentEl.textContent = data.payment_status + " ({{ order.payment_method }})";
+            }
+        } catch (error) {
+            console.error("Could not update order status:", error);
+        }
+    }
+
+    checkOrderStatus();
+    setInterval(checkOrderStatus, 5000);
+});
+</script>
+
+{% include 'includes/ai_assistant.html' %}
+</body>
+</html>

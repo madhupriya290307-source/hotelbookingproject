@@ -1,0 +1,455 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- =====================================================
+     RESTAURANT HERO
+===================================================== -->
+
+<section class="restaurant-hero"
+         style="background-image: url('{% static 'css/images/restaurant.jpg' %}');">
+
+    <div class="restaurant-hero-content">
+
+        <p class="small-title">
+            DREAMSTAY HOTEL
+        </p>
+
+        <h1>
+            Our Restaurant
+        </h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+            Experience delicious flavours and unforgettable dining
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<section class="restaurant-intro">
+
+    <p class="section-small-title">
+        WELCOME TO OUR RESTAURANT
+    </p>
+
+    <h2>
+        Delicious Moments Await
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p class="intro-text">
+        Enjoy a wonderful selection of freshly prepared dishes made
+        with quality ingredients and served with care at DreamStay Hotel.
+    </p>
+
+    {% if user.is_authenticated %}
+        {% if active_room_booking and active_room_booking.assigned_room %}
+            <div style="max-width:680px;margin:18px auto 0;padding:12px 18px;border-radius:8px;background:#e8f7ee;border:1px solid #b7e4c7;color:#1b6b3a;font-size:13px;">
+                🏨 Room delivery active for <strong>Room {{ active_room_booking.assigned_room.room_number }}</strong> ({{ active_room_booking.room_type }} · Booking #{{ active_room_booking.id }}).
+            </div>
+        {% else %}
+            <div style="max-width:680px;margin:18px auto 0;padding:12px 18px;border-radius:8px;background:#fff4d6;border:1px solid #f3d689;color:#8c6200;font-size:13px;">
+                ℹ️ Room-delivery food ordering requires a confirmed booking with an assigned room number.
+                <a href="{% url 'my_bookings' %}" style="color:#172b4d;font-weight:700;margin-left:6px;">View My Bookings →</a>
+            </div>
+        {% endif %}
+    {% endif %}
+
+</section>
+
+<section class="food-categories">
+    <button type="button"
+            class="category-btn active"
+            data-category="all">
+        All
+    </button>
+
+    {% for category in categories %}
+        <button type="button"
+                class="category-btn"
+                data-category="{{ category.category_id }}">
+            {{ category.category__name }}
+        </button>
+    {% endfor %}
+</section>
+
+
+<!-- =====================================================
+     FOOD MENU
+===================================================== -->
+
+<section class="food-menu">
+
+    <div class="food-grid">
+
+
+        {% for food in foods %}
+
+
+        <!-- =================================================
+             FOOD CARD
+        ================================================= -->
+
+        
+        <div class="food-card"
+             data-food-category="{{ food.category_id }}">
+
+
+            <!-- ================= FOOD IMAGE ================= -->
+
+            <div class="food-image-container">
+
+                {% if food.image %}
+
+                    <img
+                        src="{{ food.image.url }}"
+                        alt="{{ food.name }}"
+                        class="food-image"
+                    >
+
+                {% else %}
+
+                    <div class="no-image">
+                        No Image
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ADD / QUANTITY BUTTON
+            ================================================= -->
+
+            <div class="food-action">
+
+                
+
+                {% if food.cart_quantity > 0 %}
+                    <!-- ================= QUANTITY BOX ================= -->
+
+                    <div class="quantity-box">
+
+
+                        <!-- MINUS BUTTON -->
+
+                        <form method="POST"
+                              action="{% url 'decrease_cart' food.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="quantity-btn">
+                                −
+                            </button>
+
+                        </form>
+
+
+                        <!-- QUANTITY NUMBER -->
+
+                        <span class="quantity-number">
+                            {{food.cart_quantity}}
+                        </span>
+
+
+                        <!-- PLUS BUTTON -->
+
+                        <form method="POST"
+                              action="{% url 'add_to_cart' food.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="quantity-btn">
+                                +
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <!-- ================= ADD BUTTON ================= -->
+
+                    <form method="POST"
+                          action="{% url 'add_to_cart' food.id %}"
+                          class="add-food-form">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="add-food-btn">
+
+                            ADD <span>+</span>
+
+                        </button>
+
+                    </form>
+
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FOOD DETAILS
+            ================================================= -->
+
+            <div class="food-details">
+
+
+                <!-- FOOD CATEGORY -->
+
+                <span class="food-category">
+                    {{ food.category.name }}
+                </span>
+
+
+                <!-- FOOD NAME -->
+
+                <h3>
+                    {{ food.name }}
+                </h3>
+
+
+                <!-- FOOD DESCRIPTION -->
+
+                <p class="food-description">
+                    {{ food.description }}
+                </p>
+
+
+                <!-- FOOD PRICE -->
+
+                <div class="food-footer">
+
+                    <span class="food-price">
+                        ₹{{ food.price }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% empty %}
+
+
+        <!-- =================================================
+             NO FOOD ITEMS
+        ================================================= -->
+
+        <div class="empty-food">
+
+            <h3>
+                No food items available
+            </h3>
+
+            <p>
+                Please check back later.
+            </p>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================================
+     FLOATING CART BAR
+===================================================== -->
+
+{% if total_quantity > 0 %}
+
+<div class="floating-cart">
+
+    <div class="floating-cart-info">
+
+        <div class="floating-cart-icon">
+            🛒
+        </div>
+
+        <div class="floating-cart-details">
+
+            <strong>
+                {{ total_quantity }}
+                {% if total_quantity == 1 %}
+                    Item
+                {% else %}
+                    Items
+                {% endif %}
+            </strong>
+
+            <span>
+                ₹{{ total_amount }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <a href="{% url 'cart' %}" class="view-cart-btn">
+
+        View Cart
+
+        <span>→</span>
+
+    </a>
+
+</div>
+
+
+{% endif %}
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const buttons = document.querySelectorAll(
+        ".food-categories .category-btn"
+    );
+    const cards = document.querySelectorAll(
+        ".food-menu .food-card"
+    );
+
+    buttons.forEach(button => {
+        button.addEventListener("click", function () {
+            const selected = this.dataset.category;
+
+            buttons.forEach(btn => {
+                btn.classList.toggle("active", btn === this);
+            });
+
+            cards.forEach(card => {
+                card.style.display =
+                    selected === "all" ||
+                    card.dataset.foodCategory === selected
+                        ? ""
+                        : "none";
+            });
+        });
+    });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const buttons = document.querySelectorAll(
+        ".food-categories .category-btn"
+    );
+
+    const cards = document.querySelectorAll(
+        ".food-menu .food-card"
+    );
+
+    function applyCategory(selected) {
+        buttons.forEach(function (btn) {
+            btn.classList.toggle(
+                "active",
+                btn.dataset.category === selected
+            );
+        });
+
+        cards.forEach(function (card) {
+            card.style.display =
+                selected === "all" ||
+                card.dataset.foodCategory === selected
+                    ? ""
+                    : "none";
+        });
+    }
+
+    // Change category without reloading the page
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const selected = this.dataset.category;
+
+            sessionStorage.setItem(
+                "restaurantSelectedCategory",
+                selected
+            );
+
+            applyCategory(selected);
+        });
+    });
+
+    // Save category and scroll position before adding/changing food
+    document.querySelectorAll(".food-action form").forEach(function (form) {
+        form.addEventListener("submit", function () {
+            const activeButton = document.querySelector(
+                ".food-categories .category-btn.active"
+            );
+
+            if (activeButton) {
+                sessionStorage.setItem(
+                    "restaurantSelectedCategory",
+                    activeButton.dataset.category
+                );
+            }
+
+            sessionStorage.setItem(
+                "restaurantScrollY",
+                String(window.scrollY)
+            );
+        });
+    });
+
+    // Restore the selected category after the page reloads
+    const savedCategory = sessionStorage.getItem(
+        "restaurantSelectedCategory"
+    );
+
+    if (savedCategory !== null) {
+        applyCategory(savedCategory);
+    }
+
+    // Restore the previous scroll position
+    const savedPosition = sessionStorage.getItem("restaurantScrollY");
+
+    if (savedPosition !== null) {
+        sessionStorage.removeItem("restaurantScrollY");
+
+        requestAnimationFrame(function () {
+            window.scrollTo(0, Number(savedPosition));
+        });
+    }
+});
+</script>
+
+
+
+{% endblock %}

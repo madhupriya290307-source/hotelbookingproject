@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+
+<!-- ================= CART PAGE ================= -->
+
+<section class="real-cart-section">
+
+    <div class="real-cart-container">
+
+
+        <!-- HEADING -->
+
+        <div class="real-cart-heading">
+
+            <p>
+                YOUR ORDER
+            </p>
+
+            <h1>
+                Your Food Order
+            </h1>
+
+            <div class="cart-heading-line"></div>
+
+        </div>
+
+
+        {% if cart_items %}
+
+
+        <!-- ================= CART ITEMS ================= -->
+
+        <div class="real-cart-box">
+
+
+            <div class="cart-top-row">
+
+                <span>
+                    {{ cart_items|length }}
+                    {% if cart_items|length == 1 %}
+                        Item
+                    {% else %}
+                        Items
+                    {% endif %}
+                </span>
+
+                <span>
+                    Your selected food
+                </span>
+
+            </div>
+
+
+            {% for item in cart_items %}
+
+
+            <!-- ================= ONE FOOD ================= -->
+
+            <div class="real-cart-item">
+
+
+                <!-- IMAGE -->
+
+                <div class="real-cart-image">
+
+                    {% if item.food.image %}
+
+                        <img src="{{ item.food.image.url }}"
+                             alt="{{ item.food.name }}">
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <div class="real-cart-details">
+
+                    <span class="real-cart-category">
+                        {{ item.food.category.name }}
+                    </span>
+
+                    <h3>
+                        {{ item.food.name }}
+                    </h3>
+
+                    <p>
+                        ₹{{ item.food.price }} × {{ item.quantity }}
+                    </p>
+
+                </div>
+
+
+                <!-- QUANTITY -->
+
+                <div class="real-cart-quantity">
+
+
+                    <!-- MINUS -->
+
+                    <form method="POST"
+                          action="{% url 'decrease_cart' item.food.id %}">
+
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="cart">
+
+                        <button type="submit">
+                            −
+                        </button>
+
+                    </form>
+
+
+                    <!-- NUMBER -->
+
+                    <span>
+                        {{ item.quantity }}
+                    </span>
+
+
+                    <!-- PLUS -->
+
+                    <form method="POST"
+                          action="{% url 'add_to_cart' item.food.id %}">
+
+                        {% csrf_token %}
+                         <input type="hidden" name="next" value="cart">
+
+                        <button type="submit">
+                            +
+                        </button>
+
+                    </form>
+
+
+                </div>
+
+
+                <!-- ITEM TOTAL -->
+
+                <div class="real-cart-price">
+
+                    <strong>
+                        ₹{{ item.item_total }}
+                    </strong>
+
+                    <a href="{% url 'remove_from_cart' item.food.id %}">
+                        Remove
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+        <!-- ADD MORE ITEMS -->
+        <div class="add-more-items">
+
+            <a href="{% url 'restaurant' %}" class="add-more-btn">
+               + Add More Items
+            </a>
+
+        </div>
+        <!-- ================= TOTAL ================= -->
+
+        <div class="real-cart-summary">
+
+            <div>
+
+                <span>
+                    Total Amount
+                </span>
+
+                <strong>
+                    ₹{{ total }}
+                </strong>
+
+            </div>
+
+
+            <a href="{% url 'checkout' %}" class="checkout-btn">
+                Proceed to Checkout
+            </a>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- ================= EMPTY CART ================= -->
+
+        <div class="real-empty-cart">
+
+            <div class="empty-cart-big-icon">
+                🛒
+            </div>
+
+            <h2>
+                Your cart is empty
+            </h2>
+
+            <p>
+                Add some delicious food from our restaurant.
+            </p>
+
+            <a href="{% url 'restaurant' %}">
+                Browse Restaurant
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="booking-page">
+  <div class="booking-container">
+    <div class="booking-header">
+      <p class="booking-label">DREAMSTAY HOTEL</p>
+      <h1>Complete Your Booking</h1>
+      <p>Your dates are checked. Please enter your guest details to continue.</p>
+    </div>
+
+    <div class="selected-room">
+      <div>
+        <span>SELECTED ROOM</span>
+        <h3>{{ selected_room|default:"Room not selected" }}</h3>
+        <p class="booking-stay-dates">
+          {{ selected_check_in|default:'' }} &nbsp; → &nbsp;
+          {{ selected_check_out|default:'' }}
+        </p>
+      </div>
+      <div class="room-icon" aria-hidden="true">🛏️</div>
+    </div>
+
+    {% if form_error %}
+      <div class="booking-form-error" role="alert">{{ form_error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'booking' %}" id="dsBookingForm">
+      {% csrf_token %}
+      <input type="hidden" name="booking_token" value="{{ booking_token|default:'' }}">
+      <input type="hidden" name="room_type" value="{{ selected_room|default:'' }}">
+      <input type="hidden" name="check_in" value="{{ selected_check_in|default:'' }}">
+      <input type="hidden" name="check_out" value="{{ selected_check_out|default:'' }}">
+      <input type="hidden" name="rooms" value="{{ selected_rooms|default:'1' }}">
+
+      <div class="section-title"><span>01</span> Guest Information</div>
+      <div class="row">
+        <div class="col-md-6 form-group">
+          <label for="first_name">First Name</label>
+          <input id="first_name" type="text" name="first_name" class="form-control"
+                 value="{{ first_name|default:'' }}" autocomplete="given-name" required>
+        </div>
+        <div class="col-md-6 form-group">
+          <label for="last_name">Last Name</label>
+          <input id="last_name" type="text" name="last_name" class="form-control"
+                 value="{{ last_name|default:'' }}" autocomplete="family-name" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" name="email" class="form-control"
+                 value="{{ email|default:user_email }}" autocomplete="email" required>
+        </div>
+        <div class="col-md-6 form-group">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" name="phone" class="form-control"
+                 value="{{ phone|default:'' }}" autocomplete="tel" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Your Location / City</label>
+        <input id="location" type="text" name="location" class="form-control"
+               value="{{ location|default:'' }}"
+               placeholder="e.g., Bangalore, Karnataka"
+               autocomplete="address-level2" required>
+      </div>
+
+      <div class="section-title"><span>02</span> Stay Details</div>
+      <div class="row">
+        <div class="col-md-6 form-group">
+          <label>Check-in Date</label>
+          <input type="text" class="form-control" value="{{ selected_check_in|default:'' }}" readonly>
+        </div>
+        <div class="col-md-6 form-group">
+          <label>Check-out Date</label>
+          <input type="text" class="form-control" value="{{ selected_check_out|default:'' }}" readonly>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 form-group">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" name="guests" class="form-select" required>
+            <option value="1" {% if selected_guests == "1" %}selected{% endif %}>1 Guest</option>
+            <option value="2" {% if selected_guests == "2" or not selected_guests %}selected{% endif %}>2 Guests</option>
+            <option value="3" {% if selected_guests == "3" %}selected{% endif %}>3 Guests</option>
+            <option value="4" {% if selected_guests == "4" %}selected{% endif %}>4 Guests</option>
+            <option value="5" {% if selected_guests == "5" %}selected{% endif %}>5 Guests</option>
+            <option value="6" {% if selected_guests == "6" %}selected{% endif %}>6 Guests</option>
+            <option value="7" {% if selected_guests == "7" %}selected{% endif %}>7 Guests</option>
+            <option value="8" {% if selected_guests == "8" %}selected{% endif %}>8 Guests</option>
+            <option value="9" {% if selected_guests == "9" %}selected{% endif %}>9 Guests</option>
+            <option value="10" {% if selected_guests == "10" %}selected{% endif %}>10 Guests</option>
+            <option value="12" {% if selected_guests == "12" %}selected{% endif %}>12 Guests</option>
+            <option value="16" {% if selected_guests == "16" %}selected{% endif %}>16 Guests</option>
+            <option value="20" {% if selected_guests == "20" %}selected{% endif %}>20 Guests</option>
+            <option value="24" {% if selected_guests == "24" %}selected{% endif %}>24 Guests</option>
+            <option value="32" {% if selected_guests == "32" %}selected{% endif %}>32 Guests</option>
+          </select>
+        </div>
+        <div class="col-md-6 form-group">
+          <label>Room Type</label>
+          <input type="text" class="form-control" value="{{ selected_room|default:'' }}" readonly>
+          <label for="rooms_display">Number of Rooms</label>
+          <input id="rooms_display" type="text" class="form-control" value="{{ selected_rooms|default:'1' }}" readonly>
+        </div>
+      </div>
+
+      <div class="section-title"><span>03</span> Special Requests</div>
+      <div class="form-group">
+        <label for="special_requests">Additional Requests (Optional)</label>
+        <textarea id="special_requests" name="special_requests" class="form-control" rows="4"
+                  placeholder="Tell us about any special requests...">{{ special_requests|default:'' }}</textarea>
+      </div>
+
+      <div class="booking-footer">
+        <p>By continuing, you confirm that your booking details are correct.</p>
+        <button type="submit" name="action" value="continue_to_payment" class="confirm-btn">
+          Continue to Payment <span>→</span>
+        </button>
+        <p class="booking-change-dates"><a href="{% url 'rooms' %}">Change room or dates</a></p>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+(function () {
+  const form = document.getElementById("dsBookingForm");
+  if (!form) return;
+  const keyParts = [
+    "ds_booking_draft",
+    "{{ selected_room|escapejs }}",
+    "{{ selected_check_in|escapejs }}",
+    "{{ selected_check_out|escapejs }}",
+    "{{ selected_rooms|escapejs }}"
+  ];
+  const draftKey = keyParts.join("|");
+  const fields = ["first_name", "last_name", "email", "phone", "location", "guests", "special_requests"];
+  try {
+    const saved = sessionStorage.getItem(draftKey);
+    if (saved) {
+      const data = JSON.parse(saved);
+      fields.forEach(function (name) {
+        const el = document.getElementById(name);
+        if (el && typeof data[name] === "string" && data[name] !== "") {
+          el.value = data[name];
+        }
+      });
+    }
+  } catch (e) {}
+  function saveDraft() {
+    try {
+      const data = {};
+      fields.forEach(function (name) {
+        const el = document.getElementById(name);
+        if (el) data[name] = el.value;
+      });
+      sessionStorage.setItem(draftKey, JSON.stringify(data));
+    } catch (e) {}
+  }
+  fields.forEach(function (name) {
+    const el = document.getElementById(name);
+    if (el) {
+      el.addEventListener("input", saveDraft);
+      el.addEventListener("change", saveDraft);
+    }
+  });
+  form.addEventListener("submit", function () {
+    try { sessionStorage.removeItem(draftKey); } catch (e) {}
+  });
+})();
+</script>
+{% endblock %}

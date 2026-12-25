@@ -1,0 +1,203 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Result | DreamStay Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/payment_success.css' %}">
+    <style>
+      .failed-icon {
+        background: #fdecec !important;
+        color: #a52c2c !important;
+      }
+      .failed-label {
+        color: #a52c2c !important;
+      }
+      .demo-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #172b4d;
+        color: #f0d08d;
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        margin-bottom: 14px;
+      }
+      .success-actions {
+        flex-wrap: wrap;
+      }
+      .dash-btn {
+        background: #172b4d !important;
+        color: #fff !important;
+        text-decoration: none;
+        padding: 13px 22px;
+        border-radius: 5px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dash-btn:hover { background: #0d1f38 !important; }
+      .retry-btn {
+        background: #a52c2c !important;
+        color: #fff !important;
+      }
+    </style>
+</head>
+
+<body>
+
+<div class="success-page">
+
+    <div class="success-card">
+
+        {% if messages %}
+        <div style="margin-bottom:16px;text-align:left;">
+            {% for message in messages %}
+            <div style="padding:11px 15px;margin-bottom:8px;border-radius:7px;font-family:Arial,sans-serif;font-size:13px;font-weight:600;border:1px solid #bfd6f6;background:#e8f1ff;color:#1f4f94;{% if 'success' in message.tags %}background:#e8f7ee;border-color:#b7e4c7;color:#1b6b3a;{% elif 'error' in message.tags %}background:#fdecec;border-color:#f5c2c7;color:#a52c2c;{% elif 'warning' in message.tags %}background:#fff4d6;border-color:#f3d689;color:#8c6200;{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <span class="demo-pill">SIMULATED DEMO PAYMENT</span>
+
+        {% if booking.payment_status == 'failed' %}
+            <div class="success-icon failed-icon">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+            <p class="success-label failed-label">DEMO PAYMENT FAILED</p>
+            <h1>Payment Was Not<br>Completed</h1>
+            <p class="success-message">
+                Your simulated DEMO {{ booking.get_payment_method_display }} payment did not succeed.
+                No real money was charged. You can retry payment or choose Pay at Hotel.
+            </p>
+        {% elif booking.payment_method == 'hotel' and booking.payment_status == 'pending' %}
+            <div class="success-icon" style="background:#fff4d6;color:#8c6200;">
+                <i class="fa-solid fa-hotel"></i>
+            </div>
+            <p class="success-label" style="color:#8c6200;">PAY AT HOTEL SELECTED</p>
+            <h1>Booking Saved!<br>Pay at Reception</h1>
+            <p class="success-message">
+                Your payment method is saved as <strong>Pay at Hotel</strong>.
+                Payment status will remain <strong>Pending / Pay at Hotel</strong> until received by the hotel.
+            </p>
+        {% else %}
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p class="success-label">DEMO PAYMENT SUCCESSFUL</p>
+            <h1>Your Payment<br>Has Been Confirmed</h1>
+            <p class="success-message">
+                Thank you for choosing DreamStay Hotel.
+                Your simulated DEMO payment succeeded and your booking is now awaiting admin confirmation &amp; room assignment.
+            </p>
+        {% endif %}
+
+        <!-- PAYMENT STATUS -->
+        <div class="status-box">
+            <div class="status-row">
+                <span>Booking ID</span>
+                <strong>#{{ booking.id }}</strong>
+            </div>
+
+            {% if booking.location %}
+            <div class="status-row">
+                <span>Customer Location</span>
+                <strong>{{ booking.location }}</strong>
+            </div>
+            {% endif %}
+
+            <div class="status-row">
+                <span>Payment Status</span>
+                {% if booking.payment_status == 'paid' %}
+                    <strong class="paid">
+                        <i class="fa-solid fa-circle-check"></i>
+                        PAID (DEMO)
+                    </strong>
+                {% elif booking.payment_status == 'failed' %}
+                    <strong class="failed-label">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        FAILED (DEMO)
+                    </strong>
+                {% else %}
+                    <strong style="color:#8c6200;">
+                        <i class="fa-solid fa-clock"></i>
+                        {{ booking.payment_status_label|upper }}
+                    </strong>
+                {% endif %}
+            </div>
+
+            <div class="status-row">
+                <span>Payment Method</span>
+                <strong>{{ booking.get_payment_method_display }}</strong>
+            </div>
+
+            <div class="status-row">
+                <span>Amount</span>
+                <strong>₹{{ booking.total_amount|floatformat:2 }}</strong>
+            </div>
+
+            {% if payment_record %}
+            <div class="status-row">
+                <span>Transaction ID</span>
+                <strong>{{ payment_record.transaction_id }}</strong>
+            </div>
+            {% endif %}
+
+            <div class="status-row">
+                <span>Booking Status</span>
+                <strong>{{ booking.get_booking_status_display }}</strong>
+            </div>
+        </div>
+
+        <div class="confirmation-message">
+            <i class="fa-solid fa-envelope"></i>
+            <p>
+                {% if booking.payment_status == 'failed' %}
+                    Your booking #{{ booking.id }} is still saved. Retry your demo payment or switch to Pay at Hotel anytime.
+                {% else %}
+                    View your complete booking details below or go directly to your Customer Dashboard.
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="success-actions">
+            {% if booking.payment_status == 'failed' %}
+                <a href="{% url 'payment_for_booking' booking.id %}" class="view-booking-btn retry-btn">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    RETRY PAYMENT
+                </a>
+            {% endif %}
+
+            <a href="{% url 'booking_confirmation_detail' booking.id %}" class="view-booking-btn">
+                VIEW BOOKING DETAILS
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="{% url 'dashboard' %}" class="dash-btn">
+                <i class="fa-solid fa-gauge"></i>
+                Go to Dashboard
+            </a>
+
+            <a href="{% url 'home' %}" class="home-btn">
+                RETURN TO HOME
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/ai_assistant.html' %}
+</body>
+</html>

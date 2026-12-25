@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+<div class="admin-report-page">
+    <div class="admin-report-head">
+        <div>
+            <p class="report-kicker">DREAMSTAY MANAGEMENT</p>
+            <h1>Admin Dashboard & Reports</h1>
+            <p class="report-subtitle">Overview of bookings, revenue, food orders, transport and guest messages for {{ year }}.</p>
+        </div>
+        <a class="report-admin-link" href="/admin/" target="_blank">OPEN DJANGO ADMIN <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>
+
+    <div class="report-cards">
+        <div class="report-card"><span>BOOKINGS</span><strong>{{ total_bookings }}</strong><small>{{ confirmed_bookings }} confirmed · {{ pending_bookings }} pending</small></div>
+        <div class="report-card"><span>ROOM REVENUE</span><strong>₹{{ room_revenue|floatformat:0 }}</strong><small>Paid hotel bookings</small></div>
+        <div class="report-card"><span>FOOD REVENUE</span><strong>₹{{ food_revenue|floatformat:0 }}</strong><small>{{ paid_food_orders }} paid orders</small></div>
+        <div class="report-card featured"><span>TOTAL REVENUE</span><strong>₹{{ total_revenue|floatformat:0 }}</strong><small>Rooms + restaurant</small></div>
+    </div>
+
+    <div class="report-grid-two">
+        <section class="report-panel">
+            <div class="panel-title"><h2>Monthly Revenue</h2><span>{{ year }}</span></div>
+            <div class="monthly-bars">
+                {% for row in monthly_report %}
+                <div class="month-row">
+                    <span class="month-name">{{ row.name }}</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: {{ row.bar_width }}%;"></div></div>
+                    <strong>₹{{ row.total|floatformat:0 }}</strong>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="report-panel">
+            <div class="panel-title"><h2>System Summary</h2><span>Live</span></div>
+            <div class="summary-list">
+                <div><span>Total Rooms</span><strong>{{ total_rooms }}</strong></div>
+                <div><span>Available Rooms</span><strong>{{ available_rooms }}</strong></div>
+                <div><span>Food Orders</span><strong>{{ food_orders }}</strong></div>
+                <div><span>Transport Bookings</span><strong>{{ transport_bookings }}</strong></div>
+                <div><span>Cancelled Bookings</span><strong>{{ cancelled_bookings }}</strong></div>
+                <div><span>Unread Messages</span><strong>{{ unread_messages }}</strong></div>
+            </div>
+        </section>
+    </div>
+
+    <section class="report-panel recent-panel">
+        <div class="panel-title"><h2>Recent Hotel Bookings</h2><a href="/admin/booking/booking/">MANAGE BOOKINGS →</a></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for booking in recent_bookings %}
+                <tr>
+                    <td>{{ booking.first_name }} {{ booking.last_name }}</td>
+                    <td>{{ booking.room_type }}</td>
+                    <td>{{ booking.check_in|date:"d M Y" }} – {{ booking.check_out|date:"d M Y" }}</td>
+                    <td>₹{{ booking.total_amount|floatformat:0 }}</td>
+                    <td><span class="status {{ booking.payment_status }}">{{ booking.payment_status|title }}</span></td>
+                    <td><span class="status {{ booking.booking_status }}">{{ booking.booking_status|title }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="empty">No bookings found yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="report-shortcuts">
+        <a href="/admin/booking/foodorder/">Food Orders <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/admin/booking/transportbooking/">Transport <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/admin/booking/contactmessage/">Guest Messages <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/admin/booking/review/">Reviews <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Refund Status | DreamStay Hotel{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/refund_status.css' %}">
+<section class="refund-page" data-refund-status-url="{% url 'refund_status_live' refund.booking_id %}?token={{ refund_live_token|urlencode }}">
+    <div class="refund-heading">
+        <span class="refund-eyebrow">DREAMSTAY CUSTOMER CARE</span>
+        <h1>Refund Details</h1>
+        <p>Track the progress of your cancelled room booking.</p>
+        <small class="refund-live-hint"><span class="live-dot"></span> This page updates automatically while it is open.</small>
+    </div>
+
+    <div class="refund-card">
+        <div class="refund-card-top">
+            <div><span class="small-label">REFUND REQUEST</span><h2>Booking #{{ refund.booking_id }}</h2></div>
+            <span id="refund-status-badge" class="refund-badge {{ refund.status }}">
+                {% if refund.status == 'processed' %}Refunded{% else %}{{ refund.get_status_display }}{% endif %}
+            </span>
+        </div>
+
+        <div class="refund-amount-panel">
+            <span>Refund amount</span>
+            <strong>₹{{ refund.amount|floatformat:2 }}</strong>
+            <p id="refund-status-message">
+                {% if refund.status == 'pending' %}Your refund request has been received and is waiting for admin processing.
+                {% elif refund.status == 'processed' %}Your refund has been marked as successfully processed by DreamStay.
+                {% else %}We could not approve this refund request. Please review the reason below.{% endif %}
+            </p>
+        </div>
+
+        <div class="refund-details-grid">
+            <div><span>Guest</span><strong>{{ refund.booking.first_name }} {{ refund.booking.last_name }}</strong></div>
+            <div><span>Location</span><strong>{{ refund.booking.location|default:"Not Provided" }}</strong></div>
+            <div><span>Room</span><strong>{{ refund.booking.room_type }}</strong></div>
+            <div><span>Check-in</span><strong>{{ refund.booking.check_in|date:'d M Y' }}</strong></div>
+            <div><span>Check-out</span><strong>{{ refund.booking.check_out|date:'d M Y' }}</strong></div>
+            <div><span>Payment method</span><strong>{{ refund.booking.get_payment_method_display }}</strong></div>
+            <div><span>Requested on</span><strong>{{ refund.requested_at|date:'d M Y, h:i A' }}</strong></div>
+        </div>
+
+        <div class="refund-progress">
+            <h3>Refund progress</h3>
+            <div class="progress-step complete"><span class="step-dot">✓</span><div><strong>Booking cancelled</strong><small>Your room booking has been cancelled.</small></div></div>
+            <div class="progress-step complete"><span class="step-dot">✓</span><div><strong>Refund request created</strong><small>Your refund request is recorded.</small></div></div>
+            <div id="refund-admin-step" class="progress-step {% if refund.status == 'pending' %}current{% elif refund.status == 'processed' %}complete{% else %}stopped{% endif %}">
+                <span class="step-dot" id="refund-admin-dot">{% if refund.status == 'pending' %}3{% elif refund.status == 'processed' %}✓{% else %}!{% endif %}</span>
+                <div><strong>Admin review</strong><small id="refund-admin-message">{% if refund.status == 'pending' %}Your request is under review.{% elif refund.status == 'processed' %}Admin completed the refund process.{% else %}Admin rejected this refund request.{% endif %}</small></div>
+            </div>
+            <div id="refund-outcome-step" class="progress-step {% if refund.status == 'processed' %}complete{% elif refund.status == 'pending' %}waiting{% else %}stopped{% endif %}">
+                <span class="step-dot" id="refund-outcome-dot">{% if refund.status == 'processed' %}✓{% elif refund.status == 'rejected' %}!{% else %}4{% endif %}</span>
+                <div><strong>Refund outcome</strong><small id="refund-outcome-message">{% if refund.status == 'processed' %}Processed on {{ refund.processed_at|date:'d M Y, h:i A' }}.{% elif refund.status == 'rejected' %}No refund was issued for this request.{% else %}Waiting for the admin decision.{% endif %}</small></div>
+            </div>
+        </div>
+
+        <div id="refund-success-note" class="refund-note success-note" {% if refund.status != 'processed' %}hidden{% endif %}>
+            <strong>Refund reference</strong><span id="refund-transaction-reference">{{ refund.transaction_reference }}</span>
+            <p>Keep this reference for your records. Bank or UPI posting time may depend on your payment provider.</p>
+        </div>
+        <div id="refund-rejected-note" class="refund-note rejected-note" {% if refund.status != 'rejected' %}hidden{% endif %}>
+            <strong>Reason for rejection</strong><p id="refund-rejection-reason">{{ refund.rejection_reason }}</p>
+            <span>Please contact DreamStay support if you need clarification.</span>
+        </div>
+        <div id="refund-pending-note" class="refund-note pending-note" {% if refund.status != 'pending' %}hidden{% endif %}>
+            <strong>What happens next?</strong><p>The admin will review your request. This page checks for status changes automatically every few seconds.</p>
+        </div>
+
+        <div class="refund-actions"><a href="{% url 'my_bookings' %}" class="refund-back-btn">Back to My Bookings</a><a href="{% url 'contact' %}" class="refund-help-link">Need help?</a></div>
+    </div>
+</section>
+
+<style>
+.refund-live-hint{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:#687787;font-size:12px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#36a477;box-shadow:0 0 0 4px rgba(54,164,119,.12)}
+.refund-note[hidden]{display:none!important}
+</style>
+<script>
+(function () {
+    const page = document.querySelector('[data-refund-status-url]');
+    if (!page) return;
+    const url = page.dataset.refundStatusUrl;
+    const badge = document.getElementById('refund-status-badge');
+    const statusMessage = document.getElementById('refund-status-message');
+    const adminStep = document.getElementById('refund-admin-step');
+    const adminDot = document.getElementById('refund-admin-dot');
+    const adminMessage = document.getElementById('refund-admin-message');
+    const outcomeStep = document.getElementById('refund-outcome-step');
+    const outcomeDot = document.getElementById('refund-outcome-dot');
+    const outcomeMessage = document.getElementById('refund-outcome-message');
+    const successNote = document.getElementById('refund-success-note');
+    const rejectedNote = document.getElementById('refund-rejected-note');
+    const pendingNote = document.getElementById('refund-pending-note');
+    const reference = document.getElementById('refund-transaction-reference');
+    const rejectionReason = document.getElementById('refund-rejection-reason');
+    let timer = null;
+
+    function applyStatus(data) {
+        const status = data.status;
+        if (!['pending', 'processed', 'rejected'].includes(status)) return;
+        badge.textContent = status === 'processed' ? 'Refunded' : data.status_display;
+        badge.className = 'refund-badge ' + status;
+
+        if (status === 'pending') {
+            statusMessage.textContent = 'Your refund request has been received and is waiting for admin processing.';
+            adminStep.className = 'progress-step current'; adminDot.textContent = '3';
+            adminMessage.textContent = 'Your request is under review.';
+            outcomeStep.className = 'progress-step waiting'; outcomeDot.textContent = '4';
+            outcomeMessage.textContent = 'Waiting for the admin decision.';
+        } else if (status === 'processed') {
+            statusMessage.textContent = 'Your refund has been marked as successfully processed by DreamStay.';
+            adminStep.className = 'progress-step complete'; adminDot.textContent = '✓';
+            adminMessage.textContent = 'Admin completed the refund process.';
+            outcomeStep.className = 'progress-step complete'; outcomeDot.textContent = '✓';
+            outcomeMessage.textContent = data.processed_at_display ? 'Processed on ' + data.processed_at_display + '.' : 'Your refund has been processed.';
+        } else {
+            statusMessage.textContent = 'We could not approve this refund request. Please review the reason below.';
+            adminStep.className = 'progress-step stopped'; adminDot.textContent = '!';
+            adminMessage.textContent = 'Admin rejected this refund request.';
+            outcomeStep.className = 'progress-step stopped'; outcomeDot.textContent = '!';
+            outcomeMessage.textContent = 'No refund was issued for this request.';
+        }
+
+        successNote.hidden = status !== 'processed';
+        rejectedNote.hidden = status !== 'rejected';
+        pendingNote.hidden = status !== 'pending';
+        if (reference) reference.textContent = data.transaction_reference || 'Reference not provided';
+        if (rejectionReason) rejectionReason.textContent = data.rejection_reason || 'Please contact DreamStay support for more information.';
+        // Keep polling while this page remains open. This also catches a later
+        // admin correction from Processed to Rejected (or vice versa).
+    }
+
+    async function refreshRefund() {
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                cache: 'no-store',
+                credentials: 'same-origin',
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!response.ok) return;
+            const data = await response.json();
+            applyStatus(data);
+        } catch (error) {
+            // Keep the last visible status and try again on the next poll.
+        }
+    }
+
+    refreshRefund();
+    // Poll for every state, not just Pending. Keeping the poll alive allows
+    // the page to reflect a later Rejected/Processed admin decision without reload.
+    timer = window.setInterval(refreshRefund, 2500);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') refreshRefund();
+    });
+    window.addEventListener('focus', refreshRefund);
+})();
+</script>
+{% endblock %}

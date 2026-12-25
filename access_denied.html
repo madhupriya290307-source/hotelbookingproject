@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="dashboard-page" style="display:flex;align-items:center;justify-content:center;">
+    <div class="recent-card" style="max-width:560px;text-align:center;padding:50px 35px;">
+        <div style="font-size:48px;margin-bottom:14px;">🔒</div>
+        <p class="small-title">ACCESS RESTRICTED</p>
+        <h1 style="font-family:Georgia,serif;color:#172b4d;font-size:32px;margin-bottom:12px;">Admin Access Only</h1>
+        <p style="color:#68758a;font-size:14px;line-height:1.7;margin-bottom:26px;">
+            {{ message|default:"You do not have permission to view this page. Only DreamStay staff and administrators can access management controls." }}
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="{% url 'dashboard' %}" class="home-button">Go to My Dashboard</a>
+            <a href="{% url 'home' %}" class="card-button" style="margin-top:0;background:#c49a52;">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

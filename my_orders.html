@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Orders | DreamStay Hotel{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{% static 'css/my_orders.css' %}">
+<style>
+.order-status.confirmed { background: #e8f1ff; color: #1b5e9b; }
+.order-status.out-for-delivery { background: #eef0ff; color: #3949ab; }
+.order-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+.order-meta-pill {
+    background: #f5f7fa;
+    color: #17324d;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.order-meta-pill.room-pill {
+    background: #fff4d6;
+    color: #8c6200;
+    border: 1px solid #f0d592;
+}
+</style>
+
+<section class="my-orders-section">
+
+    <div class="orders-header">
+
+        <span class="small-title">
+            DREAMSTAY RESTAURANT
+        </span>
+
+        <h1>My Orders</h1>
+
+        <p>
+            View and manage your DreamStay food orders.
+        </p>
+
+    </div>
+
+
+    {% if orders %}
+
+        <div class="orders-container">
+
+            {% for order in orders %}
+
+            <div class="order-card">
+
+                <!-- ================= HEADER ================= -->
+
+                <div class="order-header">
+
+                    <div>
+
+                        <h2>
+                            Order #{{ order.id }}
+                        </h2>
+                        <div class="order-actions">
+
+                       <a href="{% url 'order_detail' order.id %}"
+                          class="view-details-btn">
+                             VIEW DETAILS
+                       <span>→</span>
+                       </a>
+
+                        {% if order.payment_status != "Paid" and order.status != "Cancelled" %}
+
+                       <a href="{% url 'food_payment' order.id %}"
+                       class="pay-now-btn">
+                             PAY NOW
+                       <span>→</span>
+                       </a>
+
+                      {% endif %}
+
+                    </div>
+                        <p class="order-date">
+                            {{ order.order_date|date:"d M Y, h:i A" }}
+                        </p>
+                        <div class="order-meta-row">
+                            <span class="order-meta-pill room-pill">
+                                🏨 Delivery Room: {{ order.room_number|default:"N/A" }}
+                            </span>
+                            {% if order.booking %}
+                            <span class="order-meta-pill">
+                                {{ order.booking.room_type }} · Booking #{{ order.booking.id }}
+                            </span>
+                            {% endif %}
+                            <span class="order-meta-pill">
+                                Payment: {{ order.payment_status }} ({{ order.payment_method }})
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="order-status
+                        {% if order.status == 'Pending' %}
+                            pending
+                        {% elif order.status == 'Confirmed' %}
+                            confirmed
+                        {% elif order.status == 'Preparing' %}
+                            preparing
+                        {% elif order.status == 'Out for Delivery' %}
+                            out-for-delivery
+                        {% elif order.status == 'Ready' %}
+                            ready
+                        {% elif order.status == 'Delivered' %}
+                            delivered
+                        {% elif order.status == 'Cancelled' %}
+                            cancelled
+                        {% endif %}
+                    ">
+
+                        {{ order.status }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= FOOD ITEMS ================= -->
+
+                <div class="order-items">
+
+                    <h3>Order Items</h3>
+
+                    {% for item in order.items.all %}
+
+                    <div class="food-item">
+
+                        <div class="food-info">
+
+                            <strong>
+                                {{ item.food.name }}
+                            </strong>
+
+                            <span>
+                                ₹{{ item.price }} × {{ item.quantity }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="item-total">
+
+                            ₹{{ item.subtotal|floatformat:2 }}
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- ================= FOOTER ================= -->
+
+                <div class="order-footer">
+
+                    <div>
+
+                        <span>
+                            Total Amount
+                        </span>
+
+                        <strong>
+                            ₹{{ order.total_amount }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="status-message">
+
+                        {% if order.status == "Pending" %}
+
+                            Your order has been received and is awaiting confirmation.
+
+                        {% elif order.status == "Confirmed" %}
+
+                            Your order has been confirmed by the restaurant.
+
+                        {% elif order.status == "Preparing" %}
+
+                            Our kitchen is preparing your food.
+
+                        {% elif order.status == "Out for Delivery" %}
+
+                            Your food is on the way to Room {{ order.room_number }}!
+
+                        {% elif order.status == "Ready" %}
+
+                            Your food is ready.
+
+                        {% elif order.status == "Delivered" %}
+
+                            Your food has been delivered to Room {{ order.room_number }}.
+
+                        {% elif order.status == "Cancelled" %}
+
+                            This order has been cancelled.
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="no-orders">
+
+            <div class="empty-icon">
+                🍽
+            </div>
+
+            <h2>
+                No Orders Yet
+            </h2>
+
+            <p>
+                You haven't placed any food orders yet.
+            </p>
+
+            <a href="{% url 'restaurant' %}"
+               class="order-food-btn">
+
+                Order Food
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

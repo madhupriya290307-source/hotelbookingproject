@@ -1,0 +1,894 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <link rel="stylesheet" href="{% static 'css/home_slider.css' %}">
+
+
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+<div class="hero-why-wrapper dreamstay-home-main">
+  <section class="hero">
+
+    <!-- HOME HERO IMAGE SLIDER -->
+    <div class="hero-slider" aria-label="DreamStay hotel images">
+        <div class="hero-slide active"
+             style="background-image:url('{% static 'css/images/banner.jpg' %}');"></div>
+
+        <div class="hero-slide"
+             style="background-image:url('{% static 'css/images/exterior.jpg' %}');"></div>
+
+        <div class="hero-slide"
+             style="background-image:url('{% static 'css/images/lobby.jpg' %}');"></div>
+
+        <div class="hero-slide"
+             style="background-image:url('{% static 'css/images/dining.jpg' %}');"></div>
+    </div>
+
+    <div class="hero-slider-overlay"></div>
+
+    <div class="hero-slider-controls" aria-label="Hero image controls">
+        <button type="button" class="hero-slider-arrow" id="heroPrev" aria-label="Previous image">‹</button>
+
+        <div class="hero-slider-dots">
+            <button type="button" class="hero-slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="hero-slider-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="hero-slider-dot" data-slide="2" aria-label="Slide 3"></button>
+            <button type="button" class="hero-slider-dot" data-slide="3" aria-label="Slide 4"></button>
+        </div>
+
+        <button type="button" class="hero-slider-arrow" id="heroNext" aria-label="Next image">›</button>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-search">
+    <input
+        type="text"
+        id="siteSearch"
+        placeholder="Search rooms, facilities, restaurants..."
+        onkeydown="handleSearch(event)"
+    >
+
+    <button type="button" onclick="searchWebsite()">
+        🔍
+    </button>
+    </div> 
+        <p class="welcome">WELCOME TO DREAMSTAY</p>
+
+        <h1>
+            Experience Luxury<br>
+            Like Never Before
+        </h1>
+
+        <p class="hero-text">
+            Comfort, elegance and world-class hospitality
+            await you at DreamStay.
+        </p>
+
+        <a href="{% url 'rooms' %}" class="explore-btn">
+            EXPLORE ROOMS
+        </a>
+
+    </div>
+
+
+<!-- =====================================================
+     BOOKING SEARCH
+===================================================== -->
+
+<form class="booking-box" action="{% url 'availability_search' %}" method="GET">
+
+    <!-- CHECK IN -->
+    <div class="booking-item">
+
+        <label for="check_in">
+            CHECK-IN
+        </label>
+
+        <input
+            type="date"
+            id="check_in"
+            name="check_in"
+            required
+        >
+
+    </div>
+
+
+    <!-- CHECK OUT -->
+    <div class="booking-item">
+
+        <label for="check_out">
+            CHECK-OUT
+        </label>
+
+        <input
+            type="date"
+            id="check_out"
+            name="check_out"
+            required
+        >
+
+    </div>
+
+
+    <!-- GUESTS -->
+    <div class="booking-item">
+
+        <label for="guests">
+            GUESTS
+        </label>
+
+        <select id="guests" name="guests">
+
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+            <option value="6">6 Guests</option>
+            <option value="7">7 Guests</option>
+            <option value="8">8 Guests</option>
+            <option value="9">9 Guests</option>
+            <option value="10">10 Guests</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- ROOMS -->
+    <div class="booking-item">
+
+        <label for="rooms">
+            ROOMS
+        </label>
+
+        <select id="rooms" name="rooms">
+
+            <option value="1" selected>1 Room</option>
+            <option value="2">2 Rooms</option>
+            <option value="3">3 Rooms</option>
+            <option value="4">4 Rooms</option>
+            <option value="5">5 Rooms</option>
+            <option value="6">6 Rooms</option>
+            <option value="7">7 Rooms</option>
+            <option value="8">8 Rooms</option>
+
+
+        </select>
+
+    </div>
+
+
+    <!-- SEARCH BUTTON -->
+    <button type="submit" class="availability-btn">
+
+        CHECK AVAILABILITY
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+</form>
+
+</section>
+<!-- =====================================================
+     WHY CHOOSE DREAMSTAY
+===================================================== -->
+
+<section class="section why-section">
+
+    <div class="section-title">
+        <p>WHY CHOOSE DREAMSTAY</p>
+        <h2>Everything You Need For A Perfect Stay</h2>
+    </div>
+
+    <div class="why-grid">
+
+        <!-- CARD 1 -->
+        <div class="why-card">
+            <i class="fa-solid fa-hotel"></i>
+            <div>
+                <h3>Luxury Rooms</h3>
+                <p>Elegant & comfortable</p>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="why-card">
+            <i class="fa-solid fa-tags"></i>
+            <div>
+                <h3>Best Price Guarantee</h3>
+                <p>Best rates guaranteed</p>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="why-card">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+                <h3>24/7 Guest Service</h3>
+                <p>Always here for you</p>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="why-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+                <h3>Prime Location</h3>
+                <p>Close to city attractions</p>
+            </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="why-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <h3>Safe & Secure</h3>
+                <p>Your safety is our priority</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<!-- =====================================================
+     FEATURED ROOMS
+===================================================== -->
+<section class="section rooms-section">
+
+    <div class="section-heading-row">
+
+        <div>
+            <p class="small-title">FEATURED ROOMS</p>
+            <h2>Stay In Comfort & Style</h2>
+        </div>
+
+        <a href="{% url 'rooms' %}" class="view-link">
+            VIEW ALL ROOMS →
+        </a>
+
+    </div>
+
+
+    <div class="room-grid">
+
+        <div class="room-card">
+
+            <img src="{% static 'css/images/luxury1.jpg' %}"
+                 alt="Deluxe Room">
+
+            <div class="room-info">
+                <h3>Deluxe Room</h3>
+
+                <p>
+                    <i class="fa-solid fa-user"></i> 2 Guests
+                    &nbsp;&nbsp;
+                    <i class="fa-solid fa-bed"></i> King Bed
+                </p>
+
+                <div class="room-bottom">
+                    <div>
+                        <strong>₹4,999</strong>
+                        <small>/night</small>
+                    </div>
+
+                    <a href="{% url 'rooms' %}">
+                        BOOK NOW
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <img src="{% static 'css/images/luxury2.jpg' %}"
+                 alt="Premium Room">
+
+            <div class="room-info">
+                <h3>Premium Suite</h3>
+
+                <p>
+                    <i class="fa-solid fa-user"></i> 3 Guests
+                    &nbsp;&nbsp;
+                    <i class="fa-solid fa-bed"></i> King Bed
+                </p>
+
+                <div class="room-bottom">
+                    <div>
+                        <strong>₹6,499</strong>
+                        <small>/night</small>
+                    </div>
+
+                    <a href="{% url 'rooms' %}">
+                        BOOK NOW
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <img src="{% static 'css/images/luxury3.jpg' %}"
+                 alt="Luxury Room">
+
+            <div class="room-info">
+                <h3>Luxury Suite</h3>
+
+                <p>
+                    <i class="fa-solid fa-user"></i> 4 Guests
+                    &nbsp;&nbsp;
+                    <i class="fa-solid fa-bed"></i> King Bed
+                </p>
+
+                <div class="room-bottom">
+                    <div>
+                        <strong>₹8,999</strong>
+                        <small>/night</small>
+                    </div>
+
+                    <a href="{% url 'rooms' %}">
+                        BOOK NOW
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SPECIAL OFFER
+===================================================== -->
+<section class="offer">
+
+    <div>
+        <p>SPECIAL OFFERS</p>
+        <h2>Get 30% OFF on your next stay</h2>
+    </div>
+
+    <a href="{% url 'rooms' %}">
+        CLAIM OFFER
+    </a>
+
+</section>
+
+
+<!-- =====================================================
+     RESTAURANT
+===================================================== -->
+<section class="restaurant-section section">
+
+    <div class="restaurant-text">
+
+        <p class="small-title">RESTAURANT</p>
+
+        <h2>
+            Taste The Finest Flavours
+        </h2>
+
+        <p>
+            Savour delicious cuisines from around the world,
+            prepared by our expert chefs.
+        </p>
+
+        <a href="{% url 'restaurant' %}" class="gold-btn">
+            EXPLORE RESTAURANT
+        </a>
+
+    </div>
+
+    <div class="restaurant-image">
+
+        <img src="{% static 'css/images/restaurant.jpg' %}"
+             alt="DreamStay Restaurant">
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FACILITIES
+===================================================== -->
+<section class="section facilities-section">
+
+    <div class="section-title">
+        <p>OUR FACILITIES</p>
+        <h2>Everything At Your Fingertips</h2>
+    </div>
+
+    <div class="facilities-grid">
+
+        <div>
+            <i class="fa-solid fa-person-swimming"></i>
+            <h3>Swimming Pool</h3>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-dumbbell"></i>
+            <h3>Fitness Centre</h3>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-spa"></i>
+            <h3>Spa & Wellness</h3>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-wifi"></i>
+            <h3>Free Wi-Fi</h3>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-utensils"></i>
+            <h3>Restaurant</h3>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-square-parking"></i>
+            <h3>Free Parking</h3>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-car"></i>
+            <h3>Valet Service</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     AIRPORT & VAN BOOKING
+===================================================== -->
+
+<section class="transport-home-section">
+
+    <div class="transport-home-content">
+
+        <p class="small-title">
+            TRAVEL WITH DREAMSTAY
+        </p>
+
+        <h2>
+            Airport & Van Booking
+        </h2>
+
+        <p>
+            Enjoy comfortable and reliable transportation
+            during your stay. Book an airport pickup, airport
+            drop, or private van for local travel.
+        </p>
+
+        <div class="transport-features">
+
+            <div>
+                <i class="fa-solid fa-plane-arrival"></i>
+                <span>Airport Pickup</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-plane-departure"></i>
+                <span>Airport Drop</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-van-shuttle"></i>
+                <span>Van Service</span>
+            </div>
+
+        </div>
+
+        <a href="{% url 'airport_van_booking' %}"
+           class="transport-book-btn">
+
+            BOOK TRANSPORT
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+    <div class="transport-home-image">
+
+        <i class="fa-solid fa-van-shuttle"></i>
+
+        <span>
+            Comfortable<br>
+            Travel
+        </span>
+
+    </div>
+
+</section>
+
+<section class="home-guide">
+
+    <div class="home-guide-content">
+
+        <p class="home-guide-small">
+            DISCOVER THE CITY
+        </p>
+
+        <h2>
+            Explore Bengaluru
+        </h2>
+
+        <p class="home-guide-text">
+            Discover beautiful gardens, historic landmarks,
+            shopping streets, local food and exciting places
+            to visit during your stay.
+        </p>
+
+        <a href="{% url 'bangalore_guide' %}"
+           class="home-guide-btn">
+
+            EXPLORE BENGALURU
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+        <div class="home-guide-location">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            Bengaluru
+
+        </div>
+
+        <span class="home-guide-label">
+            Local Guide
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+<section class="section gallery-section">
+
+    <div class="section-heading-row">
+
+        <div>
+            <p class="small-title">GALLERY PREVIEW</p>
+            <h2>Explore DreamStay</h2>
+        </div>
+
+        <a href="{% url 'gallery' %}" class="view-link">
+            VIEW GALLERY →
+        </a>
+
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="{% static 'css/images/gallery1.jpg' %}">
+        <img src="{% static 'css/images/gallery2.jpg' %}">
+        <img src="{% static 'css/images/dining.jpg' %}">
+        <img src="{% static 'css/images/exterior.jpg' %}">
+        <img src="{% static 'css/images/lobby.jpg' %}">
+        <img src="{% static 'css/images/pool.jpg' %}">
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     REVIEWS
+===================================================== -->
+<section class="section reviews-section">
+
+    <div class="section-title">
+        <p>GUEST REVIEWS</p>
+        <h2>What Our Guests Say</h2>
+    </div>
+
+
+    <div class="reviews-grid">
+
+        <div class="review-card">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Amazing experience! The room was beautiful,
+                clean and very comfortable."
+            </p>
+
+            <div class="review-user">
+                <div class="user-icon">A</div>
+
+                <div>
+                    <strong>Arun Kumar</strong>
+                    <small>Business Traveller</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="review-card">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Excellent hospitality and wonderful staff.
+                Definitely coming back again."
+            </p>
+
+            <div class="review-user">
+                <div class="user-icon">S</div>
+
+                <div>
+                    <strong>Sneha Raj</strong>
+                    <small>Family Traveller</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="review-card">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Perfect location, delicious food and
+                beautiful ambience."
+            </p>
+
+            <div class="review-user">
+                <div class="user-icon">R</div>
+
+                <div>
+                    <strong>Rahul S</strong>
+                    <small>Couple Traveller</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LOCATION
+===================================================== -->
+<section class="location-section section">
+
+    <div class="location-info">
+
+        <p class="small-title">OUR LOCATION</p>
+
+        <h2>Find Us Easily</h2>
+
+        <p>
+            <i class="fa-solid fa-location-dot"></i>
+            123, DreamStay Road, Bangalore, Karnataka
+        </p>
+
+        <p>
+            <i class="fa-solid fa-phone"></i>
+            +91 98765 43210
+        </p>
+
+        <p>
+            <i class="fa-solid fa-envelope"></i>
+            dreamstay@gmail.com
+        </p>
+
+        <a href="{% url 'contact' %}" class="gold-btn">
+            GET DIRECTIONS
+        </a>
+
+    </div>
+
+
+    <div class="map-box">
+
+        <iframe
+    src="https://www.google.com/maps?q=Bangalore,Karnataka,India&output=embed"
+    width="100%"
+    height="300"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     NEWSLETTER
+===================================================== -->
+<section class="newsletter">
+
+    <div>
+        <p>STAY UPDATED</p>
+
+        <h2>
+            Receive our latest offers and updates
+        </h2>
+
+        <small>
+            Subscribe to our newsletter & deals.
+        </small>
+    </div>
+
+    <form>
+
+        <input type="email"
+               placeholder="Enter your email address">
+
+        <button type="submit">
+            SUBSCRIBE
+        </button>
+
+    </form>
+
+</section>
+
+
+<script>
+function searchWebsite() {
+
+    const searchText = document
+        .getElementById("siteSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    if (searchText === "") {
+        alert("Please enter something to search.");
+        return;
+    }
+
+    // Rooms
+    if (
+        searchText.includes("room") ||
+        searchText.includes("rooms") ||
+        searchText.includes("suite") ||
+        searchText.includes("bed")
+    ) {
+        window.location.href = "/rooms/";
+        return;
+    }
+
+    // Services
+    if (
+        searchText.includes("service") ||
+        searchText.includes("spa") ||
+        searchText.includes("pool") ||
+        searchText.includes("gym")
+    ) {
+        window.location.href = "/services/";
+        return;
+    }
+
+    // Restaurant / Food
+    if (
+        searchText.includes("restaurant") ||
+        searchText.includes("food") ||
+        searchText.includes("breakfast") ||
+        searchText.includes("lunch") ||
+        searchText.includes("dinner")
+    ) {
+        window.location.href = "/restaurant/";
+        return;
+    }
+
+    // About
+    if (
+        searchText.includes("about") ||
+        searchText.includes("hotel")
+    ) {
+        window.location.href = "/about/";
+        return;
+    }
+
+    // Nothing found
+    alert("Sorry, no results found for: " + searchText);
+}
+
+
+// Press Enter to search
+function handleSearch(event) {
+    if (event.key === "Enter") {
+        searchWebsite();
+    }
+}
+</script>
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const slides = Array.from(document.querySelectorAll(".dreamstay-home-main .hero-slide"));
+    const dots = Array.from(document.querySelectorAll(".dreamstay-home-main .hero-slider-dot"));
+    const prev = document.getElementById("heroPrev");
+    const next = document.getElementById("heroNext");
+
+    if (!slides.length) return;
+
+    let current = 0;
+    let timer;
+
+    function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === current);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === current);
+        });
+    }
+
+    function startSlider() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+            showSlide(current + 1);
+        }, 5000);
+    }
+
+    if (prev) {
+        prev.addEventListener("click", function () {
+            showSlide(current - 1);
+            startSlider();
+        });
+    }
+
+    if (next) {
+        next.addEventListener("click", function () {
+            showSlide(current + 1);
+            startSlider();
+        });
+    }
+
+    dots.forEach((dot) => {
+        dot.addEventListener("click", function () {
+            showSlide(Number(dot.dataset.slide));
+            startSlider();
+        });
+    });
+
+    showSlide(0);
+    startSlider();
+});
+</script>
+
+{% endblock %}
